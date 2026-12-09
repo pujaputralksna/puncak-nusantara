@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 560 560" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<!-- Monas: stepped base, obelisk, flame -->
+<g transform="translate(30 24) scale(1.15)"><path d="M12 58h40M17 58v-5h30v5M22 53v-4h20v4M29 49l1.4-31h3.2L35 49M32 18c-4.5-3-3-7.5 0-11c3 3.5 4.5 8 0 11Z"/></g>
+<!-- Borobudur stupa: terraces, bell, spire -->
+<g transform="translate(200 40) rotate(-6) scale(1.1)"><path d="M6 58h52M10 58v-5h44v5M14 53v-5h36v5M18 48c0-11 6-17 14-17s14 6 14 17M32 31v-6M29 25h6M30.5 25l1.5-12l1.5 12"/></g>
+<!-- Rumah Gadang: gonjong roof horns -->
+<g transform="translate(390 28) scale(1.2)"><path d="M4 30C12 30 15 20 8 8c9 7 13 15 24 15s15-8 24-15c-7 12-4 22 4 22M12 30v24h40V30M12 40h40M27 54V44h10v10"/></g>
+<!-- Kapal pinisi: two masts, sails, hull -->
+<g transform="translate(70 200) rotate(4) scale(1.25)"><path d="M4 44h56l-9 11H13ZM24 44V8M40 44V12M24 10L11 40h13M40 14l13 26H40M24 12l15 22"/><path d="M0 62c6-4 10-4 16 0s10 4 16 0s10-4 16 0s10 4 16 0" stroke-width="2"/></g>
+<!-- Gunungan wayang -->
+<g transform="translate(262 178) scale(1.25)"><path d="M32 4c13 10 23 25 19 42H13C9 29 19 14 32 4ZM13 46h38l-4 10H17ZM32 13v27M24 28l8 6l8-6M21 38l11-4l11 4"/></g>
+<!-- Tongkonan: saddle roof on stilts -->
+<g transform="translate(420 200) rotate(-4) scale(1.2)"><path d="M2 24c14 10 46 10 60 0l-7 12H9ZM16 36v16h32V36M16 52h32M21 52v8M43 52v8M26 44h12"/></g>
+<!-- Rafflesia: five petals -->
+<g transform="translate(36 392) scale(1.1)"><circle cx="32" cy="32" r="7"/><circle cx="32" cy="15" r="9"/><circle cx="48.2" cy="26.7" r="9"/><circle cx="42" cy="45.8" r="9"/><circle cx="22" cy="45.8" r="9"/><circle cx="15.8" cy="26.7" r="9"/></g>
+<!-- Angklung: frame and three bamboo tubes -->
+<g transform="translate(206 380) rotate(6) scale(1.15)"><path d="M14 8v50M50 8v50M10 12h44M10 58h44M23 24v26M23 24h-4M32 18v32M32 18h-4M41 28v22M41 28h-4M14 40h36"/></g>
+<!-- Keris: wavy blade, guard, hilt -->
+<g transform="translate(350 370) rotate(18) scale(1.15)"><path d="M32 4c5 6-4 9 0 15s-4 9 0 15s-4 9 0 13M30 4c-3 6 5 9 1 15s5 9 1 15s5 9 1 13M22 48h20M32 48v8c-2 2-2 4 0 6"/></g>
+<!-- Puncak Jaya with merah putih flag -->
+<g transform="translate(450 410) scale(1.2)"><path d="M2 56L22 22l8 10l10-16l22 40ZM40 16V4h11v7H40M18 30l4 6l4-4"/></g>
+<!-- ombak (waves) between the icons -->
+<path d="M150 300c8-8 18-8 24 0c-6-3-12 0-10 6M174 300c8-8 18-8 24 0" stroke-width="2"/>
+<path d="M480 130c8-8 18-8 24 0c-6-3-12 0-10 6M504 130c8-8 18-8 24 0" stroke-width="2"/>
+<path d="M300 520c8-8 18-8 24 0c-6-3-12 0-10 6M324 520c8-8 18-8 24 0" stroke-width="2"/>
+<path d="M150 120c8-8 18-8 24 0c-6-3-12 0-10 6" stroke-width="2"/>
+</svg>
