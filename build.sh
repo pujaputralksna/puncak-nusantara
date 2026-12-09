@@ -9,7 +9,7 @@ URL='https://pujaputralksna.github.io/puncak-nusantara/'
 font=base64.b64encode(open('src/fonts/jakarta.woff2','rb').read()).decode()
 t=open('src/page.html').read()
 nusa=urllib.parse.quote(' '.join(open('src/nusa.svg').read().split()),safe=' =:/').replace(' ','%20')
-js=open('src/app.js').read().replace('/*EXTRA*/',open('src/extra.js').read())
+js=open('src/app.js').read().replace('/*EXTRA*/',open('src/extra.js').read()+open('src/more.js').read())
 t=t.replace('/*STYLE*/',open('src/style.css').read().replace('/*FONT*/',font).replace('/*NUSA*/',nusa))
 for k,f in (('BANK','bank'),('FFBANK','ffbank'),('SIKAP','sikap')):
     t=t.replace('/*'+k+'*/',open('src/'+f+'.json').read())

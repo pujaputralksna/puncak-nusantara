@@ -25,6 +25,8 @@ var FRIENDS=[
 var store={get:function(k,d){try{var v=localStorage.getItem("pn:"+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
            set:function(k,v){try{localStorage.setItem("pn:"+k,JSON.stringify(v));}catch(e){}}};
 
+/* player settings: text size, theme, relaxed clock, calm motion, and which sounds play */
+var SET=(function(){var d={size:0,theme:"auto",relax:false,calm:false,sfx:true,tick:true,drone:true,vib:true},s=store.get("set",{});for(var k in s)if(k in d)d[k]=s[k];return d;})();
 function $(id){return document.getElementById(id);}
 function openDlg(id){var d=$(id);if(typeof d.showModal==="function"){d.showModal();}else{d.setAttribute("open","");d.classList.add("pn-open");document.body.classList.add("pn-modal");var f=d.querySelector("button");if(f)f.focus();}}
 function closeDlg(id){var d=typeof id==="string"?$(id):id;if(!d.open&&!d.hasAttribute("open"))return;if(typeof d.close==="function"){d.close();}else{d.removeAttribute("open");d.classList.remove("pn-open");document.body.classList.remove("pn-modal");d.dispatchEvent(new Event("close"));}}
@@ -34,12 +36,12 @@ function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()
 function tierOf(level){return Math.ceil(level/3);}
 function safePrize(level){return level>10?LADDER[9]:level>5?LADDER[4]:0;}
 function heldPrize(level){return level>1?LADDER[level-2]:0;}
-function timeFor(level){return level<=5?30:level<=10?45:0;}
+function timeFor(level){return SET.relax?0:level<=5?30:level<=10?45:0;}
 function inMode(q,mode){return !MODES[mode]||!!MODES[mode][q.c];}
 function place(level){return PLACES[level-1];}
 function playerName(){return ($("pName").value||"").trim()||"Pendaki";}
 function secs(n){return n.toFixed(2).replace(".",",");}
-var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var reducedOS=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches),reduced=reducedOS||SET.calm;
 
 function terbilang(n){
   var s=["","satu","dua","tiga","empat","lima","enam","tujuh","delapan","sembilan","sepuluh","sebelas"];
@@ -65,7 +67,7 @@ function ctx(){
   if(ac.state!=="running"&&ac.resume)ac.resume();return ac;
 }
 function tone(freq,dur,type,when,vol){
-  if(muted)return;
+  if(muted||tone.off)return;
   try{
     var a=ctx();if(!a)return;
     var t=a.currentTime+(when||0),o=a.createOscillator(),g=a.createGain();
@@ -87,9 +89,11 @@ var SFX={
   gong:function(){tone(98,2.2,"sine",0,.25);tone(196,1.6,"sine",0,.08);tone(147,1.8,"sine",.02,.06);},
   win:function(){[523,587,698,784,1047,784,1047,1397].forEach(function(f,i){tone(f,.45,"triangle",i*.12,.15);});tone(98,2.5,"sine",1,.25);}
 };
+/* per-type sound switches from the settings: the clock tick has its own, everything else follows "efek suara" */
+Object.keys(SFX).forEach(function(k){var f=SFX[k];SFX[k]=function(){if(k==="tick"?!SET.tick:!SET.sfx)return;f();};});
 /* tension bed: a low pulsing drone that climbs a little at every stop */
 function startDrone(level){
-  stopDrone();if(muted)return;
+  stopDrone();if(muted||!SET.drone)return;
   try{
     var a=ctx();if(!a)return;
     var base=55*Math.pow(2,(level-1)/24),o1=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),lfo=a.createOscillator(),lg=a.createGain();
@@ -197,10 +201,11 @@ function newGame(mode){
   show("game");loadLevel();
 }
 function show(id){
-  keepAwake(id==="game"||id==="ff"||id==="exam");
-  ["start","ff","game","end","exam","examEnd"].forEach(function(s){$(s).hidden=(s!==id);});
+  keepAwake(id==="game"||id==="ff"||id==="exam"||id==="drill");
+  if(id!=="drill")drStopTimer();
+  ["start","ff","game","end","exam","examEnd","drill","drillEnd"].forEach(function(s){$(s).hidden=(s!==id);});
   if(id!=="exam"&&E&&E.timer){clearInterval(E.timer);E.timer=null;}
-  $("routeOpen").hidden=(id!=="game");if(id!=="game"){stopDrone();document.body.classList.remove("tense");}
+  $("routeOpen").hidden=(id!=="game");$("setBtn").hidden=(id==="game"||id==="drill"||id==="exam"||id==="ff");if(id!=="game"){stopDrone();document.body.classList.remove("tense");}
   if(id!=="ff"&&F&&F.timer)clearInterval(F.timer);
   window.scrollTo(0,0);
 }
@@ -221,7 +226,7 @@ function loadLevel(keepHelper){
   var q=S.qs[S.level-1];
   S.opts=shuffle(q.o.map(function(text,i){return {text:text,correct:i===0};}));
   S.removed={};S.marked={};S.sel=-1;S.phase="answering";S.ddActive=false;S.fiftyHere=false;
-  $("qCat").textContent=q.c;markSeen(q);$("qText").textContent=q.q;
+  $("qCat").textContent=q.c;markSeen(q);cityNote(S.level);$("qText").textContent=q.q;
   $("stPrize").textContent=rp(LADDER[S.level-1]);
   $("stPlace").textContent=place(S.level);
   $("stLevel").textContent="Persinggahan "+S.level+" dari 15"+(SAFE[S.level]?", pos aman":"");
@@ -302,14 +307,14 @@ function reveal(timedOut){
   stopTimer();stopDrone();
   S.phase="revealed";paintAnswers();renderLifelines();
   S.history.push({level:S.level,q:q,picked:timedOut?null:S.opts[S.sel].text,answer:q.o[0],ok:ok,timedOut:!!timedOut});
-  recordCat(q.c,ok);
+  recordCat(q.c,ok);noteWrong(q,ok);var newBadge=ok&&earnCity(S.level);
   $("feedback").hidden=false;
   $("fbFact").textContent=q.f;
   if(ok){
     SFX[S.level===15?"win":SAFE[S.level]?"gong":"correct"]();buzz(S.level===15||SAFE[S.level]?[40,60,40]:30);
     stamp($("fbStamp"),S.level===15?"Puncak":SAFE[S.level]?"Pos aman":"Benar");
     $("fbTitle").textContent=S.level===15?"Kamu sampai di Puncak Jaya.":(SAFE[S.level]?place(S.level)+" jadi pos aman. "+rp(LADDER[S.level-1])+" terkunci.":"Benar. Hadiahmu sekarang "+rp(LADDER[S.level-1])+".");
-    $("fbAnswer").textContent=S.level===15?"Lima belas pertanyaan, lima belas kota, semuanya benar.":"Berikutnya: "+place(S.level+1)+", untuk "+rp(LADDER[S.level])+".";
+    $("fbAnswer").textContent=(S.level===15?"Lima belas pertanyaan, lima belas kota, semuanya benar.":"Berikutnya: "+place(S.level+1)+", untuk "+rp(LADDER[S.level])+".")+(newBadge?" Lencana baru: "+place(S.level)+".":"");
     say(S.level===15?"Luar biasa, "+playerName()+"! Satu miliar rupiah!":"Benar! Kamu baru saja memenangkan "+rp(LADDER[S.level-1])+".");
     $("nextBtn").textContent=S.level===15?"Lihat cek hadiah":"Lanjut ke "+place(S.level+1);
     $("nextBtn").onclick=S.level===15?function(){finish("win",LADDER[14]);}:function(){S.level++;loadLevel();};
@@ -506,7 +511,7 @@ function finish(kind,prize){
     var st=h.switched?'<span>Soal diganti</span>':h.quit?'<span>Turun di sini</span>':h.ok?'<span class="r-ok">Benar</span>':h.timedOut?'<span class="r-bad">Waktu habis</span>':'<span class="r-bad">Salah: '+esc(h.picked)+'</span>';
     r+='<div class="ritem"><div class="meta"><span>'+place(h.level)+'</span><span>'+rp(LADDER[h.level-1])+' · '+esc(h.q.c)+'</span>'+st+'</div><div><p class="q">'+esc(h.q.q)+'</p><p>Jawaban: <b>'+esc(h.answer)+'</b></p><p class="f">'+esc(h.q.f)+'</p></div></div>';
   });
-  $("review").innerHTML=r;
+  $("review").innerHTML=r;reviewFilter($("review"));wrongButtons();
   var usedN=0;for(var k in S.used)if(S.used[k])usedN++;
   S.result={kind:kind,prize:prize,reached:kind==="win"?"Puncak Jaya":kind==="quit"?(S.level>1?place(S.level-1):"Sabang"):stop,correct:correct,answered:answered.length,lifelines:usedN,trip:answered.map(function(h){return h.ok;})};
   prepareShare();
@@ -518,7 +523,7 @@ function renderStats(){
   var g=store.get("games",0),b=store.get("best",0),ff=store.get("ffBest",0);
   $("stats").innerHTML=g?'<span>Rekor <b>'+rp(b)+'</b></span>'+(ff?'<span>Jari Tercepat <b>'+secs(ff)+' detik</b></span>':'')+'<span>Sudah berangkat <b>'+g+'</b> kali</span>':'<span>Bank soal: <b>'+BANK.length+'</b> pertanyaan, dari prasasti Yupa sampai deret angka.</span>';
   $("ticketNo").textContent="No. "+String(1000+g+1).slice(-4);
-  raporTeaser();
+  raporTeaser();moreTeasers();
 }
 function announce(t){var l=$("live");l.textContent="";setTimeout(function(){l.textContent=t;},30);}
 function currentMode(){return document.querySelector('input[name="mode"]:checked').value;}
@@ -529,7 +534,7 @@ function begin(e){
 }
 
 /* phones: keep the screen on while playing, and pause the clock when the app is in the background (a call, a notification) */
-function buzz(p){if(!muted&&navigator.vibrate){try{navigator.vibrate(p);}catch(e){}}}
+function buzz(p){if(!muted&&SET.vib&&navigator.vibrate){try{navigator.vibrate(p);}catch(e){}}}
 var wake=null;
 function keepAwake(on){
   try{
@@ -545,13 +550,15 @@ document.addEventListener("visibilitychange",function(){
   if(document.hidden){
     hiddenAt=performance.now();
     if(exOn)exPause();
+    drPause();
     if(playing&&!anyDlgOpen())pauseTimer();
     stopDrone();
   }else{
     if(ffOn&&hiddenAt)F.start+=performance.now()-hiddenAt;
     if(exOn&&!anyDlgOpen())exResume();
+    drResume();
     if(playing&&!anyDlgOpen()){resumeTimer();startDrone(S.level);}
-    if(!$("game").hidden||!$("ff").hidden||!$("exam").hidden)keepAwake(true);
+    if(!$("game").hidden||!$("ff").hidden||!$("exam").hidden||!$("drill").hidden)keepAwake(true);
     hiddenAt=0;
   }
 });
@@ -609,13 +616,14 @@ document.addEventListener("keydown",function(e){
     else if(e.key==="ArrowLeft"){e.preventDefault();exGo(E.i-1);}
     return;
   }
+  if(!$("drill").hidden&&D&&D.phase==="ask"&&i>=0){e.preventDefault();drPick(i);return;}
   if(!S||$("game").hidden)return;
   if(i>=0&&(S.phase==="answering"||S.phase==="confirm")){e.preventDefault();choose(i);}
   else if(e.key==="Escape"&&S.phase==="confirm"){e.preventDefault();cancelChoice();}
 });
 var savedMode=store.get("mode","mix");if(!MODES[savedMode])savedMode="mix";var modeInput=document.querySelector('input[name="mode"][value="'+savedMode+'"]');if(modeInput)modeInput.checked=true;
 $("pName").value=store.get("name","");$("ffOn").checked=store.get("ff",true);
-setMuted(muted);renderStats();
-setupInstall();
-window.__pn={bank:BANK,state:function(){return S;},ff:function(){return F;},exam:function(){return E;}};
+setMuted(muted);applySettings();renderStats();
+setupInstall();wireMore();
+window.__pn={bank:BANK,state:function(){return S;},ff:function(){return F;},exam:function(){return E;},drill:function(){return D;},daily:dailyQuestions,toast:showToast};
 })();

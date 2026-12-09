@@ -79,17 +79,17 @@ body.tense .nusa{opacity:.4}
 
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) max(48px,calc(env(safe-area-inset-bottom) + 24px)) max(20px,env(safe-area-inset-left))}
 header.top{padding-top:max(16px,env(safe-area-inset-top))!important;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:16px 0 12px}
-.wordmark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.wordmark{min-width:0;overflow:hidden;line-height:1.1;display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
 .flag{display:inline-grid;grid-template-rows:1fr 1fr;width:22px;height:15px;border:1.5px solid var(--strong);border-radius:2px;overflow:hidden;flex:none}
 .flag i:first-child{background:#C8231B}.flag i:last-child{background:#FFFFFF}
-.top-actions{display:flex;gap:8px}
+.top-actions{display:flex;gap:8px;flex:none}
 .tool{min-width:44px;min-height:44px;border-radius:6px;border:1.5px solid var(--rule);background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font-weight:700;font-size:14px}
 .tool[disabled]{opacity:.45}
 @media (hover:hover){.tool:not([disabled]):hover{border-color:var(--ink)}}
 .tool:active:not([disabled]){transform:translateY(1px)}
 header.top + .kawung{margin-bottom:22px}
 
-.btn{min-height:48px;border-radius:6px;border:2px solid var(--ink);padding:0 20px;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--card);color:var(--ink)}
+.btn{text-align:center;min-height:48px;border-radius:6px;border:2px solid var(--ink);padding:0 20px;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--card);color:var(--ink)}
 .btn.primary{background:var(--merah);border-color:var(--merah);color:var(--on-merah)}
 .btn[disabled]{opacity:.45}
 @media (hover:hover){.btn:not([disabled]):hover{box-shadow:3px 3px 0 var(--ink)} .btn.primary:not([disabled]):hover{box-shadow:3px 3px 0 var(--sogan)}}
@@ -117,14 +117,14 @@ header.top + .kawung{margin-bottom:22px}
 .ticket::before,.ticket::after{content:"";position:absolute;top:47px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
 .ticket::before{left:-10px;clip-path:inset(0 0 0 50%)}
 .ticket::after{right:-10px;clip-path:inset(0 50% 0 0)}
-.ticket-body{padding:18px 20px 20px;display:grid;gap:16px}
+.ticket-body{padding:18px 20px 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .route-mini{display:flex;align-items:center;gap:0;font-size:12.5px;font-weight:700;color:var(--muted)}
 .route-mini span{white-space:nowrap}
 .route-mini i{flex:1;border-top:2px dotted var(--rule);margin:0 8px;min-width:12px}
 .route-mini span:last-child{color:var(--merah-text)}
 .field{display:grid;gap:6px}
 .field label,.modes legend{font-weight:800;font-size:14px}
-.field input{min-height:48px;border-radius:6px;border:2px solid var(--rule);background:var(--paper);padding:0 14px;font-size:16px}
+.field input{width:100%;min-width:0;min-height:48px;border-radius:6px;border:2px solid var(--rule);background:var(--paper);padding:0 14px;font-size:16px}
 .field input::placeholder{color:var(--muted)}
 .field input:focus-visible{border-color:var(--ink);outline-offset:1px}
 .modes{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -178,7 +178,7 @@ header.top + .kawung{margin-bottom:22px}
 .timer.low .num{color:var(--merah-text)}
 .timer .free{font-size:11px;font-weight:800;color:var(--muted);text-align:center;line-height:1.1}
 
-.coupons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.coupons{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:8px}
 .coupon{position:relative;min-height:70px;border:2px solid var(--ink);border-radius:6px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;text-align:center;font-size:13px;font-weight:700;line-height:1.15;overflow:hidden}
 .coupon .glyph{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--sogan);display:inline-flex;align-items:center;justify-content:center;height:22px}
 .coupon .glyph svg{display:block}
@@ -415,6 +415,85 @@ dialog::backdrop{background:rgba(22,17,12,.6)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* ---------- daily, review, duel, badges, settings ---------- */
+.xcard.daily{border-color:var(--merah);border-width:3px}
+.extras{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.citynote{margin:0;font-size:14px;color:var(--muted);border-left:3px solid var(--nila);padding:2px 0 2px 10px}
+.citynote b{color:var(--ink)}
+.drtime{font-variant-numeric:tabular-nums;font-weight:800;font-size:28px;line-height:1;min-width:64px;text-align:right}
+.drtime small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.drtime.low{color:var(--merah-text)}
+.duelbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.duelbar .pl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;border:2px solid var(--rule);border-radius:6px;background:var(--card);padding:8px 12px;font-weight:700;min-width:0}
+.duelbar .pl span{overflow-wrap:anywhere}
+.duelbar .pl b{font-size:22px;font-variant-numeric:tabular-nums}
+.duelbar .pl small{flex-basis:100%;color:var(--muted);font-size:13px}
+.duelbar .pl.now{border-color:var(--merah);background:var(--merah);color:var(--on-merah)}
+.drsum{display:grid;gap:8px}
+.sq{display:flex;gap:6px;flex-wrap:wrap}
+.sq i{width:30px;height:30px;border-radius:5px;background:var(--merah);border:2px solid var(--merah)}
+.sq i.ok{background:var(--ok);border-color:var(--ok)}
+.rfilter{margin:4px 0 6px}
+.chip{min-height:44px;border-radius:22px;border:2px solid var(--rule);background:var(--card);padding:0 16px;font-weight:700;font-size:14px}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--wash)}
+.only-bad .ritem:not(.bad){display:none}
+.rmore{display:grid;gap:10px}
+.rpractice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:2px solid var(--rule);border-radius:6px;padding:10px 12px}
+.rpractice p{flex:1 1 180px;color:var(--ink)!important}
+.rline{color:var(--ink)!important;font-size:14.5px}
+.rline b{font-variant-numeric:tabular-nums}
+.trend{margin:0;display:grid;gap:4px}
+.trend svg{width:100%;height:auto;display:block}
+.trend .tg{stroke:var(--rule);stroke-width:1}
+.trend .tf{fill:var(--nila)}
+.trend .tb:hover .tf{fill:var(--sogan)}
+.trend .tl{fill:var(--ink);font-size:12px;font-weight:800;font-family:inherit}
+.trend .tx{fill:var(--muted);font-size:11px;font-weight:700;font-family:inherit}
+.bmap{width:100%;height:auto;display:block;background:var(--wash);border-radius:6px}
+.bm-route{stroke:var(--rule);stroke-width:2.5;stroke-dasharray:3 6}
+.bm-on{fill:var(--sogan);stroke:var(--card);stroke-width:2.5}
+.bm-off{fill:var(--card);stroke:var(--muted);stroke-width:2}
+.bm-t{fill:var(--muted);font-size:15px;font-weight:800;font-family:inherit}
+.cities{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.cities li{display:flex;align-items:center;gap:8px;border:2px dashed var(--rule);border-radius:6px;padding:6px 8px;font-size:14px;font-weight:700;color:var(--muted);min-height:40px}
+.cities li > span:first-child{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--rule);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-variant-numeric:tabular-nums}
+.cities li.on{border-style:solid;border-color:var(--sogan);color:var(--ink)}
+.cities li.on > span:first-child{background:var(--sogan);border-color:var(--sogan);color:var(--card)}
+.cities li.safe.on{border-color:var(--nila)}
+.feats{list-style:none;margin:0;padding:0;display:grid}
+.feats li{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.feats li:last-child{border-bottom:0}
+.feats li span{grid-column:1;color:var(--muted)}
+.feats li em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:800;font-size:12.5px;color:var(--muted)}
+.feats li.on em{color:var(--ok)}
+.feats li:not(.on) b{color:var(--muted)}
+.seg{border:0;margin:0;padding:0;display:grid;gap:4px}
+.seg legend{font-weight:800;font-size:14px;padding:0;margin-bottom:6px}
+.segs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.segs label{position:relative}
+.segs input{position:absolute;opacity:0;inset:0;margin:0}
+.segs span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border:2px solid var(--rule);border-radius:6px;font-weight:700;font-size:14px;padding:4px 6px;line-height:1.2}
+.segs input:checked + span{border-color:var(--ink);background:var(--wash)}
+.segs input:focus-visible + span{outline:3px solid var(--kunyit);outline-offset:2px}
+.seg .check{font-size:14.5px;min-height:44px;line-height:1.3}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:10px;width:min(520px,calc(100vw - 24px));background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:10px 10px 10px 16px;box-shadow:4px 4px 0 var(--ink);font-weight:700;font-size:15px}
+.toast span{flex:1 1 auto;min-width:0}
+/* text size: the whole page scales, so layout and touch targets grow together */
+/* the whole page scales; viewport-based sizes (dialogs, toast) are divided by the same factor so they still fit the screen */
+html[data-size]{--z:1}
+html[data-size="1"]{--z:1.12}
+html[data-size="2"]{--z:1.25}
+html[data-size] body{zoom:var(--z)}
+html[data-size] dialog{max-width:calc((100vw - 24px) / var(--z));max-height:calc((100vh - 24px) / var(--z))}
+html[data-size] dialog.wide{max-width:min(560px,calc((100vw - 24px) / var(--z)))}
+html[data-size] .toast{width:min(520px,calc((100vw - 24px) / var(--z)))}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+@media (max-width:600px){
+  .duelbar .pl b{font-size:19px}
+  .drtime{font-size:24px}
+}
+html[data-size="2"] .wordmark{font-size:16px;gap:8px}
+
 </style>
 </head>
 <body>
@@ -424,6 +503,9 @@ dialog::backdrop{background:rgba(22,17,12,.6)}
     <div class="wordmark"><span class="flag" aria-hidden="true"><i></i><i></i></span>Puncak Nusantara</div>
     <div class="top-actions">
       <button class="tool route-btn" id="routeOpen" type="button" hidden aria-haspopup="dialog">Rute</button>
+      <button class="tool" id="setBtn" type="button" aria-haspopup="dialog" aria-label="Pengaturan">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+      </button>
       <button class="tool" id="muteBtn" type="button" aria-pressed="false" aria-label="Matikan suara">
         <svg id="sndOn" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/><path d="M16 8.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5M18.6 6c2 1.6 3 3.6 3 6s-1 4.4-3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <svg id="sndOff" hidden width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/><path d="m16.5 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -473,6 +555,26 @@ dialog::backdrop{background:rgba(22,17,12,.6)}
         </form>
       </div>
       <div class="extras">
+        <div class="xcard daily">
+          <h2>Tantangan Harian</h2>
+          <p id="dailyText">Lima soal yang sama untuk semua pemain hari ini, dari mudah sampai sulit. Main tiap hari untuk menjaga runtunan.</p>
+          <button class="btn primary" id="dailyBtn" type="button">Main tantangan hari ini</button>
+        </div>
+        <div class="xcard">
+          <h2>Ulang Soal Salah</h2>
+          <p id="wrongText">Soal yang pernah kamu jawab salah dikumpulkan di sini. Jawab benar sekali, soal itu keluar dari daftar.</p>
+          <button class="btn" id="wrongBtn" type="button">Ulang soal salah</button>
+        </div>
+        <div class="xcard">
+          <h2>Duel</h2>
+          <p>Dua pemain, satu HP. Lima babak, soal makin sulit, poin makin besar. Gantian menjawab.</p>
+          <button class="btn" id="duelBtn" type="button" aria-haspopup="dialog">Mulai duel</button>
+        </div>
+        <div class="xcard">
+          <h2>Lencana</h2>
+          <p id="badgeText">Satu lencana untuk tiap kota yang berhasil kamu lewati, ditambah lencana prestasi.</p>
+          <button class="btn" id="badgeBtn" type="button" aria-haspopup="dialog">Lihat peta lencana</button>
+        </div>
         <div class="xcard">
           <h2>Latihan Ujian</h2>
           <p>30 soal dalam 25 menit, dibagi tiga bagian: Wawasan, Nalar, dan Sikap. Tiap bagian punya nilai dan batas lulus sendiri.</p>
@@ -532,6 +634,7 @@ dialog::backdrop{background:rgba(22,17,12,.6)}
           <button class="btn primary" id="exShare" type="button">Bagikan hasil</button>
           <button class="btn" id="exAgain" type="button">Ulangi latihan</button>
           <button class="btn" id="exHome" type="button">Kembali ke awal</button>
+          <button class="btn" id="wrongBtn3" type="button" hidden>Ulang soal salah</button>
         </div>
         <div class="review" id="exReview"></div>
       </div>
@@ -598,6 +701,8 @@ dialog::backdrop{background:rgba(22,17,12,.6)}
             <p><b>Bang Rizal:</b> <span id="hostLine"></span></p>
           </div>
 
+          <p class="citynote" id="cityNote"></p>
+
           <div class="qcard">
             <div class="kawung" aria-hidden="true"></div>
             <div class="q-in">
@@ -625,6 +730,50 @@ dialog::backdrop{background:rgba(22,17,12,.6)}
           </div>
         </div>
         <aside class="route" id="routeSide" aria-label="Rute dan hadiah"></aside>
+      </div>
+    </section>
+
+    <!-- DRILL: daily challenge, wrong-answer review, category practice, duel -->
+    <section id="drill" hidden aria-labelledby="drText">
+      <div class="exam">
+        <div class="whereabouts exhead">
+          <div class="place"><span class="label" id="drKind">Tantangan Harian</span><b id="drCount">Soal 1 dari 5</b></div>
+          <div class="prize"><span id="drScoreL">Benar</span><b id="drScore">0</b></div>
+          <div class="drtime" id="drTime" role="timer" hidden></div>
+        </div>
+        <div class="duelbar" id="duelBar" hidden></div>
+        <div class="qcard">
+          <div class="kawung" aria-hidden="true"></div>
+          <div class="q-in">
+            <span class="label" id="drCat"></span>
+            <h2 class="qtext" id="drText" tabindex="-1"></h2>
+          </div>
+        </div>
+        <div class="answers" id="drOpts" role="group" aria-label="Pilihan jawaban"></div>
+        <div class="panel feedback" id="drFb" hidden>
+          <span class="stamp" id="drStamp"></span>
+          <h2 id="drFbTitle"></h2>
+          <p id="drFbAnswer"></p>
+          <p class="fact" id="drFbFact"></p>
+          <button class="btn primary" id="drNext" type="button">Lanjut</button>
+        </div>
+        <div class="row"><button class="btn" id="drQuit" type="button">Selesai</button></div>
+      </div>
+    </section>
+
+    <section id="drillEnd" hidden aria-labelledby="drEndTitle">
+      <div class="result">
+        <div>
+          <span class="label" id="drEndKind"></span>
+          <h1 id="drEndTitle" tabindex="-1"></h1>
+        </div>
+        <div class="panel drsum" id="drSum"></div>
+        <div class="actions">
+          <button class="btn primary" id="drShare" type="button">Bagikan hasil</button>
+          <button class="btn" id="drAgain" type="button">Main lagi</button>
+          <button class="btn" id="drHome" type="button">Kembali ke awal</button>
+        </div>
+        <div class="review" id="drReview"></div>
       </div>
     </section>
 
@@ -656,6 +805,7 @@ dialog::backdrop{background:rgba(22,17,12,.6)}
           <button class="btn" id="againBtn" type="button">Berangkat lagi</button>
           <button class="btn" id="homeBtn" type="button">Ganti karcis</button>
           <button class="btn" id="raporBtn2" type="button" aria-haspopup="dialog">Rapor</button>
+          <button class="btn" id="wrongBtn2" type="button" hidden>Ulang soal salah</button>
         </div>
         <div class="review" id="review"></div>
       </div>
@@ -696,7 +846,7 @@ dialog::backdrop{background:rgba(22,17,12,.6)}
 
 <dialog id="raporDlg" aria-labelledby="raporTitle" class="wide">
   <div class="dlg">
-    <h2 id="raporTitle">Rapor</h2>
+    <h2 id="raporTitle" tabindex="-1" autofocus>Rapor</h2>
     <div id="raporBody"></div>
     <div class="row"><button class="btn" type="button" id="raporClear">Hapus catatan</button><button class="btn" type="button" data-close>Tutup</button></div>
   </div>
@@ -727,6 +877,62 @@ dialog::backdrop{background:rgba(22,17,12,.6)}
     <div class="row"><button class="btn" type="button" data-close>Periksa lagi</button><button class="btn primary" type="button" id="exSubmitYes">Kumpulkan</button></div>
   </div>
 </dialog>
+
+<dialog id="duelDlg" aria-labelledby="duelTitle">
+  <form class="dlg" id="duelForm">
+    <h2 id="duelTitle">Duel dua pemain</h2>
+    <p>Gantian menjawab di HP ini. Babak 1 bernilai 1 poin, babak 5 bernilai 5 poin. Jalur soal mengikuti pilihan di karcis.</p>
+    <div class="field"><label for="duelA">Pemain pertama</label><input id="duelA" maxlength="16" autocomplete="off" placeholder="Pemain 1"></div>
+    <div class="field"><label for="duelB">Pemain kedua</label><input id="duelB" maxlength="16" autocomplete="off" placeholder="Pemain 2"></div>
+    <div class="row"><button class="btn" type="button" data-close>Batal</button><button class="btn primary" type="submit">Mulai duel</button></div>
+  </form>
+</dialog>
+
+<dialog id="badgeDlg" aria-labelledby="badgeTitle" class="wide">
+  <div class="dlg">
+    <h2 id="badgeTitle" tabindex="-1" autofocus>Peta lencana</h2>
+    <p id="badgeSum"></p>
+    <div id="badgeMap"></div>
+    <ol class="cities" id="badgeCities"></ol>
+    <h3>Lencana prestasi</h3>
+    <ul class="feats" id="badgeFeats"></ul>
+    <div class="row"><button class="btn" type="button" data-close>Tutup</button></div>
+  </div>
+</dialog>
+
+<dialog id="setDlg" aria-labelledby="setTitle" class="wide">
+  <div class="dlg">
+    <h2 id="setTitle" tabindex="-1" autofocus>Pengaturan</h2>
+    <fieldset class="seg"><legend>Ukuran teks</legend>
+      <div class="segs">
+        <label><input type="radio" name="sSize" value="0"><span>Biasa</span></label>
+        <label><input type="radio" name="sSize" value="1"><span>Besar</span></label>
+        <label><input type="radio" name="sSize" value="2"><span>Lebih besar</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="seg"><legend>Tema</legend>
+      <div class="segs">
+        <label><input type="radio" name="sTheme" value="auto"><span>Ikuti HP</span></label>
+        <label><input type="radio" name="sTheme" value="light"><span>Terang</span></label>
+        <label><input type="radio" name="sTheme" value="dark"><span>Gelap</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="seg"><legend>Permainan</legend>
+      <label class="check"><input type="checkbox" id="sRelax"> Tanpa batas waktu di semua persinggahan dan duel</label>
+      <label class="check"><input type="checkbox" id="sCalm"> Kurangi animasi</label>
+    </fieldset>
+    <fieldset class="seg"><legend>Suara dan getar</legend>
+      <label class="check"><input type="checkbox" id="sSfx"> Efek suara (benar, salah, bantuan)</label>
+      <label class="check"><input type="checkbox" id="sTick"> Detak waktu lima detik terakhir</label>
+      <label class="check"><input type="checkbox" id="sDrone"> Dengung latar saat menjawab</label>
+      <label class="check"><input type="checkbox" id="sVib"> Getar</label>
+    </fieldset>
+    <p class="note">Tombol speaker di atas tetap mematikan semua suara sekaligus. Latihan Ujian selalu memakai batas waktu 25 menit.</p>
+    <div class="row"><button class="btn" type="button" data-close>Selesai</button></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button class="btn" id="toastBtn" type="button"></button><button class="tool" id="toastX" type="button" aria-label="Tutup pemberitahuan">✕</button></div>
 
 <script type="application/json" id="bank">
 [
@@ -1291,7 +1497,460 @@ dialog::backdrop{background:rgba(22,17,12,.6)}
 {"t": 5, "c": "Nalar", "q": "Di dalam kotak ada 3 bola merah dan 2 bola biru. Dua bola diambil sekaligus. Berapa peluang keduanya merah?", "o": ["3/10", "2/5", "9/25", "1/2"], "f": "Cara memilih 2 merah: 3. Semua cara: 10. Peluangnya 3/10."},
 {"t": 5, "c": "Nalar", "q": "Eka, Fajar, Gita, Hana, dan Indra duduk berjajar. Eka di ujung kiri, Hana di ujung kanan. Gita tepat di sebelah kanan Eka, dan Fajar tepat di sebelah kanan Gita. Siapa yang duduk di tengah?", "o": ["Fajar", "Gita", "Indra", "Hana"], "f": "Urutan dari kiri: Eka, Gita, Fajar, Indra, Hana."},
 {"t": 5, "c": "Nalar", "q": "Sebuah angka dikurangi 15%, hasilnya 170. Berapa angka semula?", "o": ["200", "195", "185", "215"], "f": "85% dari x = 170, jadi x = 200."},
-{"t": 5, "c": "Nalar", "q": "Jika semua A adalah B dan tidak ada B yang C, maka?", "o": ["Tidak ada A yang C", "Semua C adalah A", "Sebagian A adalah C", "Semua B adalah A"], "f": "A berada di dalam B, dan B terpisah sama sekali dari C."}
+{"t": 5, "c": "Nalar", "q": "Jika semua A adalah B dan tidak ada B yang C, maka?", "o": ["Tidak ada A yang C", "Semua C adalah A", "Sebagian A adalah C", "Semua B adalah A"], "f": "A berada di dalam B, dan B terpisah sama sekali dari C."},
+{"t": 1, "c": "Geografi", "q": "Apa ibu kota Provinsi Sulawesi Selatan?", "o": ["Makassar", "Manado", "Palu", "Kendari"], "f": "Makassar juga dikenal lewat Pantai Losari dan Benteng Rotterdam."},
+{"t": 1, "c": "Geografi", "q": "Apa ibu kota Provinsi Kalimantan Timur?", "o": ["Samarinda", "Balikpapan", "Pontianak", "Banjarmasin"], "f": "Samarinda dilalui Sungai Mahakam. Balikpapan adalah kota terbesar kedua di provinsi itu."},
+{"t": 1, "c": "Geografi", "q": "Apa ibu kota Provinsi Papua?", "o": ["Jayapura", "Merauke", "Manokwari", "Sorong"], "f": "Jayapura berada di tepi Teluk Yos Sudarso, dekat perbatasan Papua Nugini."},
+{"t": 1, "c": "Geografi", "q": "Apa ibu kota Provinsi Sumatra Barat?", "o": ["Padang", "Bukittinggi", "Pekanbaru", "Jambi"], "f": "Padang menghadap Samudra Hindia. Bukittinggi pernah menjadi ibu kota PDRI pada 1948."},
+{"t": 1, "c": "Geografi", "q": "Pulau mana yang dijuluki Pulau Dewata?", "o": ["Bali", "Lombok", "Jawa", "Flores"], "f": "Julukan itu muncul karena banyaknya pura dan upacara keagamaan Hindu di Bali."},
+{"t": 1, "c": "Geografi", "q": "Negara tetangga yang berbatasan darat dengan Indonesia di Pulau Timor adalah?", "o": ["Timor Leste", "Papua Nugini", "Malaysia", "Australia"], "f": "Indonesia berbatasan darat dengan tiga negara: Malaysia, Papua Nugini, dan Timor Leste."},
+{"t": 1, "c": "Geografi", "q": "Candi Prambanan terletak di perbatasan Yogyakarta dan provinsi mana?", "o": ["Jawa Tengah", "Jawa Timur", "Jawa Barat", "Banten"], "f": "Kompleks Prambanan berada di Sleman, Yogyakarta, dan Klaten, Jawa Tengah."},
+{"t": 1, "c": "Geografi", "q": "Kota mana yang dijuluki Kota Gudeg?", "o": ["Yogyakarta", "Solo", "Semarang", "Malang"], "f": "Gudeg, nangka muda yang dimasak lama dengan santan, paling identik dengan Yogyakarta."},
+{"t": 1, "c": "Geografi", "q": "Kota mana yang dijuluki Kota Apel?", "o": ["Malang", "Bogor", "Garut", "Brastagi"], "f": "Perkebunan apel banyak terdapat di Batu, kota yang dulu menjadi bagian Kabupaten Malang."},
+{"t": 2, "c": "Geografi", "q": "Apa ibu kota Provinsi Riau?", "o": ["Pekanbaru", "Tanjungpinang", "Dumai", "Jambi"], "f": "Tanjungpinang adalah ibu kota Kepulauan Riau, provinsi yang berpisah dari Riau pada 2002."},
+{"t": 2, "c": "Geografi", "q": "Apa ibu kota Provinsi Kalimantan Barat?", "o": ["Pontianak", "Singkawang", "Palangka Raya", "Samarinda"], "f": "Pontianak dilalui garis khatulistiwa dan Sungai Kapuas."},
+{"t": 2, "c": "Geografi", "q": "Apa ibu kota Provinsi Sulawesi Tengah?", "o": ["Palu", "Poso", "Gorontalo", "Mamuju"], "f": "Palu dilanda gempa dan tsunami besar pada September 2018."},
+{"t": 2, "c": "Geografi", "q": "Apa ibu kota Provinsi Nusa Tenggara Barat?", "o": ["Mataram", "Bima", "Kupang", "Sumbawa Besar"], "f": "Mataram terletak di Pulau Lombok."},
+{"t": 2, "c": "Geografi", "q": "Apa ibu kota Provinsi Bengkulu?", "o": ["Bengkulu", "Curup", "Manna", "Mukomuko"], "f": "Di Kota Bengkulu ada rumah pengasingan Soekarno dan rumah Fatmawati."},
+{"t": 2, "c": "Geografi", "q": "Selat apa yang memisahkan Pulau Sumatra dan Semenanjung Malaya?", "o": ["Selat Malaka", "Selat Sunda", "Selat Karimata", "Selat Makassar"], "f": "Selat Malaka adalah salah satu jalur pelayaran tersibuk di dunia."},
+{"t": 2, "c": "Geografi", "q": "Pulau Nias termasuk wilayah provinsi mana?", "o": ["Sumatra Utara", "Aceh", "Sumatra Barat", "Bengkulu"], "f": "Nias terkenal dengan tradisi lompat batu dan ombak untuk berselancar."},
+{"t": 2, "c": "Geografi", "q": "Kepulauan Mentawai terletak di lepas pantai provinsi mana?", "o": ["Sumatra Barat", "Bengkulu", "Sumatra Utara", "Lampung"], "f": "Suku Mentawai dikenal dengan tradisi tato (titi) dan rumah panjang uma."},
+{"t": 2, "c": "Geografi", "q": "Pulau Belitung terkenal dengan pantai yang dihiasi apa?", "o": ["Batu granit besar", "Pasir hitam", "Tebing kapur", "Hutan bakau"], "f": "Bongkahan granit di Pantai Tanjung Tinggi ikut terkenal lewat film Laskar Pelangi."},
+{"t": 2, "c": "Geografi", "q": "Kota Ternate terletak di provinsi mana?", "o": ["Maluku Utara", "Maluku", "Sulawesi Utara", "Papua Barat"], "f": "Ternate adalah kota terbesar di Maluku Utara, walau ibu kota provinsinya Sofifi."},
+{"t": 2, "c": "Geografi", "q": "Danau Sentani terletak di provinsi mana?", "o": ["Papua", "Papua Barat", "Maluku", "Sulawesi Tengah"], "f": "Danau Sentani dekat Jayapura terkenal dengan festival tahunannya."},
+{"t": 3, "c": "Geografi", "q": "Selat apa yang memisahkan Pulau Lombok dan Pulau Bali?", "o": ["Selat Lombok", "Selat Bali", "Selat Alas", "Selat Sape"], "f": "Selat Lombok dalam dan berarus kuat. Garis Wallace melewati selat ini."},
+{"t": 3, "c": "Geografi", "q": "Selat apa yang memisahkan Pulau Lombok dan Pulau Sumbawa?", "o": ["Selat Alas", "Selat Lombok", "Selat Sape", "Selat Bali"], "f": "Selat Sape berada lebih ke timur, antara Sumbawa dan Komodo."},
+{"t": 3, "c": "Geografi", "q": "Selat Karimata memisahkan Pulau Belitung dengan pulau apa?", "o": ["Kalimantan", "Sumatra", "Bangka", "Jawa"], "f": "Selat Karimata menghubungkan Laut Natuna dengan Laut Jawa."},
+{"t": 3, "c": "Geografi", "q": "Gunung Leuser dan taman nasionalnya berada di provinsi Aceh dan?", "o": ["Sumatra Utara", "Sumatra Barat", "Riau", "Jambi"], "f": "Taman Nasional Gunung Leuser termasuk Warisan Hutan Hujan Tropis Sumatra di daftar UNESCO."},
+{"t": 3, "c": "Geografi", "q": "Apa ibu kota Provinsi Gorontalo?", "o": ["Gorontalo", "Limboto", "Manado", "Palu"], "f": "Gorontalo menjadi provinsi sendiri pada 2000, lepas dari Sulawesi Utara."},
+{"t": 3, "c": "Geografi", "q": "Apa ibu kota Provinsi Sulawesi Tenggara?", "o": ["Kendari", "Baubau", "Kolaka", "Palopo"], "f": "Kendari terletak di tepi teluk dengan nama yang sama."},
+{"t": 3, "c": "Geografi", "q": "Apa ibu kota Provinsi Jambi?", "o": ["Jambi", "Muara Bungo", "Sungai Penuh", "Kuala Tungkal"], "f": "Kota Jambi dilalui Sungai Batanghari, sungai terpanjang di Sumatra."},
+{"t": 3, "c": "Geografi", "q": "Sungai terpanjang di Pulau Sumatra adalah?", "o": ["Batanghari", "Musi", "Kampar", "Siak"], "f": "Batanghari mengalir sekitar 800 kilometer dari Sumatra Barat sampai Jambi."},
+{"t": 3, "c": "Geografi", "q": "Sungai terpanjang di Pulau Jawa adalah?", "o": ["Bengawan Solo", "Citarum", "Brantas", "Serayu"], "f": "Bengawan Solo mengalir lebih dari 500 kilometer dan bermuara di Laut Jawa, Gresik."},
+{"t": 3, "c": "Geografi", "q": "Sungai Mahakam mengalir di provinsi mana?", "o": ["Kalimantan Timur", "Kalimantan Barat", "Kalimantan Selatan", "Kalimantan Tengah"], "f": "Mahakam melintasi Samarinda dan menjadi rumah pesut mahakam."},
+{"t": 3, "c": "Geografi", "q": "Kota Merauke, ujung timur Indonesia, terletak di provinsi mana sejak 2022?", "o": ["Papua Selatan", "Papua", "Papua Pegunungan", "Papua Tengah"], "f": "Papua Selatan dibentuk pada 2022 dengan ibu kota di Merauke."},
+{"t": 3, "c": "Geografi", "q": "Pulau Rote dikenal sebagai titik paling selatan Indonesia. Pulau ini masuk provinsi?", "o": ["Nusa Tenggara Timur", "Nusa Tenggara Barat", "Maluku", "Bali"], "f": "Pulau Rote juga terkenal dengan alat musik sasando dan topi ti'i langga."},
+{"t": 4, "c": "Geografi", "q": "Apa ibu kota Provinsi Papua Barat Daya?", "o": ["Sorong", "Manokwari", "Fakfak", "Raja Ampat"], "f": "Papua Barat Daya menjadi provinsi ke-38 pada akhir 2022."},
+{"t": 4, "c": "Geografi", "q": "Apa ibu kota Provinsi Papua Pegunungan?", "o": ["Wamena", "Jayapura", "Timika", "Nabire"], "f": "Wamena berada di Lembah Baliem, wilayah Suku Dani."},
+{"t": 4, "c": "Geografi", "q": "Apa ibu kota Provinsi Papua Selatan?", "o": ["Merauke", "Asmat", "Boven Digoel", "Timika"], "f": "Merauke adalah kota paling timur di Indonesia."},
+{"t": 4, "c": "Geografi", "q": "Apa ibu kota Provinsi Bangka Belitung?", "o": ["Pangkalpinang", "Tanjung Pandan", "Muntok", "Sungailiat"], "f": "Pangkalpinang berada di Pulau Bangka, wilayah penghasil timah."},
+{"t": 4, "c": "Geografi", "q": "Kabupaten Raja Ampat termasuk provinsi mana sejak 2022?", "o": ["Papua Barat Daya", "Papua Barat", "Papua", "Maluku Utara"], "f": "Sebelum 2022, Raja Ampat masuk wilayah Papua Barat."},
+{"t": 4, "c": "Geografi", "q": "Danau Kelimutu, danau tiga warna, terletak di kabupaten mana?", "o": ["Ende", "Manggarai", "Sikka", "Ngada"], "f": "Kelimutu ada di Pulau Flores, tidak jauh dari tempat Soekarno diasingkan."},
+{"t": 4, "c": "Geografi", "q": "Pulau Weh, tempat Kota Sabang, terletak di laut mana?", "o": ["Laut Andaman", "Laut Natuna", "Laut Jawa", "Laut Sulawesi"], "f": "Pulau Weh berada di ujung utara Sumatra, berbatasan dengan Laut Andaman."},
+{"t": 4, "c": "Geografi", "q": "Gunung Semeru, gunung tertinggi di Jawa, puncaknya bernama?", "o": ["Mahameru", "Kawah Ratu", "Tri Arga", "Hargo Dumilah"], "f": "Puncak Mahameru tingginya sekitar 3.676 meter. Hargo Dumilah adalah puncak Gunung Lawu."},
+{"t": 4, "c": "Geografi", "q": "Danau Matano, salah satu danau terdalam di Indonesia, terletak di provinsi?", "o": ["Sulawesi Selatan", "Sulawesi Tengah", "Sulawesi Tenggara", "Gorontalo"], "f": "Danau Matano di Luwu Timur dalamnya sekitar 590 meter."},
+{"t": 4, "c": "Geografi", "q": "Pulau Natuna berbatasan langsung dengan laut yang diberi nama Laut Natuna Utara pada 2017. Pulau ini masuk provinsi?", "o": ["Kepulauan Riau", "Kalimantan Barat", "Bangka Belitung", "Riau"], "f": "Natuna adalah salah satu wilayah terdepan Indonesia di utara."},
+{"t": 5, "c": "Geografi", "q": "Selat apa yang memisahkan Pulau Flores dan Pulau Komodo dari Pulau Sumbawa?", "o": ["Selat Sape", "Selat Alas", "Selat Lombok", "Selat Ombai"], "f": "Selat Sape dikenal dengan arus kuat di antara Sumbawa dan Komodo."},
+{"t": 5, "c": "Geografi", "q": "Selat Ombai memisahkan Pulau Alor dengan pulau apa?", "o": ["Timor", "Flores", "Sumba", "Wetar"], "f": "Selat Ombai adalah jalur laut dalam di antara Alor dan Timor."},
+{"t": 5, "c": "Geografi", "q": "Danau Towuti, danau terbesar di Sulawesi, terletak di provinsi?", "o": ["Sulawesi Selatan", "Sulawesi Tengah", "Sulawesi Tenggara", "Sulawesi Barat"], "f": "Towuti, Matano, dan Mahalona membentuk Kompleks Danau Malili."},
+{"t": 5, "c": "Geografi", "q": "Kecamatan di Sumatra Barat yang dilalui garis khatulistiwa dan punya tugu khatulistiwa adalah?", "o": ["Bonjol", "Bukittinggi", "Padang Panjang", "Payakumbuh"], "f": "Di Bonjol, Pasaman, ada tugu khatulistiwa di tepi jalan lintas Sumatra."},
+{"t": 5, "c": "Geografi", "q": "Taman Nasional Lorentz, yang mencakup Puncak Jaya, terletak di pulau apa?", "o": ["Papua", "Seram", "Halmahera", "Sulawesi"], "f": "Lorentz adalah taman nasional terbesar di Asia Tenggara dan Warisan Dunia UNESCO sejak 1999."},
+{"t": 5, "c": "Geografi", "q": "Titik paling barat Indonesia berada di pulau kecil bernama?", "o": ["Pulau Rondo", "Pulau Weh", "Pulau Breueh", "Pulau Simeulue"], "f": "Pulau Rondo, di barat laut Pulau Weh, adalah pulau terluar paling barat."},
+{"t": 5, "c": "Geografi", "q": "Laut terdalam di Indonesia, dengan Palung Weber di dalamnya, adalah?", "o": ["Laut Banda", "Laut Sulawesi", "Laut Arafura", "Laut Maluku"], "f": "Palung Weber di Laut Banda dalamnya lebih dari 7.000 meter."},
+{"t": 1, "c": "Alam", "q": "Hewan apa yang menjadi maskot Taman Nasional Ujung Kulon?", "o": ["Badak jawa", "Harimau sumatra", "Gajah sumatra", "Komodo"], "f": "Badak jawa bercula satu kini hanya tersisa di Ujung Kulon, Banten."},
+{"t": 1, "c": "Alam", "q": "Harimau yang masih hidup di Indonesia sekarang adalah harimau?", "o": ["Sumatra", "Jawa", "Bali", "Kalimantan"], "f": "Harimau jawa dan harimau bali sudah dinyatakan punah."},
+{"t": 1, "c": "Alam", "q": "Burung apa yang menjadi inspirasi lambang Garuda Pancasila?", "o": ["Elang jawa", "Cendrawasih", "Jalak bali", "Kakatua"], "f": "Elang jawa ditetapkan sebagai satwa langka nasional karena kemiripannya dengan Garuda."},
+{"t": 1, "c": "Alam", "q": "Ikan arwana banyak ditemukan di sungai-sungai pulau mana?", "o": ["Kalimantan", "Bali", "Lombok", "Sumba"], "f": "Arwana super red berasal dari perairan Kapuas Hulu, Kalimantan Barat."},
+{"t": 1, "c": "Alam", "q": "Gunung Merapi yang sangat aktif berada di perbatasan Yogyakarta dan?", "o": ["Jawa Tengah", "Jawa Timur", "Jawa Barat", "Banten"], "f": "Merapi tercatat sebagai salah satu gunung api paling aktif di dunia."},
+{"t": 2, "c": "Alam", "q": "Gajah yang hidup di Indonesia adalah gajah sumatra dan gajah?", "o": ["Kalimantan", "Jawa", "Sulawesi", "Papua"], "f": "Gajah kalimantan hidup di wilayah utara Kalimantan, berbatasan dengan Sabah."},
+{"t": 2, "c": "Alam", "q": "Kanguru pohon hidup secara alami di pulau mana?", "o": ["Papua", "Sulawesi", "Sumatra", "Kalimantan"], "f": "Papua termasuk kawasan fauna tipe Australia, sehingga ada hewan berkantung."},
+{"t": 2, "c": "Alam", "q": "Kawasan Dieng di Jawa Tengah terkenal dengan apa?", "o": ["Dataran tinggi berkawah dan candi", "Pantai pasir putih", "Hutan bakau", "Gurun pasir"], "f": "Dieng adalah dataran tinggi vulkanik dengan Candi Arjuna dan kawah Sikidang."},
+{"t": 2, "c": "Alam", "q": "Taman Nasional Way Kambas terkenal dengan sekolah untuk hewan apa?", "o": ["Gajah", "Badak", "Harimau", "Orangutan"], "f": "Way Kambas di Lampung juga menjadi rumah suaka badak sumatra."},
+{"t": 2, "c": "Alam", "q": "Gunung Tambora terletak di pulau mana?", "o": ["Sumbawa", "Lombok", "Flores", "Bali"], "f": "Letusan Tambora pada 1815 adalah letusan terbesar dalam sejarah tercatat."},
+{"t": 2, "c": "Alam", "q": "Musim hujan di sebagian besar Indonesia dipengaruhi angin muson dari arah?", "o": ["Barat", "Timur", "Utara", "Selatan"], "f": "Muson barat membawa uap air dari Asia dan Samudra Pasifik, sekitar Oktober sampai April."},
+{"t": 3, "c": "Alam", "q": "Hewan endemik Pulau Komodo selain komodo yang menjadi makanannya adalah?", "o": ["Rusa timor", "Anoa", "Babirusa", "Banteng"], "f": "Rusa timor menjadi mangsa utama komodo di taman nasional itu."},
+{"t": 3, "c": "Alam", "q": "Burung kasuari, burung besar yang tidak bisa terbang, hidup di pulau?", "o": ["Papua", "Sumatra", "Kalimantan", "Jawa"], "f": "Kasuari termasuk fauna tipe Australia dan punya tanduk keras di kepalanya."},
+{"t": 3, "c": "Alam", "q": "Kantong semar adalah tumbuhan yang memakan apa?", "o": ["Serangga", "Ikan kecil", "Burung", "Rumput"], "f": "Daun kantong semar membentuk kantong berisi cairan untuk menjebak serangga."},
+{"t": 3, "c": "Alam", "q": "Gunung Sinabung yang aktif kembali sejak 2010 terletak di kabupaten mana?", "o": ["Karo", "Toba", "Simalungun", "Dairi"], "f": "Sinabung berada di Tanah Karo, Sumatra Utara, tak jauh dari Brastagi."},
+{"t": 3, "c": "Alam", "q": "Kaldera besar yang kini menjadi Danau Toba terbentuk dari letusan sekitar berapa tahun lalu?", "o": ["74.000 tahun", "7.400 tahun", "740 tahun", "740.000 tahun"], "f": "Letusan supervulkan Toba diperkirakan terjadi sekitar 74.000 tahun lalu."},
+{"t": 3, "c": "Alam", "q": "Hiu paus sering muncul di perairan Teluk Saleh dan Teluk Cenderawasih. Hiu paus memakan?", "o": ["Plankton dan ikan kecil", "Anjing laut", "Penyu", "Lumba-lumba"], "f": "Meski ikan terbesar di dunia, hiu paus menyaring makanan kecil dari air."},
+{"t": 4, "c": "Alam", "q": "Pohon yang menghasilkan kayu gaharu yang harum adalah?", "o": ["Aquilaria", "Jati", "Meranti", "Ulin"], "f": "Gaharu terbentuk saat pohon Aquilaria terinfeksi jamur dan mengeluarkan resin."},
+{"t": 4, "c": "Alam", "q": "Kayu ulin, kayu besi dari Kalimantan, terkenal karena?", "o": ["Sangat keras dan tahan air", "Sangat ringan", "Berbau harum", "Mudah dibengkokkan"], "f": "Ulin dipakai untuk tiang rumah panggung dan dermaga karena tahan lama di air."},
+{"t": 4, "c": "Alam", "q": "Badak sumatra adalah badak terkecil di dunia dan satu-satunya badak Asia yang?", "o": ["Bercula dua dan berbulu", "Bercula satu", "Tidak bercula", "Hidup di savana"], "f": "Badak sumatra memiliki dua cula dan bulu kemerahan di tubuhnya."},
+{"t": 4, "c": "Alam", "q": "Burung maleo menetaskan telurnya dengan memanfaatkan?", "o": ["Panas bumi atau pasir pantai", "Dierami induk betina", "Dierami induk jantan", "Sarang di pohon"], "f": "Anak maleo keluar dari pasir dan langsung bisa terbang."},
+{"t": 4, "c": "Alam", "q": "Gunung Kelud di Jawa Timur meletus besar dan abunya menutup banyak kota pada tahun?", "o": ["2014", "2004", "1994", "2020"], "f": "Letusan Kelud pada Februari 2014 membuat sejumlah bandara di Jawa tutup sementara."},
+{"t": 4, "c": "Alam", "q": "Letusan Gunung Merapi yang menewaskan juru kunci Mbah Maridjan terjadi pada tahun?", "o": ["2010", "2006", "2001", "2014"], "f": "Letusan Oktober sampai November 2010 menewaskan lebih dari 300 orang."},
+{"t": 5, "c": "Alam", "q": "Orangutan tapanuli, spesies kera besar terbaru, dideskripsikan ilmuwan pada tahun?", "o": ["2017", "2007", "1997", "2021"], "f": "Orangutan tapanuli hidup di ekosistem Batang Toru, Sumatra Utara."},
+{"t": 5, "c": "Alam", "q": "Kawasan peralihan fauna di antara garis Wallace dan garis Lydekker disebut?", "o": ["Wallacea", "Sunda", "Sahul", "Melanesia"], "f": "Wallacea meliputi Sulawesi, Nusa Tenggara, dan Maluku."},
+{"t": 5, "c": "Alam", "q": "Paparan Sunda menghubungkan Sumatra, Jawa, dan Kalimantan dengan daratan?", "o": ["Asia", "Australia", "Afrika", "Filipina"], "f": "Saat zaman es, permukaan laut turun dan Paparan Sunda menjadi daratan."},
+{"t": 5, "c": "Alam", "q": "Paparan Sahul menghubungkan Papua dengan daratan?", "o": ["Australia", "Asia", "Sulawesi", "Filipina"], "f": "Karena itu fauna Papua mirip fauna Australia, seperti hewan berkantung."},
+{"t": 5, "c": "Alam", "q": "Bunga bangkai raksasa Amorphophallus titanum berasal dari hutan pulau?", "o": ["Sumatra", "Jawa", "Kalimantan", "Papua"], "f": "Bunga ini punya perbungaan tak bercabang terbesar di dunia dan berbau busuk saat mekar."},
+{"t": 5, "c": "Alam", "q": "Anggrek hitam yang langka adalah tumbuhan khas provinsi?", "o": ["Kalimantan Timur", "Sumatra Barat", "Papua", "Bali"], "f": "Anggrek hitam (Coelogyne pandurata) menjadi maskot flora Kalimantan Timur."},
+{"t": 1, "c": "Kuliner", "q": "Rawon adalah masakan berkuah hitam khas provinsi mana?", "o": ["Jawa Timur", "Jawa Barat", "Bali", "Sumatra Barat"], "f": "Rawon paling terkenal dari Surabaya dan Malang."},
+{"t": 1, "c": "Kuliner", "q": "Mi Aceh, seblak, dan pempek. Mana yang berasal dari Jawa Barat?", "o": ["Seblak", "Mi Aceh", "Pempek", "Ketiganya"], "f": "Seblak, kerupuk basah yang dimasak pedas, populer dari Bandung."},
+{"t": 1, "c": "Kuliner", "q": "Es dawet terkenal dengan butiran hijau yang dibuat dari?", "o": ["Tepung beras atau sagu", "Agar-agar", "Kacang hijau utuh", "Rumput laut"], "f": "Warna hijaunya biasanya dari daun suji atau daun pandan."},
+{"t": 1, "c": "Kuliner", "q": "Soto betawi berkuah keruh karena memakai?", "o": ["Santan atau susu", "Kunyit", "Kecap", "Tomat"], "f": "Soto betawi berisi daging dan jeroan sapi dalam kuah santan atau susu."},
+{"t": 1, "c": "Kuliner", "q": "Dodol garut berasal dari provinsi mana?", "o": ["Jawa Barat", "Jawa Tengah", "Banten", "Jawa Timur"], "f": "Garut adalah kabupaten di Jawa Barat yang juga dikenal dengan jeruk dan kulitnya."},
+{"t": 1, "c": "Kuliner", "q": "Makanan berbahan dasar kedelai yang diolah seperti keju dan dipotong kotak adalah?", "o": ["Tahu", "Tempe", "Oncom", "Kecap"], "f": "Tahu dibuat dari sari kedelai yang digumpalkan, sedangkan tempe difermentasi dengan kapang."},
+{"t": 1, "c": "Kuliner", "q": "Sambal matah yang memakai bawang merah dan serai mentah berasal dari?", "o": ["Bali", "Aceh", "Manado", "Makassar"], "f": "Kata matah dalam bahasa Bali berarti mentah."},
+{"t": 1, "c": "Kuliner", "q": "Lontong kupang yang memakai kerang kecil adalah kuliner khas kota?", "o": ["Sidoarjo dan Surabaya", "Bandung", "Padang", "Pontianak"], "f": "Kupang adalah kerang kecil yang banyak didapat di pesisir Sidoarjo."},
+{"t": 2, "c": "Kuliner", "q": "Ayam betutu adalah masakan khas daerah mana?", "o": ["Bali", "Lombok", "Aceh", "Bengkulu"], "f": "Ayam betutu dibumbui base genep dan dimasak lama hingga bumbunya meresap."},
+{"t": 2, "c": "Kuliner", "q": "Mi kocok adalah mi berkuah kaki sapi khas kota?", "o": ["Bandung", "Medan", "Makassar", "Palembang"], "f": "Mi kocok disajikan dengan kikil, tauge, dan perasan jeruk nipis."},
+{"t": 2, "c": "Kuliner", "q": "Kue lapis legit dengan banyak lapisan tipis dipengaruhi kuliner bangsa?", "o": ["Belanda", "Portugis", "Arab", "India"], "f": "Di Belanda kue ini disebut spekkoek karena lapisannya mirip lapisan lemak."},
+{"t": 2, "c": "Kuliner", "q": "Asinan dan roti unyil adalah oleh-oleh khas kota?", "o": ["Bogor", "Cirebon", "Solo", "Medan"], "f": "Roti unyil terkenal karena ukurannya yang kecil-kecil."},
+{"t": 2, "c": "Kuliner", "q": "Konro adalah masakan iga sapi khas suku?", "o": ["Makassar", "Minangkabau", "Sunda", "Betawi"], "f": "Kuah konro berwarna gelap karena memakai kluwek."},
+{"t": 2, "c": "Kuliner", "q": "Bumbu kacang pada pecel dan gado-gado terutama dibuat dari?", "o": ["Kacang tanah", "Kacang mete", "Kacang merah", "Kacang kedelai"], "f": "Kacang tanah digoreng atau disangrai, lalu diulek bersama cabai dan gula merah."},
+{"t": 2, "c": "Kuliner", "q": "Mi gomak yang memakai mi tebal dan andaliman berasal dari suku?", "o": ["Batak", "Minangkabau", "Melayu", "Aceh"], "f": "Mi gomak disebut juga spaghetti batak."},
+{"t": 2, "c": "Kuliner", "q": "Tape dibuat dengan cara?", "o": ["Fermentasi dengan ragi", "Dibakar", "Dikeringkan", "Diasap"], "f": "Ragi mengubah pati singkong atau beras ketan menjadi gula dan sedikit alkohol."},
+{"t": 2, "c": "Kuliner", "q": "Brem, kue kering yang manis dan sedikit asam, terkenal dari daerah?", "o": ["Madiun", "Bogor", "Garut", "Kudus"], "f": "Brem dibuat dari sari tape ketan yang dikeringkan."},
+{"t": 2, "c": "Kuliner", "q": "Nasi liwet yang gurih dan dimasak dengan santan terkenal dari kota?", "o": ["Solo", "Padang", "Makassar", "Manado"], "f": "Nasi liwet Solo disajikan dengan sayur labu siam, ayam suwir, dan areh."},
+{"t": 3, "c": "Kuliner", "q": "Bumbu dasar masakan Bali yang terdiri atas banyak rempah disebut?", "o": ["Base genep", "Bumbu rujak", "Bumbu balado", "Bumbu rica"], "f": "Base genep berarti bumbu lengkap dan dipakai di banyak masakan Bali."},
+{"t": 3, "c": "Kuliner", "q": "Woku dan rica-rica adalah gaya masakan pedas dari?", "o": ["Manado", "Padang", "Aceh", "Palembang"], "f": "Woku memakai banyak daun, seperti kemangi, serai, dan daun jeruk."},
+{"t": 3, "c": "Kuliner", "q": "Sate maranggi terkenal dari daerah?", "o": ["Purwakarta", "Madura", "Padang", "Ponorogo"], "f": "Daging sate maranggi dibumbui sebelum dibakar, lalu disajikan dengan sambal tomat."},
+{"t": 3, "c": "Kuliner", "q": "Gulai ikan asam padeh adalah masakan khas suku?", "o": ["Minangkabau", "Bugis", "Dayak", "Sasak"], "f": "Asam padeh berarti asam pedas, biasanya memakai asam kandis."},
+{"t": 3, "c": "Kuliner", "q": "Ikan bakar colo-colo, dengan sambal mentah berbumbu jeruk, berasal dari?", "o": ["Maluku", "Aceh", "Jambi", "Lampung"], "f": "Colo-colo dibuat dari cabai, tomat, bawang, kecap, dan perasan jeruk."},
+{"t": 3, "c": "Kuliner", "q": "Kepiting soka adalah kepiting yang?", "o": ["Sedang berganti kulit sehingga kulitnya lunak", "Hanya hidup di sungai", "Dikeringkan", "Berasal dari Jepang"], "f": "Kepiting soka bisa dimakan utuh karena cangkangnya masih lunak."},
+{"t": 3, "c": "Kuliner", "q": "Kluwek yang menghitamkan rawon berasal dari tumbuhan?", "o": ["Pucung (kepayang)", "Kelapa", "Aren", "Kenari"], "f": "Biji kluwek beracun jika mentah, jadi harus difermentasi dulu."},
+{"t": 3, "c": "Kuliner", "q": "Sayur babanci, yang memakai banyak rempah tanpa daging utama, adalah masakan khas?", "o": ["Betawi", "Minangkabau", "Sunda", "Jawa"], "f": "Babanci adalah salah satu masakan Betawi yang kini makin jarang dijumpai."},
+{"t": 3, "c": "Kuliner", "q": "Sate bandeng tanpa duri adalah kuliner khas kota?", "o": ["Serang", "Semarang", "Sidoarjo", "Gresik"], "f": "Daging bandeng dikeluarkan, dibumbui, lalu dimasukkan lagi ke kulitnya sebelum dibakar."},
+{"t": 3, "c": "Kuliner", "q": "Kopi luwak dikenal mahal karena biji kopinya?", "o": ["Dimakan lalu dikeluarkan luwak", "Ditanam di gunung tertinggi", "Dipetik saat bulan purnama", "Dijemur selama setahun"], "f": "Fermentasi di pencernaan luwak dipercaya mengubah rasa kopinya."},
+{"t": 4, "c": "Kuliner", "q": "Bumbu dasar khas Minangkabau dari cabai yang dihaluskan kasar dan ditumis disebut?", "o": ["Lado", "Base genep", "Dabu-dabu", "Rica"], "f": "Sambal lado menjadi dasar banyak masakan Padang, seperti telur balado."},
+{"t": 4, "c": "Kuliner", "q": "Kapurung, olahan sagu berkuah dengan sayur dan ikan, berasal dari daerah?", "o": ["Luwu, Sulawesi Selatan", "Aceh", "Bangka", "Banten"], "f": "Kapurung mirip papeda, tetapi sagunya dibentuk bulatan kecil."},
+{"t": 4, "c": "Kuliner", "q": "Garang asem adalah ayam berkuah asam yang dimasak dengan dibungkus?", "o": ["Daun pisang", "Daun jati", "Kulit jagung", "Daun kelapa"], "f": "Garang asem khas Jawa Tengah, terutama Kudus dan Pati."},
+{"t": 4, "c": "Kuliner", "q": "Tempoyak adalah olahan fermentasi dari buah apa?", "o": ["Durian", "Nangka", "Cempedak", "Mangga"], "f": "Tempoyak dipakai untuk masakan di Sumatra bagian selatan dan Kalimantan."},
+{"t": 4, "c": "Kuliner", "q": "Asam kandis yang memberi rasa asam pada gulai Minang berasal dari tumbuhan sekerabat dengan?", "o": ["Manggis", "Belimbing", "Jeruk", "Asam jawa"], "f": "Asam kandis dan asam gelugur termasuk marga Garcinia, kerabat manggis."},
+{"t": 4, "c": "Kuliner", "q": "Mi celor, mi berkuah santan kental dengan udang, adalah kuliner khas kota?", "o": ["Palembang", "Pontianak", "Medan", "Jambi"], "f": "Kuah mi celor memakai kaldu udang dan santan."},
+{"t": 4, "c": "Kuliner", "q": "Ikan pindang serani dari pesisir utara Jawa Tengah memakai rempah khas berupa?", "o": ["Belimbing wuluh dan kunyit", "Kluwek", "Andaliman", "Kecap dan tauco"], "f": "Pindang serani terkenal dari Jepara dan Karimunjawa."},
+{"t": 4, "c": "Kuliner", "q": "Sate klathak dari Imogiri, Bantul, unik karena tusukannya dari?", "o": ["Jeruji besi sepeda", "Bambu", "Lidi kelapa", "Batang serai"], "f": "Jeruji besi menghantarkan panas sehingga daging matang dari dalam."},
+{"t": 4, "c": "Kuliner", "q": "Kue khas Betawi berbentuk seperti tangkai bunga yang dibuat dengan cetakan dan dicelup ke minyak panas adalah?", "o": ["Kembang goyang", "Kue cucur", "Kue rangi", "Kue ape"], "f": "Cetakannya digoyang di minyak panas agar adonan lepas."},
+{"t": 5, "c": "Kuliner", "q": "Bumbu dabu-dabu yang segar berasal dari dapur?", "o": ["Minahasa", "Gayo", "Toraja", "Banjar"], "f": "Dabu-dabu berisi cabai, tomat, dan bawang merah iris dengan perasan jeruk."},
+{"t": 5, "c": "Kuliner", "q": "Gangan asam, sayur berkuah asam khas Kalimantan Selatan, berasal dari suku?", "o": ["Banjar", "Dayak Ngaju", "Kutai", "Bugis"], "f": "Gangan berarti sayur berkuah dalam bahasa Banjar."},
+{"t": 5, "c": "Kuliner", "q": "Suwir-suwir, kudapan dari tape singkong yang dimasak dengan gula, adalah oleh-oleh khas?", "o": ["Jember", "Bandung", "Tegal", "Blitar"], "f": "Jember dikenal sebagai penghasil tape singkong."},
+{"t": 5, "c": "Kuliner", "q": "Sayur ganemo dari Papua dibuat dari daun tumbuhan apa?", "o": ["Melinjo", "Singkong", "Pepaya", "Kangkung"], "f": "Ganemo adalah sebutan melinjo di sebagian wilayah Papua."},
+{"t": 5, "c": "Kuliner", "q": "Kue lumpang, rangi, dan pancong adalah kue tradisional dari?", "o": ["Betawi", "Bugis", "Minahasa", "Banjar"], "f": "Kue rangi dibuat dari sagu dan kelapa parut, disiram saus gula merah."},
+{"t": 5, "c": "Kuliner", "q": "Ikan bilih yang digoreng kering adalah ikan endemik dari danau mana?", "o": ["Singkarak", "Toba", "Maninjau", "Kerinci"], "f": "Ikan bilih (Mystacoleucus padangensis) hidup di Danau Singkarak, Sumatra Barat."},
+{"t": 5, "c": "Kuliner", "q": "Ilabulo, olahan sagu dengan hati dan ampela ayam yang dibungkus daun pisang lalu dibakar, berasal dari?", "o": ["Gorontalo", "Ambon", "Ternate", "Kendari"], "f": "Gorontalo juga punya binte biluhuta, sup jagung dengan ikan dan kelapa parut."},
+{"t": 1, "c": "Olahraga", "q": "Olahraga bulu tangkis memakai bola yang disebut?", "o": ["Kok", "Bola tenis", "Bola pingpong", "Takraw"], "f": "Kok tradisional dibuat dari bulu angsa yang ditancapkan pada gabus."},
+{"t": 1, "c": "Olahraga", "q": "Pencak silat adalah seni bela diri asli dari?", "o": ["Indonesia dan rumpun Melayu", "Jepang", "Tiongkok", "Korea"], "f": "Pencak silat juga tumbuh di Malaysia, Brunei, dan Singapura."},
+{"t": 1, "c": "Olahraga", "q": "Berapa jumlah pemain inti satu tim sepak bola di lapangan?", "o": ["11", "9", "7", "5"], "f": "Setiap tim punya 10 pemain lapangan dan satu penjaga gawang."},
+{"t": 1, "c": "Olahraga", "q": "Susi Susanti dan Alan Budikusuma adalah atlet cabang olahraga apa?", "o": ["Bulu tangkis", "Tenis", "Renang", "Angkat besi"], "f": "Keduanya meraih emas di Olimpiade Barcelona 1992."},
+{"t": 1, "c": "Olahraga", "q": "Olahraga karapan sapi menguji kecepatan pasangan sapi yang?", "o": ["Menarik kereta kayu dengan joki", "Bertarung", "Menarik bajak di sawah", "Berenang di sungai"], "f": "Joki berdiri di kereta kayu yang ditarik sepasang sapi."},
+{"t": 2, "c": "Olahraga", "q": "Pacu jawi dari Tanah Datar mirip karapan sapi, tetapi berlangsung di?", "o": ["Sawah berlumpur", "Pantai", "Lapangan rumput", "Jalan raya"], "f": "Joki pacu jawi memegang ekor sapi sambil meluncur di lumpur sawah."},
+{"t": 2, "c": "Olahraga", "q": "Rio Haryanto adalah orang Indonesia pertama yang membalap di ajang?", "o": ["Formula 1", "MotoGP", "Reli Dakar", "NASCAR"], "f": "Rio Haryanto membalap di Formula 1 pada musim 2016."},
+{"t": 2, "c": "Olahraga", "q": "Stadion Utama Gelora Bung Karno pertama kali dipakai untuk ajang?", "o": ["Asian Games 1962", "PON 1948", "SEA Games 2011", "Piala Asia 2007"], "f": "Stadion ini dibangun dengan bantuan Uni Soviet."},
+{"t": 2, "c": "Olahraga", "q": "Sepak takraw dimainkan dengan menggunakan?", "o": ["Kaki, kepala, dan dada", "Tangan saja", "Raket", "Tongkat"], "f": "Pemain tidak boleh memakai tangan, mirip bola voli dengan kaki."},
+{"t": 2, "c": "Olahraga", "q": "Klub sepak bola Persebaya berasal dari kota?", "o": ["Surabaya", "Semarang", "Malang", "Sidoarjo"], "f": "Persebaya didirikan pada 1927 dan suporternya dikenal sebagai Bonek."},
+{"t": 2, "c": "Olahraga", "q": "Klub Arema berasal dari kota?", "o": ["Malang", "Surabaya", "Kediri", "Blitar"], "f": "Julukan Arema adalah Singo Edan."},
+{"t": 3, "c": "Olahraga", "q": "Taufik Hidayat meraih emas Olimpiade Athena 2004. Ia juga pernah menjadi juara dunia pada tahun?", "o": ["2005", "1999", "2010", "2001"], "f": "Taufik menjuarai Kejuaraan Dunia 2005 di Anaheim, Amerika Serikat."},
+{"t": 4, "c": "Olahraga", "q": "Lifter putri Indonesia yang meraih perak Olimpiade Sydney 2000 di kelas 48 kg adalah?", "o": ["Raema Lisa Rumbewas", "Sri Wahyuni", "Windy Cantika Aisah", "Nurul Akmal"], "f": "Di kelas yang sama, Sri Indriyani dari Indonesia meraih perunggu."},
+{"t": 3, "c": "Olahraga", "q": "Indonesia pertama kali menjadi tuan rumah SEA Games pada tahun?", "o": ["1979", "1987", "1997", "2011"], "f": "SEA Games 1979 digelar di Jakarta. Indonesia juga tuan rumah pada 1987, 1997, dan 2011."},
+{"t": 3, "c": "Olahraga", "q": "Provinsi mana yang menjadi tuan rumah PON 2024 bersama Sumatra Utara?", "o": ["Aceh", "Riau", "Sumatra Barat", "Jambi"], "f": "PON XXI 2024 adalah PON pertama yang digelar di dua provinsi."},
+{"t": 3, "c": "Olahraga", "q": "Tim nasional sepak bola Indonesia berlaga di Piala Asia AFC 2023 dan untuk pertama kalinya lolos ke babak?", "o": ["16 besar", "Final", "Semifinal", "Perempat final"], "f": "Indonesia lolos sebagai salah satu tim peringkat ketiga terbaik dan kalah dari Australia di 16 besar."},
+{"t": 3, "c": "Olahraga", "q": "Asian Para Games 2018 digelar di kota?", "o": ["Jakarta", "Palembang", "Bandung", "Surabaya"], "f": "Asian Para Games 2018 digelar di Jakarta pada Oktober 2018."},
+{"t": 3, "c": "Olahraga", "q": "Gelar All England pertama untuk Indonesia diraih pada 1959 oleh?", "o": ["Tan Joe Hok", "Rudy Hartono", "Ferry Sonneville", "Liem Swie King"], "f": "Tan Joe Hok juga anggota tim Piala Thomas Indonesia 1958."},
+{"t": 4, "c": "Olahraga", "q": "Indonesia pertama kali menjuarai Piala Thomas pada tahun?", "o": ["1958", "1964", "1970", "1984"], "f": "Indonesia mengalahkan Malaya, juara bertahan, di Singapura pada 1958."},
+{"t": 4, "c": "Olahraga", "q": "Indonesia menjuarai Piala Sudirman satu-satunya kali pada tahun?", "o": ["1989", "1995", "2007", "2019"], "f": "Piala Sudirman pertama digelar di Jakarta pada 1989 dan Indonesia menjadi juara."},
+{"t": 4, "c": "Olahraga", "q": "Indonesia terakhir menjuarai Piala Thomas pada tahun?", "o": ["2020", "2016", "2010", "2002"], "f": "Indonesia mengalahkan Tiongkok di final yang digelar Oktober 2021 di Aarhus, untuk edisi 2020."},
+{"t": 4, "c": "Olahraga", "q": "Atlet panjat tebing yang meraih emas Asian Games 2018 nomor speed putri adalah?", "o": ["Aries Susanti Rahayu", "Veddriq Leonardo", "Kiromal Katibin", "Rajiah Sallsabillah"], "f": "Aries Susanti dijuluki Spider-Woman dari Grobogan."},
+{"t": 4, "c": "Olahraga", "q": "Lalu Muhammad Zohri menjadi juara dunia U20 nomor lari 100 meter pada tahun?", "o": ["2018", "2016", "2020", "2022"], "f": "Zohri menang di Tampere, Finlandia, pada Juli 2018."},
+{"t": 4, "c": "Olahraga", "q": "Sirkuit Mandalika pertama kali menggelar balapan MotoGP pada tahun?", "o": ["2022", "2019", "2021", "2023"], "f": "Balapan perdana pada Maret 2022 dimenangkan Miguel Oliveira di bawah hujan."},
+{"t": 4, "c": "Olahraga", "q": "Greysia Polii berpasangan dengan siapa saat meraih emas Olimpiade Tokyo 2020?", "o": ["Apriyani Rahayu", "Nitya Krishinda Maheswari", "Meiliana Jauhari", "Siti Fadia"], "f": "Emas itu adalah emas ganda putri pertama Indonesia di Olimpiade."},
+{"t": 4, "c": "Olahraga", "q": "Medali apa yang diraih Gregoria Mariska Tunjung di tunggal putri Olimpiade Paris 2024?", "o": ["Perunggu", "Emas", "Perak", "Tidak meraih medali"], "f": "Lawannya di perebutan perunggu, Carolina Marin, mundur karena cedera."},
+{"t": 5, "c": "Olahraga", "q": "Medali Olimpiade pertama Indonesia diraih pada 1988 di Seoul dari cabang?", "o": ["Panahan", "Bulu tangkis", "Angkat besi", "Tinju"], "f": "Tiga srikandi, Nurfitriyana, Lilies Handayani, dan Kusuma Wardhani, meraih perak beregu putri."},
+{"t": 5, "c": "Olahraga", "q": "Rudy Hartono menjadi juara dunia tunggal putra bulu tangkis pada tahun?", "o": ["1980", "1977", "1983", "1975"], "f": "Kejuaraan Dunia 1980 digelar di Jakarta, di Istora Senayan."},
+{"t": 1, "c": "Sejarah", "q": "Siapa presiden kelima Republik Indonesia?", "o": ["Megawati Soekarnoputri", "Abdurrahman Wahid", "Susilo Bambang Yudhoyono", "B.J. Habibie"], "f": "Megawati menjabat pada 2001 sampai 2004."},
+{"t": 1, "c": "Sejarah", "q": "Tokoh yang dijuluki Bapak Proklamator bersama Soekarno adalah?", "o": ["Mohammad Hatta", "Sutan Sjahrir", "Ahmad Soebardjo", "Sukarni"], "f": "Soekarno dan Hatta menandatangani naskah proklamasi atas nama bangsa Indonesia."},
+{"t": 1, "c": "Sejarah", "q": "Kerajaan Majapahit berpusat di daerah yang sekarang masuk provinsi?", "o": ["Jawa Timur", "Jawa Tengah", "Jawa Barat", "Bali"], "f": "Situs ibu kota Majapahit diperkirakan berada di Trowulan, Mojokerto."},
+{"t": 1, "c": "Sejarah", "q": "Pahlawan perempuan dari Aceh yang memimpin perang melawan Belanda adalah?", "o": ["Cut Nyak Dhien", "R.A. Kartini", "Dewi Sartika", "Nyi Ageng Serang"], "f": "Cut Nyak Dhien terus bergerilya setelah suaminya, Teuku Umar, gugur."},
+{"t": 1, "c": "Sejarah", "q": "Pangeran Diponegoro berasal dari keraton mana?", "o": ["Yogyakarta", "Surakarta", "Cirebon", "Banten"], "f": "Diponegoro adalah putra Sultan Hamengkubuwana III."},
+{"t": 1, "c": "Sejarah", "q": "Hari Kemerdekaan Indonesia dirayakan setiap tanggal?", "o": ["17 Agustus", "20 Mei", "28 Oktober", "1 Juni"], "f": "Tanggal ini memperingati pembacaan proklamasi pada 1945."},
+{"t": 1, "c": "Sejarah", "q": "Bangsa Eropa yang paling lama menjajah wilayah Nusantara adalah?", "o": ["Belanda", "Portugis", "Inggris", "Spanyol"], "f": "Kekuasaan Belanda berlangsung dari masa VOC sampai Hindia Belanda."},
+{"t": 1, "c": "Sejarah", "q": "Kota Batavia pada masa kolonial sekarang bernama?", "o": ["Jakarta", "Bandung", "Semarang", "Bogor"], "f": "Sebelum menjadi Batavia, kota ini bernama Sunda Kelapa lalu Jayakarta."},
+{"t": 2, "c": "Sejarah", "q": "Candi Borobudur adalah candi untuk agama?", "o": ["Buddha", "Hindu", "Islam", "Konghucu"], "f": "Borobudur adalah candi Buddha terbesar di dunia."},
+{"t": 2, "c": "Sejarah", "q": "Siapa yang membacakan teks proklamasi kemerdekaan Indonesia?", "o": ["Soekarno", "Mohammad Hatta", "Sutan Sjahrir", "Ahmad Soebardjo"], "f": "Hatta mendampingi Soekarno saat teks dibacakan."},
+{"t": 2, "c": "Sejarah", "q": "Organisasi Budi Utomo didirikan pada tahun?", "o": ["1908", "1928", "1912", "1945"], "f": "Tanggal berdirinya, 20 Mei, kini diperingati sebagai Hari Kebangkitan Nasional."},
+{"t": 2, "c": "Sejarah", "q": "Peristiwa Rengasdengklok terjadi sehari sebelum proklamasi, tepatnya tanggal?", "o": ["16 Agustus 1945", "15 Agustus 1945", "14 Agustus 1945", "18 Agustus 1945"], "f": "Para pemuda membawa Soekarno dan Hatta ke Rengasdengklok pada dini hari 16 Agustus."},
+{"t": 2, "c": "Sejarah", "q": "Kerajaan Kutai yang meninggalkan prasasti Yupa berada di pulau?", "o": ["Kalimantan", "Sumatra", "Jawa", "Sulawesi"], "f": "Kutai Martadipura terletak di sekitar Sungai Mahakam, Kalimantan Timur."},
+{"t": 2, "c": "Sejarah", "q": "Raja Kutai yang namanya paling banyak disebut di prasasti Yupa adalah?", "o": ["Mulawarman", "Purnawarman", "Kudungga", "Aswawarman"], "f": "Mulawarman dipuji karena memberikan sedekah 20.000 ekor sapi kepada para brahmana."},
+{"t": 2, "c": "Sejarah", "q": "Kerajaan Tarumanegara berada di wilayah yang sekarang menjadi provinsi?", "o": ["Jawa Barat", "Jawa Tengah", "Banten", "Jawa Timur"], "f": "Prasastinya banyak ditemukan di Bogor dan Bekasi."},
+{"t": 2, "c": "Sejarah", "q": "Siapa pahlawan dari Maluku yang dikenal dengan nama asli Thomas Matulessy?", "o": ["Kapitan Pattimura", "Martha Christina Tiahahu", "Sultan Nuku", "Said Perintah"], "f": "Perlawanan Pattimura pada 1817 berhasil merebut Benteng Duurstede di Saparua."},
+{"t": 2, "c": "Sejarah", "q": "Pahlawan nasional asal Sulawesi Selatan yang dijuluki Ayam Jantan dari Timur adalah?", "o": ["Sultan Hasanuddin", "Arung Palakka", "Andi Djemma", "Ranggong Daeng Romo"], "f": "Julukan itu diberikan Belanda karena keberaniannya melawan VOC."},
+{"t": 2, "c": "Sejarah", "q": "Fatmawati adalah istri dari?", "o": ["Soekarno", "Mohammad Hatta", "Sutan Sjahrir", "Soeharto"], "f": "Fatmawati menjahit Bendera Pusaka dan menjadi ibu negara pertama."},
+{"t": 2, "c": "Sejarah", "q": "Kota yang menjadi ibu kota Republik selama perang kemerdekaan, 1946 sampai 1949, adalah?", "o": ["Yogyakarta", "Bandung", "Bukittinggi", "Surabaya"], "f": "Ibu kota kembali ke Jakarta setelah pengakuan kedaulatan."},
+{"t": 3, "c": "Sejarah", "q": "Teks proklamasi yang diketik mendapat perubahan kata dari 'wakil-wakil bangsa Indonesia' menjadi?", "o": ["Atas nama bangsa Indonesia", "Rakyat Indonesia", "Pemuda Indonesia", "Pemerintah Indonesia"], "f": "Naskah ketikan Sayuti Melik itulah yang menjadi teks proklamasi otentik."},
+{"t": 3, "c": "Sejarah", "q": "Tokoh muda yang termasuk penggerak Peristiwa Rengasdengklok adalah?", "o": ["Sukarni dan Wikana", "Ahmad Soebardjo", "Radjiman Wedyodiningrat", "Soepomo"], "f": "Sukarni, Wikana, dan Chaerul Saleh termasuk golongan muda yang mendesak proklamasi segera."},
+{"t": 3, "c": "Sejarah", "q": "Siapa tokoh golongan tua yang menjemput Soekarno dan Hatta dari Rengasdengklok?", "o": ["Ahmad Soebardjo", "Sukarni", "Chaerul Saleh", "Wikana"], "f": "Soebardjo menjamin proklamasi akan dibacakan paling lambat esok harinya."},
+{"t": 3, "c": "Sejarah", "q": "Organisasi Sarekat Islam dipimpin tokoh yang dijuluki Raja Jawa Tanpa Mahkota. Siapa dia?", "o": ["H.O.S. Tjokroaminoto", "Haji Samanhudi", "Agus Salim", "Soekarno"], "f": "Rumah Tjokroaminoto di Surabaya pernah menjadi tempat indekos Soekarno muda."},
+{"t": 3, "c": "Sejarah", "q": "Raja Sriwijaya yang namanya tercatat di Prasasti Kedukan Bukit adalah?", "o": ["Dapunta Hyang Sri Jayanasa", "Balaputradewa", "Sanggramawijaya", "Purnawarman"], "f": "Prasasti ini mencatat perjalanan suci Dapunta Hyang pada 682 Masehi."},
+{"t": 3, "c": "Sejarah", "q": "Kerajaan Mataram Islam didirikan oleh?", "o": ["Panembahan Senopati", "Sultan Agung", "Ki Ageng Pemanahan", "Amangkurat I"], "f": "Panembahan Senopati, atau Danang Sutawijaya, adalah putra Ki Ageng Pemanahan."},
+{"t": 3, "c": "Sejarah", "q": "Kerajaan Samudra Pasai terletak di wilayah yang sekarang menjadi provinsi?", "o": ["Aceh", "Sumatra Utara", "Riau", "Sumatra Barat"], "f": "Makam Sultan Malik as-Saleh, raja pertamanya, ada di Aceh Utara."},
+{"t": 3, "c": "Sejarah", "q": "Raja Singasari terakhir yang tewas akibat serangan Jayakatwang adalah?", "o": ["Kertanegara", "Ken Arok", "Tohjaya", "Raden Wijaya"], "f": "Menantunya, Raden Wijaya, kemudian mendirikan Majapahit."},
+{"t": 3, "c": "Sejarah", "q": "Benteng Vredeburg yang kini menjadi museum terletak di kota?", "o": ["Yogyakarta", "Semarang", "Surakarta", "Magelang"], "f": "Benteng ini berada di ujung selatan Jalan Malioboro."},
+{"t": 3, "c": "Sejarah", "q": "Pahlawan dari Bali yang gugur dalam Puputan Margarana pada 1946 adalah?", "o": ["I Gusti Ngurah Rai", "I Gusti Ketut Jelantik", "Anak Agung Made Agung", "I Gusti Ngurah Made Agung"], "f": "Bandara Internasional di Bali dinamai Ngurah Rai untuk mengenangnya."},
+{"t": 3, "c": "Sejarah", "q": "Peristiwa Rawagede pada 1947, ketika tentara Belanda menembak ratusan warga, terjadi di dekat kota?", "o": ["Karawang", "Bekasi", "Purwakarta", "Subang"], "f": "Pada 2011 pengadilan Belanda memerintahkan ganti rugi untuk para janda korban."},
+{"t": 3, "c": "Sejarah", "q": "Jenderal Sudirman memimpin perang gerilya setelah Belanda melancarkan?", "o": ["Agresi Militer II", "Agresi Militer I", "Perjanjian Linggarjati", "Konferensi Meja Bundar"], "f": "Agresi Militer II dimulai 19 Desember 1948 dengan serangan ke Yogyakarta."},
+{"t": 3, "c": "Sejarah", "q": "Siapa yang menjadi Panglima Besar TKR pertama, dipilih dalam rapat pada November 1945?", "o": ["Sudirman", "Oerip Soemohardjo", "A.H. Nasution", "Gatot Subroto"], "f": "Oerip Soemohardjo sebelumnya ditunjuk sebagai kepala staf umum."},
+{"t": 3, "c": "Sejarah", "q": "Sumpah Pemuda diikrarkan di akhir kongres pemuda ke berapa?", "o": ["Kedua", "Pertama", "Ketiga", "Keempat"], "f": "Kongres Pemuda Pertama digelar pada 1926."},
+{"t": 3, "c": "Sejarah", "q": "Siapa pahlawan nasional dari Jawa Barat yang mendirikan Sakola Istri pada 1904?", "o": ["Dewi Sartika", "Kartini", "Rohana Kudus", "Maria Walanda Maramis"], "f": "Sekolah ini kemudian berganti nama menjadi Sakola Kautamaan Istri."},
+{"t": 3, "c": "Sejarah", "q": "Rohana Kudus dikenal sebagai wartawati perempuan pertama Indonesia. Ia berasal dari?", "o": ["Sumatra Barat", "Aceh", "Sulawesi Utara", "Jawa Tengah"], "f": "Ia mendirikan surat kabar Soenting Melajoe pada 1912."},
+{"t": 4, "c": "Sejarah", "q": "Tiga Serangkai pendiri Indische Partij adalah Douwes Dekker, Tjipto Mangoenkoesoemo, dan?", "o": ["Suwardi Suryaningrat", "H.O.S. Tjokroaminoto", "Dr. Soetomo", "Wahidin Sudirohusodo"], "f": "Suwardi Suryaningrat kemudian dikenal sebagai Ki Hajar Dewantara."},
+{"t": 4, "c": "Sejarah", "q": "Tulisan Suwardi Suryaningrat yang membuatnya dibuang ke Belanda berjudul?", "o": ["Als ik eens Nederlander was", "Max Havelaar", "Indonesia Menggugat", "Door Duisternis tot Licht"], "f": "Judulnya berarti 'Seandainya Aku Seorang Belanda', kritik atas perayaan kemerdekaan Belanda di tanah jajahan."},
+{"t": 4, "c": "Sejarah", "q": "Dokter Jawa yang menggagas dana pelajar dan mengilhami berdirinya Budi Utomo adalah?", "o": ["Wahidin Sudirohusodo", "Soetomo", "Tjipto Mangoenkoesoemo", "Gunawan Mangunkusumo"], "f": "Soetomo dan para pelajar STOVIA kemudian mendirikan Budi Utomo pada 1908."},
+{"t": 4, "c": "Sejarah", "q": "Sekolah dokter tempat Budi Utomo didirikan adalah?", "o": ["STOVIA", "ELS", "HBS", "MULO"], "f": "Gedung STOVIA di Jakarta kini menjadi Museum Kebangkitan Nasional."},
+{"t": 4, "c": "Sejarah", "q": "Kerajaan Demak dipimpin pertama kali oleh?", "o": ["Raden Patah", "Sultan Trenggana", "Pati Unus", "Sunan Kalijaga"], "f": "Raden Patah disebut sebagai keturunan raja Majapahit."},
+{"t": 4, "c": "Sejarah", "q": "Raja Demak yang memimpin serangan ke Portugis di Malaka pada 1513 adalah?", "o": ["Pati Unus", "Raden Patah", "Sultan Trenggana", "Fatahillah"], "f": "Karena menyeberangi laut ke utara, Pati Unus dijuluki Pangeran Sabrang Lor."},
+{"t": 4, "c": "Sejarah", "q": "Fatahillah merebut Sunda Kelapa dari pengaruh Portugis pada 1527 lalu menamainya?", "o": ["Jayakarta", "Batavia", "Banten", "Pakuan"], "f": "Tanggal 22 Juni 1527 kemudian dijadikan hari jadi Kota Jakarta."},
+{"t": 4, "c": "Sejarah", "q": "Kerajaan Sunda dengan ibu kota Pakuan Pajajaran mencapai kejayaan di bawah raja?", "o": ["Sri Baduga Maharaja", "Purnawarman", "Raden Wijaya", "Hayam Wuruk"], "f": "Sri Baduga Maharaja dikenal dalam tradisi Sunda sebagai Prabu Siliwangi."},
+{"t": 4, "c": "Sejarah", "q": "Prasasti Batutulis di Bogor dibuat untuk mengenang raja?", "o": ["Sri Baduga Maharaja", "Purnawarman", "Mulawarman", "Airlangga"], "f": "Prasasti ini dibuat oleh Prabu Surawisesa, putranya."},
+{"t": 4, "c": "Sejarah", "q": "Raja Kahuripan yang terkenal membangun bendungan di Sungai Brantas adalah?", "o": ["Airlangga", "Kertanegara", "Jayabaya", "Mpu Sindok"], "f": "Airlangga kemudian membagi kerajaannya menjadi Jenggala dan Panjalu."},
+{"t": 4, "c": "Sejarah", "q": "Perang Padri pada awalnya adalah pertentangan antara kaum ulama dan?", "o": ["Kaum adat", "Belanda", "Inggris", "Kerajaan Aceh"], "f": "Belanda masuk setelah kaum adat meminta bantuan, sehingga perang berubah menjadi perlawanan terhadap kolonial."},
+{"t": 4, "c": "Sejarah", "q": "Perang Aceh melawan Belanda dimulai pada tahun?", "o": ["1873", "1825", "1908", "1945"], "f": "Perang Aceh termasuk perang terpanjang yang pernah dihadapi Belanda di Nusantara."},
+{"t": 4, "c": "Sejarah", "q": "Penasihat Belanda yang menyamar mempelajari Islam dan merancang strategi menaklukkan Aceh adalah?", "o": ["Snouck Hurgronje", "Van Heutsz", "Daendels", "Van den Bosch"], "f": "Christiaan Snouck Hurgronje memakai nama Abdul Ghaffar saat di Mekkah."},
+{"t": 4, "c": "Sejarah", "q": "Perang Puputan Jagaraga di Bali pada 1849 dipimpin oleh?", "o": ["I Gusti Ketut Jelantik", "I Gusti Ngurah Rai", "Raja Badung", "Anak Agung Gede Agung"], "f": "Patih Jelantik terkenal dengan ucapan bahwa kerajaan tidak akan tunduk pada selembar kertas."},
+{"t": 4, "c": "Sejarah", "q": "Organisasi perempuan Aisyiyah lahir sebagai bagian dari organisasi?", "o": ["Muhammadiyah", "Nahdlatul Ulama", "Sarekat Islam", "Budi Utomo"], "f": "Aisyiyah didirikan pada 1917 oleh Siti Walidah, istri K.H. Ahmad Dahlan."},
+{"t": 4, "c": "Sejarah", "q": "Kongres Perempuan Indonesia pertama, yang tanggalnya kini menjadi Hari Ibu, digelar di kota?", "o": ["Yogyakarta", "Jakarta", "Surabaya", "Bandung"], "f": "Kongres itu berlangsung pada 22 sampai 25 Desember 1928."},
+{"t": 4, "c": "Sejarah", "q": "Soekarno dan Hatta diasingkan ke Bangka pada masa Agresi Militer II. Soekarno sebelumnya sempat ditahan di?", "o": ["Brastagi dan Parapat", "Ende dan Bengkulu", "Boven Digoel", "Banda Neira"], "f": "Setelah itu ia dipindahkan ke Muntok, Bangka, bersama para pemimpin lain."},
+{"t": 4, "c": "Sejarah", "q": "Perjanjian Roem-Roijen tahun 1949 diwakili Indonesia oleh?", "o": ["Mohamad Roem", "Sutan Sjahrir", "Amir Sjarifuddin", "Ali Sastroamidjojo"], "f": "Perjanjian ini membuka jalan bagi kembalinya pemerintah RI ke Yogyakarta."},
+{"t": 4, "c": "Sejarah", "q": "Delegasi Indonesia dalam Konferensi Meja Bundar dipimpin oleh?", "o": ["Mohammad Hatta", "Soekarno", "Sutan Sjahrir", "Mohamad Roem"], "f": "KMB digelar di Den Haag dari Agustus sampai November 1949."},
+{"t": 4, "c": "Sejarah", "q": "Peristiwa Merah Putih di Manado pada 14 Februari 1946 adalah?", "o": ["Perebutan kekuasaan dari Belanda oleh pasukan KNIL pribumi", "Pertempuran laut melawan Jepang", "Pendaratan Sekutu", "Kongres pemuda Sulawesi"], "f": "Tokoh utamanya antara lain Taulu, Wuisan, dan Bernard Wilhelm Lapian."},
+{"t": 5, "c": "Sejarah", "q": "Prasasti Talang Tuo (684 Masehi) berisi tentang?", "o": ["Pembuatan taman Sriksetra untuk kemakmuran semua makhluk", "Kutukan bagi pemberontak", "Kemenangan atas Jawa", "Sumpah setia raja"], "f": "Taman itu dibuat atas perintah Dapunta Hyang Sri Jayanasa."},
+{"t": 5, "c": "Sejarah", "q": "Prasasti Kota Kapur dari Sriwijaya ditemukan di pulau?", "o": ["Bangka", "Belitung", "Sumatra", "Jawa"], "f": "Isinya kutukan bagi yang memberontak, juga menyebut rencana menyerang Bhumi Jawa."},
+{"t": 5, "c": "Sejarah", "q": "Raja Mataram Kuno dari wangsa Sanjaya yang menyatukan kekuasaan dengan menikahi putri Sailendra, Pramodawardhani, adalah?", "o": ["Rakai Pikatan", "Rakai Panangkaran", "Balaputradewa", "Dyah Balitung"], "f": "Rakai Pikatan dikaitkan dengan pembangunan Candi Prambanan."},
+{"t": 5, "c": "Sejarah", "q": "Raja Sailendra yang kemudian menjadi raja Sriwijaya setelah tersingkir dari Jawa adalah?", "o": ["Balaputradewa", "Samaratungga", "Rakai Pikatan", "Dharanindra"], "f": "Prasasti Nalanda di India menyebut Balaputradewa sebagai raja Suwarnadwipa."},
+{"t": 5, "c": "Sejarah", "q": "Mpu Sindok memindahkan pusat kerajaan Mataram Kuno dari Jawa Tengah ke Jawa Timur sekitar tahun?", "o": ["929", "732", "1222", "1293"], "f": "Ia mendirikan wangsa Isyana."},
+{"t": 5, "c": "Sejarah", "q": "Kitab Sutasoma yang memuat frasa Bhinneka Tunggal Ika ditulis oleh?", "o": ["Mpu Tantular", "Mpu Prapanca", "Mpu Kanwa", "Mpu Sedah"], "f": "Kakawin Sutasoma ditulis pada masa Majapahit, di zaman Hayam Wuruk."},
+{"t": 5, "c": "Sejarah", "q": "Raja Majapahit yang memerintah saat Gajah Mada mengucapkan Sumpah Palapa adalah?", "o": ["Tribhuwana Tunggadewi", "Hayam Wuruk", "Jayanegara", "Raden Wijaya"], "f": "Sumpah Palapa diucapkan sekitar 1336, ketika Gajah Mada diangkat menjadi mahapatih."},
+{"t": 5, "c": "Sejarah", "q": "Pemberontakan yang membuat Raja Jayanegara harus diselamatkan Gajah Mada ke Desa Bedander adalah pemberontakan?", "o": ["Kuti", "Ranggalawe", "Sora", "Nambi"], "f": "Pemberontakan Ra Kuti terjadi sekitar 1319."},
+{"t": 5, "c": "Sejarah", "q": "Kesultanan Ternate dan Tidore bersaing, masing-masing bersekutu dengan bangsa Eropa. Tidore bersekutu dengan?", "o": ["Spanyol", "Portugis", "Belanda", "Inggris"], "f": "Ternate pernah bersekutu dengan Portugis, lalu Belanda."},
+{"t": 5, "c": "Sejarah", "q": "Sultan Tidore yang berhasil mengusir Belanda dan dijuluki Lord of Fortune oleh Inggris adalah?", "o": ["Sultan Nuku", "Sultan Baabullah", "Sultan Khairun", "Sultan Zainal Abidin"], "f": "Sultan Nuku berjuang pada akhir abad ke-18."},
+{"t": 5, "c": "Sejarah", "q": "Perjanjian Bongaya tahun 1667 merugikan kerajaan mana?", "o": ["Gowa", "Banten", "Mataram", "Ternate"], "f": "Perjanjian ini ditandatangani Sultan Hasanuddin setelah kalah dari VOC dan Arung Palakka."},
+{"t": 5, "c": "Sejarah", "q": "Gubernur Jenderal yang memimpin pasukan Belanda menaklukkan Aceh dan kemudian menerapkan Korte Verklaring adalah?", "o": ["J.B. van Heutsz", "H.W. Daendels", "J. van den Bosch", "A.W.L. Idenburg"], "f": "Korte Verklaring adalah pernyataan pendek tanda tunduknya penguasa lokal."},
+{"t": 5, "c": "Sejarah", "q": "Volksraad, dewan rakyat bentukan Belanda, mulai bersidang pada tahun?", "o": ["1918", "1908", "1928", "1942"], "f": "Volksraad hanya berwenang memberi nasihat kepada gubernur jenderal."},
+{"t": 5, "c": "Sejarah", "q": "Petisi Soetardjo tahun 1936 meminta Belanda untuk?", "o": ["Memberi Hindia Belanda status otonomi dalam sepuluh tahun", "Membubarkan Volksraad", "Memindahkan ibu kota", "Menghapus kerja rodi"], "f": "Petisi itu ditolak Belanda pada 1938."},
+{"t": 5, "c": "Sejarah", "q": "Perhimpunan Indonesia menerbitkan majalah dengan nama?", "o": ["Indonesia Merdeka", "Fikiran Ra'jat", "Soeara Rakjat", "Daulat Ra'jat"], "f": "Majalah itu terbit di Belanda dan menyuarakan kemerdekaan penuh."},
+{"t": 5, "c": "Sejarah", "q": "Organisasi bentukan Jepang yang dipimpin Empat Serangkai, yaitu Soekarno, Hatta, Ki Hajar Dewantara, dan K.H. Mas Mansur, adalah?", "o": ["Putera", "PETA", "Jawa Hokokai", "Gerakan Tiga A"], "f": "Putera adalah singkatan dari Pusat Tenaga Rakyat, berdiri pada 1943."},
+{"t": 5, "c": "Sejarah", "q": "Pemberontakan PETA di Blitar pada Februari 1945 dipimpin oleh?", "o": ["Supriyadi", "Sudirman", "Zainal Mustafa", "Muradi"], "f": "Nasib Supriyadi setelah pemberontakan itu tidak pernah diketahui pasti."},
+{"t": 5, "c": "Sejarah", "q": "Badan yang dibentuk Jepang pada 7 Agustus 1945 untuk menyiapkan kemerdekaan dan diketuai Soekarno adalah?", "o": ["PPKI", "BPUPKI", "Chuo Sangi In", "Jawa Hokokai"], "f": "Dalam bahasa Jepang disebut Dokuritsu Junbi Inkai."},
+{"t": 5, "c": "Sejarah", "q": "Sidang pertama BPUPKI berlangsung pada tanggal?", "o": ["29 Mei sampai 1 Juni 1945", "10 sampai 17 Juli 1945", "18 Agustus 1945", "22 Juni 1945"], "f": "Dalam sidang ini Soekarno menyampaikan pidato tentang Pancasila pada 1 Juni."},
+{"t": 5, "c": "Sejarah", "q": "Konferensi Malino tahun 1946 diselenggarakan Belanda untuk?", "o": ["Membentuk negara-negara bagian di luar Jawa", "Menyerahkan kedaulatan", "Mengakhiri Perang Aceh", "Merundingkan Irian Barat"], "f": "Penggagasnya adalah Letnan Gubernur Jenderal H.J. van Mook."},
+{"t": 5, "c": "Sejarah", "q": "Negara bagian bentukan Belanda yang beribu kota di Makassar adalah?", "o": ["Negara Indonesia Timur", "Negara Pasundan", "Negara Sumatra Timur", "Negara Jawa Timur"], "f": "NIT dibentuk pada Desember 1946 dalam Konferensi Denpasar."},
+{"t": 1, "c": "Kenegaraan", "q": "Ibu kota negara Indonesia yang sedang dibangun di Kalimantan Timur bernama?", "o": ["Nusantara", "Garuda", "Pancasila", "Mahakam"], "f": "Ibu Kota Nusantara ditetapkan lewat Undang-Undang Nomor 3 Tahun 2022."},
+{"t": 1, "c": "Kenegaraan", "q": "Lembaga yang membuat undang-undang bersama presiden adalah?", "o": ["DPR", "MA", "BPK", "KPU"], "f": "Setiap rancangan undang-undang dibahas DPR dan presiden untuk mendapat persetujuan bersama."},
+{"t": 1, "c": "Kenegaraan", "q": "Siapa yang memimpin pemerintahan di tingkat kabupaten?", "o": ["Bupati", "Gubernur", "Wali kota", "Camat"], "f": "Wali kota memimpin daerah berstatus kota, sedangkan bupati memimpin kabupaten."},
+{"t": 1, "c": "Kenegaraan", "q": "Pada usia berapa warga negara Indonesia mulai punya hak pilih dalam pemilu?", "o": ["17 tahun", "15 tahun", "21 tahun", "25 tahun"], "f": "Warga yang sudah atau pernah kawin juga punya hak pilih walau belum 17 tahun."},
+{"t": 1, "c": "Kenegaraan", "q": "Organisasi negara-negara Asia Tenggara yang ikut didirikan Indonesia adalah?", "o": ["ASEAN", "APEC", "OPEC", "NATO"], "f": "ASEAN didirikan di Bangkok pada 8 Agustus 1967."},
+{"t": 2, "c": "Kenegaraan", "q": "Sekretariat ASEAN berkedudukan di kota?", "o": ["Jakarta", "Bangkok", "Singapura", "Kuala Lumpur"], "f": "Gedung Sekretariat ASEAN berada di Jalan Sisingamangaraja, Jakarta Selatan."},
+{"t": 2, "c": "Kenegaraan", "q": "Wakil Indonesia yang menandatangani Deklarasi Bangkok saat ASEAN didirikan adalah?", "o": ["Adam Malik", "Soeharto", "Mohammad Hatta", "Ali Alatas"], "f": "Adam Malik saat itu menjabat menteri luar negeri."},
+{"t": 2, "c": "Kenegaraan", "q": "Masa jabatan anggota DPR dalam satu periode adalah?", "o": ["5 tahun", "4 tahun", "6 tahun", "7 tahun"], "f": "Anggota DPR dipilih lewat pemilu setiap lima tahun dan boleh dipilih kembali."},
+{"t": 2, "c": "Kenegaraan", "q": "Indonesia diterima menjadi anggota PBB pada tahun?", "o": ["1950", "1945", "1949", "1955"], "f": "Indonesia menjadi anggota ke-60 PBB pada 28 September 1950."},
+{"t": 2, "c": "Kenegaraan", "q": "Wali kota di DKI Jakarta dipilih dengan cara?", "o": ["Diangkat oleh gubernur", "Dipilih langsung oleh rakyat", "Dipilih DPRD kota", "Ditunjuk presiden"], "f": "Kota-kota di Jakarta berstatus kota administratif, tanpa DPRD kota."},
+{"t": 2, "c": "Kenegaraan", "q": "Pemilu yang memilih presiden dan anggota legislatif pada hari yang sama pertama kali digelar pada tahun?", "o": ["2019", "2014", "2009", "2004"], "f": "Pemilu serentak itu juga diulang pada 14 Februari 2024."},
+{"t": 2, "c": "Kenegaraan", "q": "Bendera Pusaka yang asli terakhir kali dikibarkan pada upacara 17 Agustus tahun?", "o": ["1968", "1945", "1950", "1985"], "f": "Sejak 1969, yang dikibarkan adalah duplikatnya karena bendera asli sudah rapuh."},
+{"t": 3, "c": "Kenegaraan", "q": "Perbandingan lebar dan panjang Bendera Merah Putih adalah?", "o": ["2 : 3", "1 : 2", "3 : 4", "1 : 1"], "f": "Ketentuan ini tercantum dalam Undang-Undang Nomor 24 Tahun 2009."},
+{"t": 3, "c": "Kenegaraan", "q": "Berapa jumlah bulu pada pangkal ekor Garuda Pancasila?", "o": ["19", "17", "8", "45"], "f": "Angka 17, 8, 19, dan 45 pada bulu Garuda melambangkan tanggal proklamasi 17-8-1945."},
+{"t": 3, "c": "Kenegaraan", "q": "Garis hitam tebal di tengah perisai Garuda Pancasila melambangkan?", "o": ["Garis khatulistiwa", "Sungai Bengawan Solo", "Jalur rempah", "Pegunungan Bukit Barisan"], "f": "Indonesia dilalui garis khatulistiwa."},
+{"t": 3, "c": "Kenegaraan", "q": "Lagu Indonesia Raya versi lengkap terdiri atas berapa stanza?", "o": ["3", "2", "4", "1"], "f": "Dalam upacara biasanya hanya stanza pertama yang dinyanyikan."},
+{"t": 3, "c": "Kenegaraan", "q": "Peraturan pemerintah pengganti undang-undang (perppu) dapat dibuat presiden dalam keadaan?", "o": ["Kegentingan yang memaksa", "Masa reses DPR saja", "Atas permintaan MA", "Setiap awal tahun anggaran"], "f": "Perppu harus mendapat persetujuan DPR dalam persidangan berikutnya."},
+{"t": 3, "c": "Kenegaraan", "q": "Mahkamah Konstitusi terdiri atas berapa hakim konstitusi?", "o": ["9", "7", "11", "5"], "f": "Tiga diajukan Mahkamah Agung, tiga oleh DPR, dan tiga oleh presiden."},
+{"t": 3, "c": "Kenegaraan", "q": "Lembaga yang mengusulkan pengangkatan hakim agung dan menjaga kehormatan hakim adalah?", "o": ["Komisi Yudisial", "Mahkamah Konstitusi", "Kejaksaan Agung", "Ombudsman"], "f": "Komisi Yudisial diatur dalam Pasal 24B UUD 1945."},
+{"t": 3, "c": "Kenegaraan", "q": "Lembaga yang mengawasi pelayanan publik dan menerima aduan warga tentang maladministrasi adalah?", "o": ["Ombudsman Republik Indonesia", "BPK", "KPK", "Komnas HAM"], "f": "Ombudsman bisa memberi rekomendasi kepada instansi yang dilaporkan."},
+{"t": 3, "c": "Kenegaraan", "q": "Pemilu 1955 memilih anggota DPR dan anggota lembaga apa?", "o": ["Konstituante", "MPR", "DPD", "Volksraad"], "f": "Konstituante bertugas menyusun undang-undang dasar baru, tetapi dibubarkan pada 1959."},
+{"t": 3, "c": "Kenegaraan", "q": "Lebar laut teritorial Indonesia, diukur dari garis pangkal, adalah?", "o": ["12 mil laut", "3 mil laut", "24 mil laut", "200 mil laut"], "f": "Zona ekonomi eksklusif membentang sampai 200 mil laut."},
+{"t": 3, "c": "Kenegaraan", "q": "KTT G20 tahun 2022, saat Indonesia memegang presidensi, digelar di?", "o": ["Bali", "Jakarta", "Labuan Bajo", "Yogyakarta"], "f": "KTT berlangsung di Nusa Dua pada November 2022."},
+{"t": 4, "c": "Kenegaraan", "q": "Konvensi PBB yang mengakui Indonesia sebagai negara kepulauan adalah?", "o": ["UNCLOS 1982", "Konvensi Jenewa 1949", "Piagam PBB 1945", "Konvensi Wina 1961"], "f": "UNCLOS menjadi pengakuan internasional atas gagasan Deklarasi Djuanda."},
+{"t": 4, "c": "Kenegaraan", "q": "Siapa presiden Republik Indonesia Serikat?", "o": ["Soekarno", "Mohammad Hatta", "Sutan Sjahrir", "Assaat"], "f": "Mohammad Hatta menjadi perdana menteri RIS."},
+{"t": 4, "c": "Kenegaraan", "q": "Saat Soekarno menjadi presiden RIS, siapa yang menjadi pemangku jabatan presiden Republik Indonesia di Yogyakarta?", "o": ["Assaat", "Sjafruddin Prawiranegara", "Mohammad Natsir", "Mohamad Roem"], "f": "Assaat menjabat dari Desember 1949 sampai Agustus 1950."},
+{"t": 4, "c": "Kenegaraan", "q": "Konstitusi yang berlaku di Indonesia dari Agustus 1950 sampai Juli 1959 adalah?", "o": ["UUD Sementara 1950", "Konstitusi RIS", "UUD 1945", "Piagam Jakarta"], "f": "UUDS 1950 menganut sistem parlementer."},
+{"t": 4, "c": "Kenegaraan", "q": "Surat Perintah Sebelas Maret (Supersemar) dikeluarkan pada tahun?", "o": ["1966", "1965", "1967", "1968"], "f": "Supersemar memberi wewenang kepada Soeharto untuk memulihkan keamanan."},
+{"t": 4, "c": "Kenegaraan", "q": "Undang-undang otonomi khusus Papua yang pertama adalah UU Nomor 21 Tahun?", "o": ["2001", "1999", "2004", "2008"], "f": "Undang-undang ini diubah pada 2008 dan 2021."},
+{"t": 4, "c": "Kenegaraan", "q": "Keistimewaan Daerah Istimewa Yogyakarta diatur dalam undang-undang tahun?", "o": ["2012", "2001", "1999", "2016"], "f": "UU Nomor 13 Tahun 2012 mengatur antara lain pengisian jabatan gubernur."},
+{"t": 4, "c": "Kenegaraan", "q": "Mahkamah Konstitusi Republik Indonesia dibentuk pada tahun?", "o": ["2003", "1998", "1999", "2008"], "f": "MK lahir dari amandemen ketiga UUD 1945."},
+{"t": 4, "c": "Kenegaraan", "q": "Komnas HAM dibentuk pertama kali pada tahun?", "o": ["1993", "1998", "1985", "2000"], "f": "Awalnya dibentuk lewat keputusan presiden, lalu diperkuat UU Nomor 39 Tahun 1999."},
+{"t": 4, "c": "Kenegaraan", "q": "Pilkada serentak di seluruh Indonesia untuk gubernur, bupati, dan wali kota pertama kali digelar pada tahun?", "o": ["2024", "2019", "2015", "2020"], "f": "Pilkada serentak nasional berlangsung pada 27 November 2024."},
+{"t": 5, "c": "Kenegaraan", "q": "Usul perubahan pasal UUD 1945 dapat diagendakan dalam sidang MPR jika diajukan sekurang-kurangnya oleh?", "o": ["Sepertiga anggota MPR", "Setengah anggota DPR", "Presiden", "Dua pertiga anggota DPD"], "f": "Ketentuan ini ada di Pasal 37 ayat (1) UUD 1945."},
+{"t": 5, "c": "Kenegaraan", "q": "Grasi dan rehabilitasi diberikan presiden dengan memperhatikan pertimbangan?", "o": ["Mahkamah Agung", "DPR", "Mahkamah Konstitusi", "Komisi Yudisial"], "f": "Amnesti dan abolisi diberikan dengan memperhatikan pertimbangan DPR (Pasal 14)."},
+{"t": 5, "c": "Kenegaraan", "q": "Amnesti dan abolisi diberikan presiden dengan memperhatikan pertimbangan?", "o": ["DPR", "Mahkamah Agung", "MPR", "Kejaksaan Agung"], "f": "Grasi dan rehabilitasi memakai pertimbangan Mahkamah Agung."},
+{"t": 5, "c": "Kenegaraan", "q": "Menurut Pasal 2 ayat (2) UUD 1945, MPR bersidang sedikitnya?", "o": ["Sekali dalam lima tahun", "Sekali setahun", "Dua kali setahun", "Sekali dalam sepuluh tahun"], "f": "Sidang itu dilakukan di ibu kota negara."},
+{"t": 5, "c": "Kenegaraan", "q": "Ketentuan bahwa presiden memegang kekuasaan tertinggi atas Angkatan Darat, Laut, dan Udara tercantum dalam pasal?", "o": ["Pasal 10", "Pasal 4", "Pasal 12", "Pasal 30"], "f": "Pasal 11 mengatur pernyataan perang yang memerlukan persetujuan DPR."},
+{"t": 5, "c": "Kenegaraan", "q": "Kabinet pertama Republik Indonesia yang dibentuk September 1945 bersifat?", "o": ["Presidensial", "Parlementer", "Koalisi nasional", "Darurat militer"], "f": "Sejak November 1945 sistem berubah ke parlementer dengan Sjahrir sebagai perdana menteri."},
+{"t": 5, "c": "Kenegaraan", "q": "Maklumat Wakil Presiden Nomor X tanggal 16 Oktober 1945 memberi Komite Nasional Indonesia Pusat wewenang?", "o": ["Legislatif", "Yudikatif", "Militer", "Diplomatik"], "f": "Sebelumnya KNIP hanya membantu presiden."},
+{"t": 5, "c": "Kenegaraan", "q": "Maklumat 3 November 1945 yang ditandatangani Hatta berisi anjuran pembentukan?", "o": ["Partai politik", "Tentara nasional", "Bank sentral", "Provinsi baru"], "f": "Setelah maklumat ini, berbagai partai politik bermunculan."},
+{"t": 1, "c": "Kebangsaan", "q": "Teman sekelas berbeda agama sedang merayakan hari besarnya. Sikap yang paling baik adalah?", "o": ["Mengucapkan selamat atau menghormatinya", "Mengabaikannya", "Mengejeknya", "Memintanya tidak masuk sekolah"], "f": "Menghormati pemeluk agama lain mencerminkan sila pertama Pancasila."},
+{"t": 1, "c": "Kebangsaan", "q": "Contoh sikap cinta tanah air dalam kehidupan sehari-hari adalah?", "o": ["Memakai dan bangga pada produk dalam negeri", "Membuang sampah ke sungai", "Menghina budaya daerah lain", "Tidak ikut upacara bendera"], "f": "Bangga pada produk dalam negeri ikut menguatkan ekonomi bangsa."},
+{"t": 1, "c": "Kebangsaan", "q": "Bhinneka Tunggal Ika paling tepat diterapkan dengan cara?", "o": ["Berteman tanpa membedakan suku dan agama", "Hanya bergaul dengan satu suku", "Memaksakan satu bahasa daerah", "Menolak budaya lain"], "f": "Keberagaman menjadi kekuatan jika semua saling menghormati."},
+{"t": 1, "c": "Kebangsaan", "q": "Hari Kesaktian Pancasila dan Hari Lahir Pancasila. Mana yang diperingati pada 1 Juni?", "o": ["Hari Lahir Pancasila", "Hari Kesaktian Pancasila", "Keduanya", "Tidak ada"], "f": "Hari Kesaktian Pancasila diperingati pada 1 Oktober."},
+{"t": 2, "c": "Kebangsaan", "q": "Musyawarah yang baik diakhiri dengan?", "o": ["Keputusan yang diterima bersama dan dilaksanakan", "Perdebatan tanpa akhir", "Keputusan pimpinan saja", "Pemungutan suara tanpa diskusi"], "f": "Jika musyawarah buntu, pemungutan suara boleh dipakai, dan hasilnya tetap dihormati."},
+{"t": 2, "c": "Kebangsaan", "q": "Sikap menghormati keputusan bersama walaupun pendapat kita kalah termasuk nilai sila?", "o": ["Keempat", "Pertama", "Kedua", "Ketiga"], "f": "Sila keempat menekankan musyawarah dan perwakilan."},
+{"t": 2, "c": "Kebangsaan", "q": "Jumlah sila dalam Pancasila dan jumlah alinea Pembukaan UUD 1945 adalah?", "o": ["5 dan 4", "5 dan 5", "4 dan 5", "4 dan 4"], "f": "Rumusan Pancasila ada di alinea keempat Pembukaan."},
+{"t": 2, "c": "Kebangsaan", "q": "Ancaman yang datang dari dalam negeri, seperti konflik antarsuku, disebut ancaman?", "o": ["Internal", "Eksternal", "Militer asing", "Global"], "f": "Ancaman eksternal datang dari luar negeri."},
+{"t": 3, "c": "Kebangsaan", "q": "Integrasi nasional berarti?", "o": ["Penyatuan berbagai kelompok menjadi satu bangsa", "Pemisahan wilayah", "Penggabungan dengan negara lain", "Penyeragaman budaya"], "f": "Integrasi tidak menghapus perbedaan, melainkan menyatukannya dalam satu bangsa."},
+{"t": 3, "c": "Kebangsaan", "q": "Sikap yang menganggap budaya sendiri paling baik dan merendahkan budaya lain disebut?", "o": ["Etnosentrisme", "Pluralisme", "Toleransi", "Nasionalisme"], "f": "Pluralisme justru mengakui dan menghargai keberagaman."},
+{"t": 3, "c": "Kebangsaan", "q": "Pancasila sebagai pandangan hidup bangsa berarti Pancasila dipakai sebagai?", "o": ["Pedoman sikap dan perilaku sehari-hari", "Lagu wajib", "Simbol di uang", "Nama lembaga negara"], "f": "Pancasila juga berkedudukan sebagai dasar negara dan ideologi."},
+{"t": 3, "c": "Kebangsaan", "q": "Ketahanan nasional adalah kondisi dinamis bangsa yang berisi?", "o": ["Keuletan dan ketangguhan menghadapi ancaman", "Kekuatan militer saja", "Jumlah penduduk", "Luas wilayah"], "f": "Ketahanan nasional meliputi ideologi, politik, ekonomi, sosial budaya, dan pertahanan keamanan."},
+{"t": 3, "c": "Kebangsaan", "q": "Sistem pertahanan Indonesia yang melibatkan seluruh warga, wilayah, dan sumber daya disebut?", "o": ["Sishankamrata", "Dwifungsi", "Wajib militer", "Bela diri"], "f": "Sishankamrata adalah singkatan dari sistem pertahanan dan keamanan rakyat semesta."},
+{"t": 4, "c": "Kebangsaan", "q": "Asas kewarganegaraan berdasarkan tempat kelahiran disebut?", "o": ["Ius soli", "Ius sanguinis", "Naturalisasi", "Bipatride"], "f": "Indonesia pada dasarnya menganut ius sanguinis, dengan ius soli terbatas untuk anak tertentu."},
+{"t": 4, "c": "Kebangsaan", "q": "Keadaan seseorang yang tidak memiliki kewarganegaraan sama sekali disebut?", "o": ["Apatride", "Bipatride", "Multipatride", "Ius soli"], "f": "Bipatride berarti memiliki dua kewarganegaraan."},
+{"t": 4, "c": "Kebangsaan", "q": "Undang-undang kewarganegaraan 2006 mengizinkan kewarganegaraan ganda terbatas untuk anak sampai usia?", "o": ["18 tahun", "17 tahun", "21 tahun", "25 tahun"], "f": "Setelah 18 tahun, anak wajib memilih salah satu kewarganegaraan, dengan tenggang waktu tiga tahun."},
+{"t": 4, "c": "Kebangsaan", "q": "Pancasila sebagai ideologi terbuka berarti?", "o": ["Nilai dasarnya tetap, penerapannya mengikuti zaman", "Bisa diganti kapan saja", "Tertutup bagi pengaruh luar", "Hanya berlaku untuk pejabat"], "f": "Nilai dasar tetap, nilai instrumental dan praksis dapat berkembang."},
+{"t": 4, "c": "Kebangsaan", "q": "Tiga nilai dalam Pancasila sebagai ideologi terbuka adalah nilai dasar, nilai instrumental, dan nilai?", "o": ["Praksis", "Moral", "Agama", "Sosial"], "f": "Nilai praksis adalah penerapan nyata dalam kehidupan sehari-hari."},
+{"t": 5, "c": "Kebangsaan", "q": "Tokoh yang meminta perubahan sila pertama dalam Piagam Jakarta pada 18 Agustus 1945 setelah menerima keberatan dari wakil Indonesia timur adalah?", "o": ["Mohammad Hatta", "Soekarno", "Soepomo", "Muhammad Yamin"], "f": "Tujuh kata dalam sila pertama dihapus demi persatuan."},
+{"t": 5, "c": "Kebangsaan", "q": "Konsep negara integralistik disampaikan dalam sidang BPUPKI oleh?", "o": ["Soepomo", "Muhammad Yamin", "Soekarno", "Mohammad Hatta"], "f": "Soepomo menyampaikannya pada 31 Mei 1945."},
+{"t": 5, "c": "Kebangsaan", "q": "Dalam pidato 1 Juni 1945, Soekarno menyebut Pancasila dapat diperas menjadi Trisila, lalu menjadi Ekasila, yaitu?", "o": ["Gotong royong", "Ketuhanan", "Kebangsaan", "Musyawarah"], "f": "Trisila terdiri atas sosio-nasionalisme, sosio-demokrasi, dan ketuhanan."},
+{"t": 5, "c": "Kebangsaan", "q": "Wawasan Nusantara sebagai cara pandang bangsa ditetapkan pertama kali dalam GBHN melalui Tap MPR tahun?", "o": ["1973", "1957", "1966", "1983"], "f": "Wawasan Nusantara dirumuskan dari semangat Deklarasi Djuanda 1957."},
+{"t": 1, "c": "Budaya", "q": "Rumah adat Joglo berasal dari suku?", "o": ["Jawa", "Sunda", "Batak", "Bugis"], "f": "Atap joglo menjulang tinggi di bagian tengah, ditopang empat tiang utama yang disebut saka guru."},
+{"t": 1, "c": "Budaya", "q": "Kebaya adalah pakaian tradisional yang banyak dipakai oleh?", "o": ["Perempuan", "Laki-laki", "Anak-anak saja", "Prajurit"], "f": "Kebaya kini dipakai di banyak daerah dengan model yang berbeda-beda."},
+{"t": 1, "c": "Budaya", "q": "Tari Pendet adalah tarian penyambutan dari?", "o": ["Bali", "Aceh", "Papua", "Kalimantan"], "f": "Awalnya Pendet adalah tari pemujaan di pura."},
+{"t": 1, "c": "Budaya", "q": "Wayang kulit diakui UNESCO sebagai warisan budaya dunia. Wayang kulit terbuat dari kulit?", "o": ["Kerbau atau sapi", "Ular", "Kambing hutan", "Buaya"], "f": "Kulit dipahat dan diwarnai, lalu dipasang pada gagang tanduk atau bambu."},
+{"t": 1, "c": "Budaya", "q": "Tradisi mudik paling ramai terjadi menjelang hari raya?", "o": ["Idulfitri", "Natal", "Nyepi", "Waisak"], "f": "Jutaan orang pulang ke kampung halaman untuk berkumpul dengan keluarga."},
+{"t": 1, "c": "Budaya", "q": "Hari raya Nyepi dirayakan umat Hindu dengan cara?", "o": ["Berdiam diri tanpa menyalakan api dan bepergian", "Berpesta kembang api", "Berziarah ke laut", "Menghias pohon"], "f": "Sehari sebelumnya, ogoh-ogoh diarak keliling desa."},
+{"t": 1, "c": "Budaya", "q": "Patung raksasa yang diarak sehari sebelum Nyepi di Bali disebut?", "o": ["Ogoh-ogoh", "Ondel-ondel", "Barong", "Leak"], "f": "Ogoh-ogoh melambangkan sifat buruk yang dibakar setelah diarak."},
+{"t": 2, "c": "Budaya", "q": "Tari Serimpi berasal dari lingkungan keraton di?", "o": ["Jawa Tengah dan Yogyakarta", "Bali", "Sumatra Barat", "Kalimantan"], "f": "Serimpi ditarikan empat penari putri dengan gerakan halus."},
+{"t": 2, "c": "Budaya", "q": "Kain songket ditenun dengan menyisipkan benang dari?", "o": ["Emas atau perak", "Ijuk", "Daun pandan", "Serat nanas"], "f": "Songket terkenal dari Palembang, Minangkabau, dan banyak daerah Melayu."},
+{"t": 2, "c": "Budaya", "q": "Rumah adat Limas berasal dari provinsi?", "o": ["Sumatra Selatan", "Jambi", "Riau", "Lampung"], "f": "Rumah Limas tergambar di uang kertas Rp10.000 emisi 2005."},
+{"t": 2, "c": "Budaya", "q": "Tradisi Bakar Batu untuk memasak bersama adalah tradisi masyarakat?", "o": ["Pegunungan Papua", "Batak", "Dayak", "Toraja"], "f": "Batu dipanaskan lalu dipakai untuk memasak ubi, sayur, dan daging."},
+{"t": 2, "c": "Budaya", "q": "Kuda lumping adalah kesenian dengan penari yang menunggang?", "o": ["Kuda tiruan dari anyaman bambu", "Kuda sungguhan", "Kerbau", "Gajah kayu"], "f": "Kesenian ini juga dikenal sebagai jaran kepang atau jathilan."},
+{"t": 2, "c": "Budaya", "q": "Pakaian adat Bundo Kanduang dengan tutup kepala berbentuk tanduk berasal dari?", "o": ["Minangkabau", "Aceh", "Bugis", "Betawi"], "f": "Tutup kepala itu disebut tengkuluk atau tingkuluak."},
+{"t": 2, "c": "Budaya", "q": "Tari Lenggang Nyai dan Tari Yapong adalah tarian dari?", "o": ["Betawi", "Sunda", "Jawa", "Bali"], "f": "Keduanya diciptakan untuk menggambarkan budaya Betawi."},
+{"t": 2, "c": "Budaya", "q": "Upacara Kasada di Bromo dilakukan dengan melempar sesaji ke?", "o": ["Kawah gunung", "Laut", "Sungai", "Danau"], "f": "Sesaji itu dipersembahkan sebagai ungkapan syukur masyarakat Tengger."},
+{"t": 3, "c": "Budaya", "q": "Tari Bedhaya Ketawang hanya dipentaskan pada acara apa di Keraton Surakarta?", "o": ["Peringatan naik takhta raja", "Pernikahan rakyat", "Panen raya", "Tahun baru Masehi"], "f": "Tarian sakral ini ditarikan sembilan penari putri."},
+{"t": 3, "c": "Budaya", "q": "Rumah adat Tambi berasal dari suku Kaili di provinsi?", "o": ["Sulawesi Tengah", "Sulawesi Utara", "Gorontalo", "Sulawesi Barat"], "f": "Atap Tambi sekaligus berfungsi sebagai dinding."},
+{"t": 3, "c": "Budaya", "q": "Tradisi Mekare-kare atau perang pandan berasal dari desa?", "o": ["Tenganan, Bali", "Trunyan, Bali", "Sade, Lombok", "Wae Rebo, Flores"], "f": "Para pemuda saling memukul dengan daun pandan berduri sebagai persembahan."},
+{"t": 3, "c": "Budaya", "q": "Desa adat Wae Rebo dengan rumah kerucut Mbaru Niang terletak di pulau?", "o": ["Flores", "Sumba", "Timor", "Alor"], "f": "Wae Rebo mendapat penghargaan pelestarian warisan budaya UNESCO Asia Pasifik pada 2012."},
+{"t": 3, "c": "Budaya", "q": "Keris diakui UNESCO sebagai Warisan Budaya Takbenda pada tahun?", "o": ["2005", "2009", "2001", "2013"], "f": "Keris termasuk yang pertama diakui, bersama wayang (2003)."},
+{"t": 3, "c": "Budaya", "q": "Wayang diakui UNESCO sebagai Warisan Budaya Takbenda pada tahun?", "o": ["2003", "2009", "1999", "2012"], "f": "Pengakuan itu diumumkan sebagai Masterpiece of Oral and Intangible Heritage of Humanity."},
+{"t": 3, "c": "Budaya", "q": "Tradisi Tabot di Bengkulu mirip dengan tradisi Tabuik di Pariaman dan digelar pada bulan?", "o": ["Muharam", "Ramadan", "Syawal", "Rabiulawal"], "f": "Keduanya mengenang wafatnya Husain bin Ali di Karbala."},
+{"t": 4, "c": "Budaya", "q": "Pakaian adat Ulee Balang berasal dari?", "o": ["Aceh", "Riau", "Gorontalo", "Bengkulu"], "f": "Dahulu pakaian ini dipakai kaum bangsawan Aceh."},
+{"t": 4, "c": "Budaya", "q": "Tari Seudati berasal dari?", "o": ["Aceh", "Sumatra Barat", "Riau", "Lampung"], "f": "Seudati ditarikan dengan petikan jari dan tepukan dada tanpa iringan musik."},
+{"t": 4, "c": "Budaya", "q": "Tari Zapin di Riau dan daerah Melayu mendapat pengaruh budaya?", "o": ["Arab", "Tiongkok", "Portugis", "India Selatan"], "f": "Zapin berkembang bersama penyebaran Islam."},
+{"t": 4, "c": "Budaya", "q": "Tradisi Sedekah Laut atau Larung Sesaji dilakukan oleh masyarakat?", "o": ["Nelayan pesisir", "Petani dataran tinggi", "Pedagang kota", "Penambang"], "f": "Sesaji dilarung ke laut sebagai ungkapan syukur dan doa keselamatan."},
+{"t": 4, "c": "Budaya", "q": "Kain tenun ikat Sumba terkenal dengan motif?", "o": ["Kuda dan hewan", "Bunga sakura", "Kaligrafi", "Burung merak saja"], "f": "Motif kuda, udang, dan buaya melambangkan status dan kepercayaan."},
+{"t": 4, "c": "Budaya", "q": "Tari Guel adalah tarian dari suku?", "o": ["Gayo", "Aceh pesisir", "Alas", "Nias"], "f": "Tari Guel dipentaskan dalam upacara adat dan penyambutan tamu di Aceh Tengah."},
+{"t": 4, "c": "Budaya", "q": "Tradisi Pasola di Sumba diadakan untuk menyambut?", "o": ["Musim tanam", "Tahun baru", "Pernikahan raja", "Musim kemarau"], "f": "Waktunya ditentukan oleh munculnya cacing laut nyale di pantai."},
+{"t": 5, "c": "Budaya", "q": "Tradisi Bau Nyale di Lombok, mencari cacing laut di pantai, terkait legenda?", "o": ["Putri Mandalika", "Roro Jonggrang", "Dayang Sumbi", "Putri Hijau"], "f": "Konon sang putri menceburkan diri ke laut dan menjelma menjadi nyale."},
+{"t": 5, "c": "Budaya", "q": "Tari Saman diakui UNESCO dalam daftar Warisan Budaya Takbenda yang memerlukan pelindungan mendesak pada tahun?", "o": ["2011", "2009", "2015", "2017"], "f": "Saman berasal dari masyarakat Gayo."},
+{"t": 5, "c": "Budaya", "q": "Suku Bajau terkenal sebagai?", "o": ["Pengembara laut", "Petani terasering", "Pemburu di gunung", "Pedagang kuda"], "f": "Banyak orang Bajau tinggal di rumah panggung di atas laut, seperti di Wakatobi."},
+{"t": 5, "c": "Budaya", "q": "Upacara Tiwah di Kalimantan Tengah adalah upacara?", "o": ["Pengantaran arwah dan pemindahan tulang leluhur", "Panen padi", "Pernikahan", "Kelahiran anak"], "f": "Tiwah dilakukan oleh masyarakat Dayak Ngaju penganut Kaharingan."},
+{"t": 5, "c": "Budaya", "q": "Kain ulos ragi hotang biasanya diberikan dalam upacara?", "o": ["Pernikahan", "Kematian", "Kelahiran", "Panen"], "f": "Ragi hotang melambangkan ikatan kasih yang kuat."},
+{"t": 1, "c": "Seni", "q": "Lagu Indonesia Raya diciptakan oleh Wage Rudolf Supratman yang juga dikenal sebagai?", "o": ["Wartawan dan pemain biola", "Pelukis", "Guru tari", "Penyair"], "f": "W.R. Supratman memainkannya dengan biola di Kongres Pemuda II."},
+{"t": 1, "c": "Seni", "q": "Sasando dimainkan dengan cara?", "o": ["Dipetik", "Ditiup", "Dipukul", "Digesek"], "f": "Sasando dibuat dari bambu dengan wadah resonansi dari daun lontar."},
+{"t": 1, "c": "Seni", "q": "Lagu daerah 'Ampar-Ampar Pisang' berasal dari?", "o": ["Kalimantan Selatan", "Jawa Barat", "Maluku", "Sumatra Utara"], "f": "Lagu ini berbahasa Banjar."},
+{"t": 1, "c": "Seni", "q": "Lagu daerah 'Gundul-Gundul Pacul' berasal dari?", "o": ["Jawa Tengah", "Jawa Barat", "Bali", "Aceh"], "f": "Lagu ini berisi nasihat tentang pemimpin yang tidak boleh sombong."},
+{"t": 1, "c": "Seni", "q": "Lagu daerah 'Sajojo' berasal dari?", "o": ["Papua", "Maluku", "Sulawesi Utara", "NTT"], "f": "Sajojo juga dikenal sebagai lagu pengiring tari pergaulan."},
+{"t": 2, "c": "Seni", "q": "Lagu daerah 'Butet' berasal dari?", "o": ["Sumatra Utara", "Sumatra Barat", "Riau", "Aceh"], "f": "Lagu ini berbahasa Batak Toba."},
+{"t": 2, "c": "Seni", "q": "Lagu daerah 'Ayam Den Lapeh' berasal dari?", "o": ["Sumatra Barat", "Jambi", "Bengkulu", "Lampung"], "f": "Lagu ini berbahasa Minangkabau."},
+{"t": 2, "c": "Seni", "q": "Lagu daerah 'Anging Mammiri' berasal dari?", "o": ["Sulawesi Selatan", "Sulawesi Tengah", "Gorontalo", "Kalimantan Timur"], "f": "Judulnya berarti angin yang berembus."},
+{"t": 2, "c": "Seni", "q": "Lagu daerah 'Apuse' berasal dari?", "o": ["Papua", "Maluku", "Sulawesi Utara", "NTT"], "f": "Lagu ini berasal dari Biak."},
+{"t": 2, "c": "Seni", "q": "Alat musik gendang beleq yang besar berasal dari?", "o": ["Lombok", "Bali", "Madura", "Sumbawa"], "f": "Beleq dalam bahasa Sasak berarti besar."},
+{"t": 2, "c": "Seni", "q": "Alat musik rebab dimainkan dengan cara?", "o": ["Digesek", "Dipetik", "Ditiup", "Dipukul"], "f": "Rebab menjadi salah satu instrumen pembawa lagu dalam gamelan."},
+{"t": 2, "c": "Seni", "q": "Gamelan Bali yang paling dikenal dengan tempo cepat dan dinamis disebut?", "o": ["Gong kebyar", "Gamelan degung", "Talempong", "Kolintang"], "f": "Gong kebyar muncul di Bali utara pada awal abad ke-20."},
+{"t": 3, "c": "Seni", "q": "Gamelan degung berasal dari daerah?", "o": ["Sunda", "Bali", "Jawa Timur", "Betawi"], "f": "Degung biasa dimainkan dengan suling dan berlaras pelog degung."},
+{"t": 3, "c": "Seni", "q": "Siapa pencipta lagu 'Indonesia Pusaka'?", "o": ["Ismail Marzuki", "W.R. Supratman", "Ibu Sud", "Alfred Simanjuntak"], "f": "Ismail Marzuki menciptakan ratusan lagu dan namanya diabadikan pada pusat kesenian di Cikini."},
+{"t": 3, "c": "Seni", "q": "Siapa pencipta lagu anak 'Kupu-Kupu yang Lucu' dan 'Naik Kereta Api'?", "o": ["Ibu Sud", "A.T. Mahmud", "Pak Kasur", "Ismail Marzuki"], "f": "Ibu Sud bernama asli Saridjah Niung."},
+{"t": 3, "c": "Seni", "q": "Siapa pencipta lagu 'Bangun Pemudi Pemuda'?", "o": ["Alfred Simanjuntak", "Kusbini", "H. Mutahar", "Liberty Manik"], "f": "Lagu ini diciptakan pada masa pendudukan Jepang."},
+{"t": 3, "c": "Seni", "q": "Siapa pencipta lagu 'Hymne Guru'?", "o": ["Sartono", "Kusbini", "A.T. Mahmud", "Ibu Sud"], "f": "Sartono, seorang guru musik dari Madiun, menciptakannya pada 1980."},
+{"t": 3, "c": "Seni", "q": "Tari Kecak diiringi oleh?", "o": ["Paduan suara cak para penari pria", "Gamelan lengkap", "Suling saja", "Rebana"], "f": "Puluhan penari duduk melingkar dan meneriakkan cak secara berirama."},
+{"t": 3, "c": "Seni", "q": "Pelukis maestro yang terkenal dengan lukisan penari Bali dan bermukim di Ubud adalah?", "o": ["Antonio Blanco", "Affandi", "Raden Saleh", "Basuki Abdullah"], "f": "Antonio Blanco berasal dari Filipina dan museumnya ada di Ubud."},
+{"t": 4, "c": "Seni", "q": "Pelukis istana yang terkenal dengan lukisan realis dan potret tokoh dunia adalah?", "o": ["Basuki Abdullah", "Affandi", "Hendra Gunawan", "Sudjojono"], "f": "Museum Basuki Abdullah berada di Cilandak, Jakarta Selatan."},
+{"t": 4, "c": "Seni", "q": "Pematung yang membuat Patung Garuda Wisnu Kencana di Bali adalah?", "o": ["I Nyoman Nuarta", "Edhi Sunarso", "Gregorius Sidharta", "Dolorosa Sinaga"], "f": "GWK diresmikan pada 2018 dan tingginya sekitar 121 meter dengan alasnya."},
+{"t": 4, "c": "Seni", "q": "Patung Selamat Datang di Bundaran HI dibuat oleh pematung?", "o": ["Edhi Sunarso", "I Nyoman Nuarta", "Henk Ngantung", "Trubus"], "f": "Edhi Sunarso juga membuat Patung Dirgantara di Pancoran."},
+{"t": 4, "c": "Seni", "q": "Sutradara film 'Tjoet Nja' Dhien' (1988) adalah?", "o": ["Eros Djarot", "Usmar Ismail", "Garin Nugroho", "Teguh Karya"], "f": "Christine Hakim memerankan Cut Nyak Dhien dalam film ini."},
+{"t": 4, "c": "Seni", "q": "Wayang yang terbuat dari kulit dan dimainkan dengan bayangan di layar disebut wayang kulit. Layarnya disebut?", "o": ["Kelir", "Blencong", "Gunungan", "Kotak"], "f": "Blencong adalah lampu minyak di atas kepala dalang."},
+{"t": 4, "c": "Seni", "q": "Tokoh gunungan dalam wayang dipakai untuk menandai?", "o": ["Awal, pergantian babak, dan akhir cerita", "Kematian tokoh", "Kemunculan raksasa", "Jeda iklan"], "f": "Gunungan juga disebut kayon."},
+{"t": 5, "c": "Seni", "q": "Siapa pencipta lagu 'Gugur Bunga'?", "o": ["Ismail Marzuki", "Kusbini", "Cornel Simanjuntak", "Gesang"], "f": "Lagu ini mengenang para pahlawan yang gugur."},
+{"t": 5, "c": "Seni", "q": "Siapa pencipta lagu 'Mengheningkan Cipta'?", "o": ["Truno Prawit", "H. Mutahar", "Ismail Marzuki", "W.R. Supratman"], "f": "Lagu ini dinyanyikan saat mengenang jasa pahlawan dalam upacara."},
+{"t": 5, "c": "Seni", "q": "Lukisan 'Seko' (Perintis Gerilya) dibuat oleh pelukis?", "o": ["S. Sudjojono", "Affandi", "Hendra Gunawan", "Raden Saleh"], "f": "Sudjojono dijuluki Bapak Seni Lukis Indonesia Modern."},
+{"t": 5, "c": "Seni", "q": "Siapa pencipta lagu 'Desaku' (Desaku yang kucinta, pujaan hatiku)?", "o": ["L. Manik", "Kusbini", "A.T. Mahmud", "Ibu Sud"], "f": "Liberty Manik juga dikenal sebagai peneliti musik tradisional Batak."},
+{"t": 5, "c": "Seni", "q": "Tari Legong Keraton biasanya ditarikan oleh?", "o": ["Gadis muda", "Pria dewasa", "Pendeta", "Raja"], "f": "Legong dikenal dengan gerak mata dan jari yang rumit."},
+{"t": 1, "c": "Bahasa", "q": "Antonim kata 'rajin' adalah?", "o": ["Malas", "Tekun", "Giat", "Cerdas"], "f": "Tekun dan giat adalah sinonim kata rajin."},
+{"t": 1, "c": "Bahasa", "q": "Sinonim kata 'pandai' adalah?", "o": ["Pintar", "Bodoh", "Lambat", "Malas"], "f": "Cerdas juga termasuk sinonim kata pandai."},
+{"t": 1, "c": "Bahasa", "q": "Kalimat yang diawali kata tanya dan diakhiri tanda tanya disebut kalimat?", "o": ["Tanya", "Perintah", "Berita", "Seru"], "f": "Contohnya: Kapan kamu berangkat?"},
+{"t": 1, "c": "Bahasa", "q": "Peribahasa 'air beriak tanda tak dalam' artinya?", "o": ["Orang yang banyak bicara biasanya kurang ilmunya", "Air sungai sedang banjir", "Orang pendiam pasti pintar", "Rajin pangkal pandai"], "f": "Peribahasa ini sering dipakai untuk menyindir orang yang suka pamer."},
+{"t": 1, "c": "Bahasa", "q": "Peribahasa 'berat sama dipikul, ringan sama dijinjing' bermakna?", "o": ["Senasib sepenanggungan", "Bekerja sendiri", "Malas bekerja", "Mencari keuntungan"], "f": "Peribahasa ini menggambarkan semangat gotong royong."},
+{"t": 2, "c": "Bahasa", "q": "Mana penulisan yang benar menurut kaidah?", "o": ["Apotek", "Apotik", "Apotiq", "Apoteek"], "f": "Kata baku lain yang sering keliru antara lain praktik, bukan praktek."},
+{"t": 2, "c": "Bahasa", "q": "Mana penulisan yang benar?", "o": ["Risiko", "Resiko", "Resico", "Risico"], "f": "Risiko adalah bentuk baku menurut KBBI."},
+{"t": 2, "c": "Bahasa", "q": "Kata 'mengapa' termasuk jenis kata?", "o": ["Kata tanya", "Kata kerja", "Kata sifat", "Kata benda"], "f": "Kata tanya lain antara lain apa, siapa, kapan, di mana, dan bagaimana."},
+{"t": 2, "c": "Bahasa", "q": "Peribahasa 'seperti air di daun talas' artinya?", "o": ["Tidak tetap pendirian", "Sangat setia", "Selalu bersih", "Pandai menyimpan rahasia"], "f": "Air di daun talas selalu bergerak dan tidak menempel."},
+{"t": 2, "c": "Bahasa", "q": "Majas yang membandingkan dua hal dengan kata 'seperti' atau 'bagai' disebut?", "o": ["Simile", "Metafora", "Hiperbola", "Litotes"], "f": "Contohnya: wajahnya bagai bulan purnama."},
+{"t": 3, "c": "Bahasa", "q": "Kalimat 'Suaranya menggelegar membelah angkasa' memakai majas?", "o": ["Hiperbola", "Litotes", "Personifikasi", "Ironi"], "f": "Hiperbola melebih-lebihkan sesuatu."},
+{"t": 3, "c": "Bahasa", "q": "Kalimat 'Mampirlah ke gubuk kami' untuk rumah yang besar memakai majas?", "o": ["Litotes", "Hiperbola", "Metafora", "Sarkasme"], "f": "Litotes merendahkan diri dengan mengecilkan kenyataan."},
+{"t": 3, "c": "Bahasa", "q": "Bentuk baku dari kata 'kwitansi' adalah?", "o": ["Kuitansi", "Kwitansi", "Quitansi", "Kuwitansi"], "f": "Bentuk baku lain: kualitas, bukan kwalitas."},
+{"t": 3, "c": "Bahasa", "q": "Kata 'roti' diserap dari bahasa?", "o": ["Hindi atau Sanskerta", "Belanda", "Arab", "Tiongkok"], "f": "Dalam bahasa Hindi, roti berarti roti pipih."},
+{"t": 3, "c": "Bahasa", "q": "Kata 'gratis' diserap dari bahasa?", "o": ["Belanda", "Inggris", "Portugis", "Arab"], "f": "Dalam bahasa Belanda, gratis berarti cuma-cuma."},
+{"t": 3, "c": "Bahasa", "q": "Kata 'sepatu' diserap dari bahasa?", "o": ["Portugis", "Belanda", "Spanyol", "Arab"], "f": "Dalam bahasa Portugis disebut sapato."},
+{"t": 3, "c": "Bahasa", "q": "Kata 'bendera' diserap dari bahasa?", "o": ["Portugis", "Belanda", "Inggris", "Sanskerta"], "f": "Dalam bahasa Portugis disebut bandeira."},
+{"t": 4, "c": "Bahasa", "q": "Kata 'mentega' diserap dari bahasa?", "o": ["Portugis", "Belanda", "Inggris", "Prancis"], "f": "Dalam bahasa Portugis disebut manteiga."},
+{"t": 4, "c": "Bahasa", "q": "Kata 'bakmi' diserap dari bahasa?", "o": ["Hokkien", "Belanda", "Arab", "Jepang"], "f": "Bak berarti daging dan mi berarti mi."},
+{"t": 4, "c": "Bahasa", "q": "Kata 'kitab' diserap dari bahasa?", "o": ["Arab", "Sanskerta", "Persia", "Portugis"], "f": "Kata serapan Arab lain antara lain kursi, kabar, dan ilmu."},
+{"t": 4, "c": "Bahasa", "q": "Ejaan Bahasa Indonesia yang Disempurnakan (EYD) edisi kelima diluncurkan pada tahun?", "o": ["2022", "2015", "2009", "1972"], "f": "Sebelumnya, pada 2015 sampai 2022, berlaku nama Pedoman Umum Ejaan Bahasa Indonesia (PUEBI)."},
+{"t": 4, "c": "Bahasa", "q": "Bahasa Indonesia ditetapkan sebagai bahasa resmi Sidang Umum UNESCO pada tahun?", "o": ["2023", "2019", "2015", "2011"], "f": "Penetapan dilakukan dalam Sidang Umum UNESCO ke-42 pada November 2023."},
+{"t": 4, "c": "Bahasa", "q": "Siapa penulis novel 'Cantik Itu Luka'?", "o": ["Eka Kurniawan", "Ayu Utami", "Seno Gumira Ajidarma", "Okky Madasari"], "f": "Novel ini terbit pada 2002 dan diterjemahkan ke banyak bahasa."},
+{"t": 4, "c": "Bahasa", "q": "Siapa penulis novel 'Saman' (1998)?", "o": ["Ayu Utami", "Dee Lestari", "Leila S. Chudori", "Djenar Maesa Ayu"], "f": "Saman memenangi sayembara novel Dewan Kesenian Jakarta 1998."},
+{"t": 4, "c": "Bahasa", "q": "Siapa penulis novel 'Supernova: Ksatria, Puteri, dan Bintang Jatuh'?", "o": ["Dee Lestari", "Ayu Utami", "Andrea Hirata", "Tere Liye"], "f": "Dee Lestari juga dikenal sebagai penyanyi grup Rida Sita Dewi."},
+{"t": 5, "c": "Bahasa", "q": "Siapa penulis novel 'Belenggu' (1940)?", "o": ["Armijn Pane", "Sutan Takdir Alisjahbana", "Abdul Muis", "Marah Roesli"], "f": "Belenggu dianggap novel psikologis pertama dalam sastra Indonesia."},
+{"t": 5, "c": "Bahasa", "q": "Angkatan sastra yang dipelopori Chairil Anwar disebut Angkatan?", "o": ["'45", "Pujangga Baru", "Balai Pustaka", "'66"], "f": "Angkatan Pujangga Baru muncul pada 1930-an."},
+{"t": 5, "c": "Bahasa", "q": "Majalah Pujangga Baru didirikan pada 1933 oleh Sutan Takdir Alisjahbana, Armijn Pane, dan?", "o": ["Amir Hamzah", "Chairil Anwar", "Marah Roesli", "Abdul Muis"], "f": "Amir Hamzah dijuluki Raja Penyair Pujangga Baru."},
+{"t": 5, "c": "Bahasa", "q": "Siapa yang dijuluki Paus Sastra Indonesia?", "o": ["H.B. Jassin", "Chairil Anwar", "Taufiq Ismail", "Sutan Takdir Alisjahbana"], "f": "Jassin mendirikan pusat dokumentasi sastra yang kini berada di Taman Ismail Marzuki."},
+{"t": 5, "c": "Bahasa", "q": "Siapa penyair yang dijuluki Presiden Penyair Indonesia dan dikenal dengan puisi mantra?", "o": ["Sutardji Calzoum Bachri", "W.S. Rendra", "Taufiq Ismail", "Sapardi Djoko Damono"], "f": "Kredo puisinya menyatakan kata harus dibebaskan dari beban makna."},
+{"t": 1, "c": "Nalar", "q": "Sinonim kata \"sahih\" adalah?", "o": ["Benar", "Salah", "Ragu", "Palsu"], "f": "Sahih berarti benar, sah, atau dapat dipercaya."},
+{"t": 1, "c": "Nalar", "q": "Antonim kata \"maju\" adalah?", "o": ["Mundur", "Cepat", "Naik", "Terus"], "f": "Maju dan mundur menunjukkan arah yang berlawanan."},
+{"t": 1, "c": "Nalar", "q": "Lanjutkan deret ini: 5, 10, 15, 20, ...", "o": ["25", "30", "22", "24"], "f": "Setiap suku bertambah 5."},
+{"t": 1, "c": "Nalar", "q": "Lanjutkan deret ini: 100, 90, 80, 70, ...", "o": ["60", "65", "50", "75"], "f": "Setiap suku berkurang 10."},
+{"t": 1, "c": "Nalar", "q": "Berapa 15 × 12?", "o": ["180", "170", "160", "190"], "f": "15 × 12 = 15 × 10 + 15 × 2 = 150 + 30."},
+{"t": 1, "c": "Nalar", "q": "Berapa 10% dari 350?", "o": ["35", "3,5", "350", "70"], "f": "10% berarti dibagi 10."},
+{"t": 1, "c": "Nalar", "q": "Roda : mobil = sayap : ...", "o": ["Pesawat", "Kapal", "Kereta", "Sepeda"], "f": "Roda membuat mobil bergerak, sayap membuat pesawat terbang."},
+{"t": 1, "c": "Nalar", "q": "Mana yang tidak sekelompok: apel, jeruk, wortel, mangga?", "o": ["Wortel", "Apel", "Jeruk", "Mangga"], "f": "Wortel adalah sayuran umbi, sisanya buah."},
+{"t": 1, "c": "Nalar", "q": "Ibu membeli 2 kg beras seharga Rp14.000 per kg. Berapa yang harus dibayar?", "o": ["Rp28.000", "Rp24.000", "Rp30.000", "Rp26.000"], "f": "2 × Rp14.000 = Rp28.000."},
+{"t": 1, "c": "Nalar", "q": "Satu lusin pensil berisi berapa batang?", "o": ["12", "10", "20", "24"], "f": "Satu kodi berisi 20 buah dan satu gros berisi 144 buah."},
+{"t": 1, "c": "Nalar", "q": "Jika hari ini Rabu, tiga hari lagi adalah hari?", "o": ["Sabtu", "Jumat", "Minggu", "Kamis"], "f": "Kamis, Jumat, lalu Sabtu."},
+{"t": 2, "c": "Nalar", "q": "Sinonim kata \"lugas\" adalah?", "o": ["Apa adanya", "Berbelit", "Mewah", "Rumit"], "f": "Bahasa yang lugas langsung pada pokok persoalan."},
+{"t": 2, "c": "Nalar", "q": "Antonim kata \"optimis\" adalah?", "o": ["Pesimis", "Realistis", "Yakin", "Semangat"], "f": "Optimis berarti berharap baik, pesimis sebaliknya."},
+{"t": 2, "c": "Nalar", "q": "Lanjutkan deret ini: 1, 3, 6, 10, 15, ...", "o": ["21", "20", "25", "18"], "f": "Selisihnya bertambah satu: 2, 3, 4, 5, lalu 6."},
+{"t": 2, "c": "Nalar", "q": "Lanjutkan deret ini: 81, 27, 9, 3, ...", "o": ["1", "0", "2", "1/3"], "f": "Setiap suku dibagi 3."},
+{"t": 2, "c": "Nalar", "q": "Lanjutkan deret huruf ini: Z, X, V, T, ...", "o": ["R", "S", "Q", "P"], "f": "Mundur dua huruf setiap langkah."},
+{"t": 2, "c": "Nalar", "q": "Berapa FPB dari 24 dan 36?", "o": ["12", "6", "8", "72"], "f": "24 = 2³ × 3 dan 36 = 2² × 3², jadi FPB = 2² × 3."},
+{"t": 2, "c": "Nalar", "q": "Sebuah persegi panjang berukuran 8 cm × 5 cm. Berapa kelilingnya?", "o": ["26 cm", "40 cm", "13 cm", "30 cm"], "f": "Keliling = 2 × (8 + 5) = 26 cm."},
+{"t": 2, "c": "Nalar", "q": "Sebuah segitiga memiliki alas 10 cm dan tinggi 6 cm. Berapa luasnya?", "o": ["30 cm²", "60 cm²", "16 cm²", "36 cm²"], "f": "Luas segitiga = ½ × alas × tinggi."},
+{"t": 2, "c": "Nalar", "q": "Pukul 14.00 sama dengan pukul berapa dalam format 12 jam?", "o": ["2 siang", "4 sore", "12 siang", "2 pagi"], "f": "14 − 12 = 2."},
+{"t": 2, "c": "Nalar", "q": "Semua siswa kelas 6 ikut ujian. Rudi tidak ikut ujian. Kesimpulannya?", "o": ["Rudi bukan siswa kelas 6", "Rudi siswa kelas 6", "Rudi sakit", "Tidak bisa disimpulkan"], "f": "Jika Rudi siswa kelas 6, ia pasti ikut ujian."},
+{"t": 2, "c": "Nalar", "q": "Pilot : pesawat = nakhoda : ...", "o": ["Kapal", "Kereta", "Bus", "Helikopter"], "f": "Nakhoda memimpin kapal."},
+{"t": 2, "c": "Nalar", "q": "Sebuah toko memberi diskon 25% untuk sepatu seharga Rp200.000. Berapa harga setelah diskon?", "o": ["Rp150.000", "Rp175.000", "Rp125.000", "Rp160.000"], "f": "Diskon = 25% × 200.000 = 50.000."},
+{"t": 2, "c": "Nalar", "q": "Uang Rp50.000 dibagi kepada 4 anak sama rata. Berapa bagian setiap anak?", "o": ["Rp12.500", "Rp12.000", "Rp15.000", "Rp10.500"], "f": "50.000 ÷ 4 = 12.500."},
+{"t": 3, "c": "Nalar", "q": "Sinonim kata \"ambigu\" adalah?", "o": ["Bermakna ganda", "Jelas", "Tegas", "Pasti"], "f": "Kalimat ambigu bisa ditafsirkan lebih dari satu cara."},
+{"t": 3, "c": "Nalar", "q": "Antonim kata \"eksplisit\" adalah?", "o": ["Implisit", "Tersurat", "Jelas", "Terang"], "f": "Eksplisit berarti tersurat, implisit berarti tersirat."},
+{"t": 3, "c": "Nalar", "q": "Sinonim kata \"mafhum\" adalah?", "o": ["Paham", "Lupa", "Bingung", "Ragu"], "f": "Mafhum berarti mengerti atau memaklumi."},
+{"t": 3, "c": "Nalar", "q": "Lanjutkan deret ini: 2, 5, 11, 23, ...", "o": ["47", "46", "45", "44"], "f": "Setiap suku dikali 2 lalu ditambah 1."},
+{"t": 3, "c": "Nalar", "q": "Lanjutkan deret ini: 4, 9, 16, 25, 36, ...", "o": ["49", "42", "48", "64"], "f": "Ini adalah kuadrat 2, 3, 4, 5, 6, lalu 7."},
+{"t": 3, "c": "Nalar", "q": "Lanjutkan deret ini: 10, 8, 11, 9, 12, ...", "o": ["10", "13", "11", "14"], "f": "Polanya bergantian: kurangi 2, tambah 3."},
+{"t": 3, "c": "Nalar", "q": "Lanjutkan deret huruf ini: A, D, G, J, ...", "o": ["M", "L", "N", "K"], "f": "Maju tiga huruf setiap langkah."},
+{"t": 3, "c": "Nalar", "q": "Sebuah mobil menempuh 180 km dalam 3 jam. Berapa kecepatan rata-ratanya?", "o": ["60 km/jam", "50 km/jam", "90 km/jam", "540 km/jam"], "f": "Kecepatan = jarak ÷ waktu."},
+{"t": 3, "c": "Nalar", "q": "Peta berskala 1 : 100.000. Jarak 5 cm di peta sama dengan berapa jarak sebenarnya?", "o": ["5 km", "50 km", "500 m", "0,5 km"], "f": "5 cm × 100.000 = 500.000 cm = 5 km."},
+{"t": 3, "c": "Nalar", "q": "Jika x + y = 12 dan x − y = 4, berapa nilai x?", "o": ["8", "4", "6", "16"], "f": "Jumlahkan kedua persamaan: 2x = 16."},
+{"t": 3, "c": "Nalar", "q": "Sebuah kelas berisi 40 siswa, 60% di antaranya perempuan. Berapa siswa laki-laki?", "o": ["16", "24", "20", "14"], "f": "40% × 40 = 16."},
+{"t": 3, "c": "Nalar", "q": "Tiga buah buku dan dua buah pena seharga Rp31.000. Satu buku Rp7.000. Berapa harga satu pena?", "o": ["Rp5.000", "Rp6.000", "Rp4.500", "Rp7.000"], "f": "3 × 7.000 = 21.000, sisanya 10.000 untuk dua pena."},
+{"t": 3, "c": "Nalar", "q": "Semua mahasiswa memiliki kartu perpustakaan. Sebagian mahasiswa adalah atlet. Kesimpulannya?", "o": ["Sebagian atlet memiliki kartu perpustakaan", "Semua atlet memiliki kartu perpustakaan", "Semua pemilik kartu adalah mahasiswa", "Tidak ada atlet yang memiliki kartu"], "f": "Atlet yang juga mahasiswa pasti memiliki kartu."},
+{"t": 3, "c": "Nalar", "q": "Penulis : buku = arsitek : ...", "o": ["Bangunan", "Batu", "Kantor", "Gambar"], "f": "Arsitek merancang bangunan, penulis menulis buku."},
+{"t": 3, "c": "Nalar", "q": "Mana yang tidak sekelompok: biola, gitar, seruling, kecapi?", "o": ["Seruling", "Biola", "Gitar", "Kecapi"], "f": "Seruling ditiup, sisanya alat musik berdawai."},
+{"t": 4, "c": "Nalar", "q": "Sinonim kata \"spekulasi\" adalah?", "o": ["Dugaan", "Kepastian", "Bukti", "Fakta"], "f": "Spekulasi adalah pendapat yang belum berdasar kenyataan."},
+{"t": 4, "c": "Nalar", "q": "Antonim kata \"insidental\" adalah?", "o": ["Rutin", "Kebetulan", "Sesekali", "Mendadak"], "f": "Insidental berarti terjadi sewaktu-waktu."},
+{"t": 4, "c": "Nalar", "q": "Sinonim kata \"konkret\" adalah?", "o": ["Nyata", "Abstrak", "Semu", "Khayal"], "f": "Lawan katanya adalah abstrak."},
+{"t": 4, "c": "Nalar", "q": "Lanjutkan deret ini: 1, 2, 6, 15, 31, ...", "o": ["56", "47", "62", "52"], "f": "Selisihnya adalah kuadrat: 1, 4, 9, 16, lalu 25."},
+{"t": 4, "c": "Nalar", "q": "Lanjutkan deret ini: 3, 4, 8, 17, 33, ...", "o": ["58", "50", "66", "49"], "f": "Selisihnya adalah kuadrat: 1, 4, 9, 16, lalu 25."},
+{"t": 4, "c": "Nalar", "q": "Lanjutkan deret ini: 2, 4, 3, 9, 4, 16, 5, ...", "o": ["25", "20", "6", "36"], "f": "Pasangan bilangan dan kuadratnya: 2 dan 4, 3 dan 9, dan seterusnya."},
+{"t": 4, "c": "Nalar", "q": "Lanjutkan deret huruf ini: C, F, J, O, ...", "o": ["U", "T", "V", "S"], "f": "Selisihnya bertambah: 3, 4, 5, lalu 6."},
+{"t": 4, "c": "Nalar", "q": "Sebuah pekerjaan bisa diselesaikan A dalam 10 hari dan B dalam 15 hari. Jika bekerja bersama, berapa hari?", "o": ["6 hari", "12,5 hari", "5 hari", "8 hari"], "f": "1/10 + 1/15 = 1/6."},
+{"t": 4, "c": "Nalar", "q": "Harga 5 kg gula Rp85.000. Berapa harga 3 kg gula?", "o": ["Rp51.000", "Rp45.000", "Rp55.000", "Rp48.000"], "f": "Harga per kg Rp17.000."},
+{"t": 4, "c": "Nalar", "q": "Modal Rp400.000, barang dijual rugi 15%. Berapa harga jualnya?", "o": ["Rp340.000", "Rp460.000", "Rp385.000", "Rp350.000"], "f": "Rugi = 15% × 400.000 = 60.000."},
+{"t": 4, "c": "Nalar", "q": "Jika 3 tukang menyelesaikan pagar dalam 8 hari, berapa tukang yang diperlukan agar selesai dalam 6 hari?", "o": ["4 tukang", "5 tukang", "6 tukang", "2 tukang"], "f": "3 × 8 = 24 hari kerja, dibagi 6 hari."},
+{"t": 4, "c": "Nalar", "q": "Jumlah tiga bilangan ganjil berurutan adalah 45. Berapa bilangan terbesar?", "o": ["17", "15", "19", "13"], "f": "13 + 15 + 17 = 45."},
+{"t": 4, "c": "Nalar", "q": "Jika Dina rajin, ia lulus. Jika ia lulus, ia diwisuda. Dina rajin. Kesimpulannya?", "o": ["Dina diwisuda", "Dina tidak diwisuda", "Dina tidak lulus", "Tidak bisa disimpulkan"], "f": "Rangkaian silogisme: rajin, maka lulus, maka diwisuda."},
+{"t": 4, "c": "Nalar", "q": "Lima orang saling berjabat tangan satu kali dengan setiap orang lain. Berapa jabat tangan seluruhnya?", "o": ["10", "20", "25", "5"], "f": "5 × 4 ÷ 2 = 10."},
+{"t": 4, "c": "Nalar", "q": "Kata \"MATA\" dikodekan menjadi \"NBUB\". Kata \"BUKU\" dikodekan menjadi?", "o": ["CVLV", "CVKV", "CULV", "AVLV"], "f": "Setiap huruf digeser satu huruf ke depan."},
+{"t": 5, "c": "Nalar", "q": "Sinonim kata \"apriori\" adalah?", "o": ["Berprasangka sebelum mengetahui", "Setelah meneliti", "Penuh perhatian", "Tidak peduli"], "f": "Apriori berarti berpendapat sebelum mengetahui keadaan sebenarnya."},
+{"t": 5, "c": "Nalar", "q": "Antonim kata \"eksklusif\" adalah?", "o": ["Inklusif", "Istimewa", "Tertutup", "Khusus"], "f": "Inklusif berarti terbuka dan mengikutsertakan."},
+{"t": 5, "c": "Nalar", "q": "Sinonim kata \"nirlaba\" adalah?", "o": ["Tidak mencari keuntungan", "Rugi besar", "Sangat untung", "Bebas pajak"], "f": "Organisasi nirlaba tidak membagikan keuntungan kepada pemiliknya."},
+{"t": 5, "c": "Nalar", "q": "Lanjutkan deret ini: 1, 8, 27, 64, ...", "o": ["125", "100", "81", "216"], "f": "Ini adalah pangkat tiga 1, 2, 3, 4, lalu 5."},
+{"t": 5, "c": "Nalar", "q": "Lanjutkan deret ini: 2, 6, 12, 20, 30, ...", "o": ["42", "40", "36", "44"], "f": "Suku ke-n adalah n × (n + 1)."},
+{"t": 5, "c": "Nalar", "q": "Lanjutkan deret ini: 1, 2, 3, 5, 8, 13, 21, ...", "o": ["34", "29", "33", "42"], "f": "Setiap suku adalah jumlah dua suku sebelumnya."},
+{"t": 5, "c": "Nalar", "q": "Lanjutkan deret ini: 7, 10, 9, 12, 11, 14, ...", "o": ["13", "15", "16", "12"], "f": "Polanya bergantian: tambah 3, kurangi 1."},
+{"t": 5, "c": "Nalar", "q": "Berapa sudut terkecil antara jarum jam dan jarum menit pada pukul 03.40?", "o": ["130°", "120°", "140°", "110°"], "f": "Jarum menit di 240°, jarum jam di 110°."},
+{"t": 5, "c": "Nalar", "q": "Sebuah uang logam dilempar tiga kali. Berapa peluang muncul tepat dua gambar?", "o": ["3/8", "1/2", "1/4", "3/4"], "f": "Ada 3 dari 8 kemungkinan: GGA, GAG, AGG."},
+{"t": 5, "c": "Nalar", "q": "Harga barang setelah naik 25% adalah Rp150.000. Berapa harga semula?", "o": ["Rp120.000", "Rp112.500", "Rp125.000", "Rp130.000"], "f": "150.000 ÷ 1,25 = 120.000."},
+{"t": 5, "c": "Nalar", "q": "Rata-rata nilai 30 siswa adalah 70. Jika nilai guru ikut dihitung, rata-ratanya menjadi 71. Berapa nilai guru?", "o": ["101", "100", "71", "91"], "f": "31 × 71 − 30 × 70 = 2.201 − 2.100."},
+{"t": 5, "c": "Nalar", "q": "Dari 40 siswa, 25 suka matematika, 20 suka IPA, dan 8 tidak suka keduanya. Berapa yang suka keduanya?", "o": ["13", "5", "12", "17"], "f": "25 + 20 − x = 40 − 8, jadi x = 13."},
+{"t": 5, "c": "Nalar", "q": "Umur ayah sekarang 4 kali umur anak. Lima tahun lagi umur ayah 3 kali umur anak. Berapa umur anak sekarang?", "o": ["10 tahun", "5 tahun", "15 tahun", "8 tahun"], "f": "4a + 5 = 3(a + 5), jadi a = 10."},
+{"t": 5, "c": "Nalar", "q": "Semua anggota tim A pernah juara. Sebagian yang pernah juara adalah pelatih. Kesimpulan yang pasti benar?", "o": ["Tidak dapat dipastikan ada anggota tim A yang pelatih", "Sebagian anggota tim A adalah pelatih", "Semua pelatih anggota tim A", "Tidak ada pelatih di tim A"], "f": "Pelatih yang pernah juara belum tentu anggota tim A."},
+{"t": 5, "c": "Nalar", "q": "P duduk di sebelah kiri Q. R duduk di sebelah kanan Q. S duduk di sebelah kiri P. Siapa yang duduk paling kanan?", "o": ["R", "Q", "P", "S"], "f": "Urutan dari kiri: S, P, Q, R."},
+{"t": 5, "c": "Nalar", "q": "Sebuah kolam dikuras pompa A dalam 4 jam dan pompa B dalam 12 jam. Jika keduanya dipakai bersama, berapa lama?", "o": ["3 jam", "8 jam", "6 jam", "2 jam"], "f": "1/4 + 1/12 = 4/12 = 1/3."}
 ]
 
 </script>
@@ -1388,6 +2047,8 @@ var FRIENDS=[
 var store={get:function(k,d){try{var v=localStorage.getItem("pn:"+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
            set:function(k,v){try{localStorage.setItem("pn:"+k,JSON.stringify(v));}catch(e){}}};
 
+/* player settings: text size, theme, relaxed clock, calm motion, and which sounds play */
+var SET=(function(){var d={size:0,theme:"auto",relax:false,calm:false,sfx:true,tick:true,drone:true,vib:true},s=store.get("set",{});for(var k in s)if(k in d)d[k]=s[k];return d;})();
 function $(id){return document.getElementById(id);}
 function openDlg(id){var d=$(id);if(typeof d.showModal==="function"){d.showModal();}else{d.setAttribute("open","");d.classList.add("pn-open");document.body.classList.add("pn-modal");var f=d.querySelector("button");if(f)f.focus();}}
 function closeDlg(id){var d=typeof id==="string"?$(id):id;if(!d.open&&!d.hasAttribute("open"))return;if(typeof d.close==="function"){d.close();}else{d.removeAttribute("open");d.classList.remove("pn-open");document.body.classList.remove("pn-modal");d.dispatchEvent(new Event("close"));}}
@@ -1397,12 +2058,12 @@ function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()
 function tierOf(level){return Math.ceil(level/3);}
 function safePrize(level){return level>10?LADDER[9]:level>5?LADDER[4]:0;}
 function heldPrize(level){return level>1?LADDER[level-2]:0;}
-function timeFor(level){return level<=5?30:level<=10?45:0;}
+function timeFor(level){return SET.relax?0:level<=5?30:level<=10?45:0;}
 function inMode(q,mode){return !MODES[mode]||!!MODES[mode][q.c];}
 function place(level){return PLACES[level-1];}
 function playerName(){return ($("pName").value||"").trim()||"Pendaki";}
 function secs(n){return n.toFixed(2).replace(".",",");}
-var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var reducedOS=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches),reduced=reducedOS||SET.calm;
 
 function terbilang(n){
   var s=["","satu","dua","tiga","empat","lima","enam","tujuh","delapan","sembilan","sepuluh","sebelas"];
@@ -1428,7 +2089,7 @@ function ctx(){
   if(ac.state!=="running"&&ac.resume)ac.resume();return ac;
 }
 function tone(freq,dur,type,when,vol){
-  if(muted)return;
+  if(muted||tone.off)return;
   try{
     var a=ctx();if(!a)return;
     var t=a.currentTime+(when||0),o=a.createOscillator(),g=a.createGain();
@@ -1450,9 +2111,11 @@ var SFX={
   gong:function(){tone(98,2.2,"sine",0,.25);tone(196,1.6,"sine",0,.08);tone(147,1.8,"sine",.02,.06);},
   win:function(){[523,587,698,784,1047,784,1047,1397].forEach(function(f,i){tone(f,.45,"triangle",i*.12,.15);});tone(98,2.5,"sine",1,.25);}
 };
+/* per-type sound switches from the settings: the clock tick has its own, everything else follows "efek suara" */
+Object.keys(SFX).forEach(function(k){var f=SFX[k];SFX[k]=function(){if(k==="tick"?!SET.tick:!SET.sfx)return;f();};});
 /* tension bed: a low pulsing drone that climbs a little at every stop */
 function startDrone(level){
-  stopDrone();if(muted)return;
+  stopDrone();if(muted||!SET.drone)return;
   try{
     var a=ctx();if(!a)return;
     var base=55*Math.pow(2,(level-1)/24),o1=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),lfo=a.createOscillator(),lg=a.createGain();
@@ -1560,10 +2223,11 @@ function newGame(mode){
   show("game");loadLevel();
 }
 function show(id){
-  keepAwake(id==="game"||id==="ff"||id==="exam");
-  ["start","ff","game","end","exam","examEnd"].forEach(function(s){$(s).hidden=(s!==id);});
+  keepAwake(id==="game"||id==="ff"||id==="exam"||id==="drill");
+  if(id!=="drill")drStopTimer();
+  ["start","ff","game","end","exam","examEnd","drill","drillEnd"].forEach(function(s){$(s).hidden=(s!==id);});
   if(id!=="exam"&&E&&E.timer){clearInterval(E.timer);E.timer=null;}
-  $("routeOpen").hidden=(id!=="game");if(id!=="game"){stopDrone();document.body.classList.remove("tense");}
+  $("routeOpen").hidden=(id!=="game");$("setBtn").hidden=(id==="game"||id==="drill"||id==="exam"||id==="ff");if(id!=="game"){stopDrone();document.body.classList.remove("tense");}
   if(id!=="ff"&&F&&F.timer)clearInterval(F.timer);
   window.scrollTo(0,0);
 }
@@ -1584,7 +2248,7 @@ function loadLevel(keepHelper){
   var q=S.qs[S.level-1];
   S.opts=shuffle(q.o.map(function(text,i){return {text:text,correct:i===0};}));
   S.removed={};S.marked={};S.sel=-1;S.phase="answering";S.ddActive=false;S.fiftyHere=false;
-  $("qCat").textContent=q.c;markSeen(q);$("qText").textContent=q.q;
+  $("qCat").textContent=q.c;markSeen(q);cityNote(S.level);$("qText").textContent=q.q;
   $("stPrize").textContent=rp(LADDER[S.level-1]);
   $("stPlace").textContent=place(S.level);
   $("stLevel").textContent="Persinggahan "+S.level+" dari 15"+(SAFE[S.level]?", pos aman":"");
@@ -1665,14 +2329,14 @@ function reveal(timedOut){
   stopTimer();stopDrone();
   S.phase="revealed";paintAnswers();renderLifelines();
   S.history.push({level:S.level,q:q,picked:timedOut?null:S.opts[S.sel].text,answer:q.o[0],ok:ok,timedOut:!!timedOut});
-  recordCat(q.c,ok);
+  recordCat(q.c,ok);noteWrong(q,ok);var newBadge=ok&&earnCity(S.level);
   $("feedback").hidden=false;
   $("fbFact").textContent=q.f;
   if(ok){
     SFX[S.level===15?"win":SAFE[S.level]?"gong":"correct"]();buzz(S.level===15||SAFE[S.level]?[40,60,40]:30);
     stamp($("fbStamp"),S.level===15?"Puncak":SAFE[S.level]?"Pos aman":"Benar");
     $("fbTitle").textContent=S.level===15?"Kamu sampai di Puncak Jaya.":(SAFE[S.level]?place(S.level)+" jadi pos aman. "+rp(LADDER[S.level-1])+" terkunci.":"Benar. Hadiahmu sekarang "+rp(LADDER[S.level-1])+".");
-    $("fbAnswer").textContent=S.level===15?"Lima belas pertanyaan, lima belas kota, semuanya benar.":"Berikutnya: "+place(S.level+1)+", untuk "+rp(LADDER[S.level])+".";
+    $("fbAnswer").textContent=(S.level===15?"Lima belas pertanyaan, lima belas kota, semuanya benar.":"Berikutnya: "+place(S.level+1)+", untuk "+rp(LADDER[S.level])+".")+(newBadge?" Lencana baru: "+place(S.level)+".":"");
     say(S.level===15?"Luar biasa, "+playerName()+"! Satu miliar rupiah!":"Benar! Kamu baru saja memenangkan "+rp(LADDER[S.level-1])+".");
     $("nextBtn").textContent=S.level===15?"Lihat cek hadiah":"Lanjut ke "+place(S.level+1);
     $("nextBtn").onclick=S.level===15?function(){finish("win",LADDER[14]);}:function(){S.level++;loadLevel();};
@@ -1869,7 +2533,7 @@ function finish(kind,prize){
     var st=h.switched?'<span>Soal diganti</span>':h.quit?'<span>Turun di sini</span>':h.ok?'<span class="r-ok">Benar</span>':h.timedOut?'<span class="r-bad">Waktu habis</span>':'<span class="r-bad">Salah: '+esc(h.picked)+'</span>';
     r+='<div class="ritem"><div class="meta"><span>'+place(h.level)+'</span><span>'+rp(LADDER[h.level-1])+' · '+esc(h.q.c)+'</span>'+st+'</div><div><p class="q">'+esc(h.q.q)+'</p><p>Jawaban: <b>'+esc(h.answer)+'</b></p><p class="f">'+esc(h.q.f)+'</p></div></div>';
   });
-  $("review").innerHTML=r;
+  $("review").innerHTML=r;reviewFilter($("review"));wrongButtons();
   var usedN=0;for(var k in S.used)if(S.used[k])usedN++;
   S.result={kind:kind,prize:prize,reached:kind==="win"?"Puncak Jaya":kind==="quit"?(S.level>1?place(S.level-1):"Sabang"):stop,correct:correct,answered:answered.length,lifelines:usedN,trip:answered.map(function(h){return h.ok;})};
   prepareShare();
@@ -1881,7 +2545,7 @@ function renderStats(){
   var g=store.get("games",0),b=store.get("best",0),ff=store.get("ffBest",0);
   $("stats").innerHTML=g?'<span>Rekor <b>'+rp(b)+'</b></span>'+(ff?'<span>Jari Tercepat <b>'+secs(ff)+' detik</b></span>':'')+'<span>Sudah berangkat <b>'+g+'</b> kali</span>':'<span>Bank soal: <b>'+BANK.length+'</b> pertanyaan, dari prasasti Yupa sampai deret angka.</span>';
   $("ticketNo").textContent="No. "+String(1000+g+1).slice(-4);
-  raporTeaser();
+  raporTeaser();moreTeasers();
 }
 function announce(t){var l=$("live");l.textContent="";setTimeout(function(){l.textContent=t;},30);}
 function currentMode(){return document.querySelector('input[name="mode"]:checked').value;}
@@ -1892,7 +2556,7 @@ function begin(e){
 }
 
 /* phones: keep the screen on while playing, and pause the clock when the app is in the background (a call, a notification) */
-function buzz(p){if(!muted&&navigator.vibrate){try{navigator.vibrate(p);}catch(e){}}}
+function buzz(p){if(!muted&&SET.vib&&navigator.vibrate){try{navigator.vibrate(p);}catch(e){}}}
 var wake=null;
 function keepAwake(on){
   try{
@@ -1908,13 +2572,15 @@ document.addEventListener("visibilitychange",function(){
   if(document.hidden){
     hiddenAt=performance.now();
     if(exOn)exPause();
+    drPause();
     if(playing&&!anyDlgOpen())pauseTimer();
     stopDrone();
   }else{
     if(ffOn&&hiddenAt)F.start+=performance.now()-hiddenAt;
     if(exOn&&!anyDlgOpen())exResume();
+    drResume();
     if(playing&&!anyDlgOpen()){resumeTimer();startDrone(S.level);}
-    if(!$("game").hidden||!$("ff").hidden||!$("exam").hidden)keepAwake(true);
+    if(!$("game").hidden||!$("ff").hidden||!$("exam").hidden||!$("drill").hidden)keepAwake(true);
     hiddenAt=0;
   }
 });
@@ -2157,7 +2823,7 @@ function submitExam(timeUp){
   var sm=store.get("seenSikap",{}),stamp=store.get("seenN",0)+1;
   E.items.forEach(function(x){
     if(x.pick>=0)X[x.sec]+=x.opts[x.pick].score;
-    if(x.sec==="s")sm[x.sk]=stamp;else{markSeen(x.q);if(x.pick>=0)recordCat(x.q.c,x.opts[x.pick].best);}
+    if(x.sec==="s")sm[x.sk]=stamp;else{markSeen(x.q);if(x.pick>=0){recordCat(x.q.c,x.opts[x.pick].best);noteWrong(x.q,x.opts[x.pick].best);}}
   });
   store.set("seenSikap",sm);
   X.total=X.w+X.n+X.s;X.pass=X.w>=PASS.w&&X.n>=PASS.n&&X.s>=PASS.s;E.score=X;
@@ -2176,7 +2842,7 @@ function submitExam(timeUp){
     var st=!pick?'<span class="r-bad">Kosong</span>':x.sec==="s"?'<span class="'+(pick.score>=4?"r-ok":"r-bad")+'">Nilai '+pick.score+' dari 5</span>':pick.best?'<span class="r-ok">Benar</span>':'<span class="r-bad">Salah</span>';
     r+='<div class="ritem"><div class="meta"><span>Soal '+(j+1)+'</span><span>'+secName(x.sec)+(x.sec==="s"?"":" · "+esc(x.q.c))+'</span>'+st+'</div><div><p class="q">'+esc(x.q.q)+'</p>'+(pick&&!pick.best?'<p>Jawabanmu: '+esc(pick.text)+'</p>':'')+'<p>'+(x.sec==="s"?"Jawaban terbaik":"Jawaban")+': <b>'+esc(best.text)+'</b></p><p class="f">'+esc(x.q.f)+'</p></div></div>';
   });
-  $("exReview").innerHTML=r;
+  $("exReview").innerHTML=r;reviewFilter($("exReview"));wrongButtons();
   prepareShare("exam");
   show("examEnd");$("exEndTitle").focus({preventScroll:true});
   if(X.pass)SFX.gong();else SFX.miss();
@@ -2188,13 +2854,356 @@ function stamp_(pass){stamp($("exStamp"),pass?"Lulus":"Belum lulus",pass?"":"bad
 var installEvt=null;
 function setupInstall(){
   var pwa=!!document.querySelector('link[rel="manifest"]');if(!pwa)return;
-  if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+  if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(watchUpdate).catch(function(){});});}
   var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
   if(standalone)return;
   var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   if(ios){$("installCard").hidden=false;$("installText").textContent="Di Safari, ketuk tombol Bagikan, lalu pilih Tambahkan ke Layar Utama. Setelah itu game bisa dibuka tanpa sinyal.";}
   window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();installEvt=e;$("installCard").hidden=false;$("installBtn").hidden=false;});
   window.addEventListener("appinstalled",function(){$("installCard").hidden=true;});
+}
+
+/* ================= more.js: daily challenge, wrong-answer review, duel, badges, settings, update notice ================= */
+
+/* ---------- one line about each stop, shown under the host ---------- */
+var CITY=[
+  "Tugu Titik Nol Kilometer Indonesia berdiri di Pulau Weh, titik paling barat tempat perjalanan ini dimulai.",
+  "Istana Maimun dibangun Kesultanan Deli dan selesai pada 1891. Sampai sekarang masih dihuni kerabat sultan.",
+  "Jam Gadang berdiri sejak 1926. Bung Hatta lahir di kota ini pada 1902.",
+  "Jembatan Ampera melintasi Sungai Musi sejak 1965. Wilayah ini diyakini pernah menjadi pusat Sriwijaya.",
+  "Tugu Monas setinggi 132 meter, puncaknya berupa lidah api berlapis emas.",
+  "Gedung Merdeka menjadi tempat Konferensi Asia Afrika pada April 1955.",
+  "Sumbu filosofi dari Tugu, Keraton, sampai Panggung Krapyak masuk Warisan Dunia UNESCO pada 2023.",
+  "Pertempuran 10 November 1945 di kota ini diperingati setiap tahun sebagai Hari Pahlawan.",
+  "Puputan Badung pada 1906 dikenang lewat Monumen Bajra Sandhi di Renon.",
+  "Benteng Rotterdam awalnya bernama Benteng Ujung Pandang, dibangun Kerajaan Gowa.",
+  "Kota pelabuhan ini menjadi pintu masuk ke Taman Nasional Komodo, Warisan Dunia UNESCO sejak 1991.",
+  "Taman Nasional Bunaken di depan kota ini terkenal dengan dinding karangnya yang curam.",
+  "UNESCO menetapkan Ambon sebagai Kota Musik pada 2019.",
+  "Kota di kaki Pegunungan Sudirman ini menjadi pintu terdekat menuju puncak tertinggi Indonesia.",
+  "Puncak Jaya, sekitar 4.884 meter, adalah titik tertinggi Indonesia dan salah satu tujuh puncak benua."
+];
+/* longitude, latitude of each stop, for the badge map */
+var GEO=[[95.32,5.89],[98.67,3.59],[100.37,-0.31],[104.76,-2.99],[106.85,-6.21],[107.61,-6.91],[110.36,-7.80],[112.75,-7.25],[115.22,-8.65],[119.43,-5.15],[119.89,-8.50],[124.84,1.47],[128.18,-3.70],[136.89,-4.55],[137.16,-4.08]];
+function cityNote(lv){var el=$("cityNote");el.textContent="";var b=document.createElement("b");b.textContent=place(lv)+". ";el.appendChild(b);el.appendChild(document.createTextNode(CITY[lv-1]));}
+
+/* ---------- wrong answers: kept until answered right once, anywhere ---------- */
+var BYID={};BANK.forEach(function(q){BYID[q.id]=q;});
+function wrongMap(){var m=store.get("wrong",{}),out={};for(var k in m)if(BYID[k])out[k]=m[k];return out;}
+function wrongCount(){return Object.keys(wrongMap()).length;}
+function noteWrong(q,ok){
+  if(!q||!q.id||!BYID[q.id])return;
+  var m=store.get("wrong",{});
+  if(ok){if(m[q.id]){delete m[q.id];store.set("fixed",store.get("fixed",0)+1);}}
+  else m[q.id]=(m[q.id]||0)+1;
+  store.set("wrong",m);
+}
+function wrongButtons(){
+  var n=wrongCount();
+  ["wrongBtn2","wrongBtn3"].forEach(function(id){$(id).hidden=!n;$(id).textContent="Ulang soal salah ("+n+")";});
+}
+/* review lists: a toggle to show only the questions that went wrong */
+function reviewFilter(box){
+  var items=box.querySelectorAll(".ritem"),bad=0;
+  [].forEach.call(items,function(it){var b=!!it.querySelector(".r-bad");it.classList.toggle("bad",b);if(b)bad++;});
+  box.classList.remove("only-bad");
+  if(!bad||bad===items.length)return;
+  var row=document.createElement("div");row.className="row rfilter";row.setAttribute("role","group");row.setAttribute("aria-label","Saring pembahasan");
+  [["Semua soal",false],["Yang salah saja ("+bad+")",true]].forEach(function(x){
+    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=x[0];b.setAttribute("aria-pressed",String(!x[1]));
+    b.addEventListener("click",function(){box.classList.toggle("only-bad",x[1]);[].forEach.call(row.children,function(c){c.setAttribute("aria-pressed",String(c===b));});});
+    row.appendChild(b);
+  });
+  var h=box.querySelector("h2");if(h)h.after(row);else box.prepend(row);
+}
+
+/* ---------- badges: one per stop passed in the main game, plus achievements ---------- */
+function earnCity(lv){var m=store.get("cities",{});if(m[lv])return false;m[lv]=1;store.set("cities",m);return true;}
+function feats(){
+  var ff=store.get("ffBest",0),c=store.get("cities",{}),ex=store.get("exams",[]),dl=dailyStore(),done=dl.done||{};
+  var perfect=Object.keys(done).some(function(k){return done[k]===5;});
+  return [
+    {n:"Pos aman pertama",d:"Lolos sampai Jakarta.",ok:!!c[5]},
+    {n:"Jari kilat",d:"Menang Jari Tercepat di bawah 8 detik.",ok:ff>0&&ff<8},
+    {n:"Lulus latihan",d:"Lulus di ketiga bagian Latihan Ujian.",ok:ex.some(function(x){return x.pass;})},
+    {n:"Harian sempurna",d:"Lima dari lima di Tantangan Harian.",ok:perfect},
+    {n:"Seminggu penuh",d:"Runtunan Tantangan Harian 7 hari.",ok:(dl.best||0)>=7},
+    {n:"Belajar dari salah",d:"Membereskan 20 soal dari daftar soal salah.",ok:store.get("fixed",0)>=20},
+    {n:"Duelis",d:"Menyelesaikan satu duel.",ok:store.get("duels",0)>0}
+  ];
+}
+function mapSVG(c){
+  var X=function(lon){return 24+(lon-95)/(137.5-95)*592;},Y=function(lat){return 22+(6.5-lat)/16*196;};
+  var pts=GEO.map(function(g){return X(g[0]).toFixed(1)+","+Y(g[1]).toFixed(1);}).join(" ");
+  var got=PLACES.filter(function(p,i){return c[i+1];}).length;
+  var s='<svg class="bmap" viewBox="0 0 640 240" role="img" aria-label="Peta rute: '+got+' dari 15 kota sudah dilewati"><polyline points="'+pts+'" fill="none" class="bm-route"/>';
+  GEO.forEach(function(g,i){s+='<circle cx="'+X(g[0]).toFixed(1)+'" cy="'+Y(g[1]).toFixed(1)+'" r="'+(i===14?9:7)+'" class="'+(c[i+1]?"bm-on":"bm-off")+'"><title>'+PLACES[i]+(c[i+1]?", sudah dilewati":", belum")+'</title></circle>';});
+  s+='<text x="'+X(GEO[0][0])+'" y="'+(Y(GEO[0][1])-14)+'" class="bm-t">Sabang</text><text x="'+(X(GEO[14][0])-4)+'" y="'+(Y(GEO[14][1])-16)+'" text-anchor="end" class="bm-t">Puncak Jaya</text>';
+  return s+'</svg>';
+}
+function openBadges(){
+  var c=store.get("cities",{}),got=0,h="";
+  PLACES.forEach(function(p,i){var on=!!c[i+1];if(on)got++;h+='<li class="'+(on?"on":"")+(SAFE[i+1]?" safe":"")+'"><span aria-hidden="true">'+(i+1)+'</span>'+p+'<span class="sr">'+(on?", sudah":", belum")+'</span></li>';});
+  $("badgeCities").innerHTML=h;$("badgeMap").innerHTML=mapSVG(c);
+  var f=feats(),fg=f.filter(function(x){return x.ok;}).length,fh="";
+  f.forEach(function(x){fh+='<li class="'+(x.ok?"on":"")+'"><b>'+x.n+'</b><span>'+x.d+'</span><em>'+(x.ok?"Didapat":"Belum")+'</em></li>';});
+  $("badgeFeats").innerHTML=fh;
+  $("badgeSum").textContent=got+" dari 15 kota sudah dilewati, "+fg+" dari "+f.length+" lencana prestasi. Kota dihitung setelah pertanyaannya dijawab benar di permainan utama.";
+  openDlg("badgeDlg");
+}
+
+/* ---------- daily challenge: same five questions for everyone on the same date ---------- */
+function dkey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function yesterday(){var d=new Date();d.setDate(d.getDate()-1);return dkey(d);}
+function seeded(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+function dailyQuestions(key){
+  var rnd=seeded(parseInt(hid("harian|"+(key||dkey())),36)),out=[];
+  for(var t=1;t<=5;t++){var pool=BANK.filter(function(q){return q.t===t;}).sort(function(a,b){return a.id<b.id?-1:1;});out.push(pool[Math.floor(rnd()*pool.length)]);}
+  return out;
+}
+function dailyStore(){return store.get("daily",{});}
+function dailyStreak(dl){return dl.last===dkey()||dl.last===yesterday()?(dl.streak||0):0;}
+function dateLong(key){var p=key.split("-");return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});}
+/* once all five are answered, count the day toward the streak (only once per date) */
+function dailyClose(){
+  var dl=dailyStore();if(!D||D.kind!=="daily"||D.res.length<5||dl.last===D.key)return;
+  dl.streak=dl.last===yesterday()?(dl.streak||0)+1:1;dl.last=D.key;dl.best=Math.max(dl.best||0,dl.streak);
+  dl.done=dl.done||{};dl.done[D.key]=D.res.filter(function(r){return r.ok;}).length;
+  var ks=Object.keys(dl.done).sort();if(ks.length>90)ks.slice(0,ks.length-90).forEach(function(k){delete dl.done[k];});
+  store.set("daily",dl);
+}
+function startDaily(){
+  var key=dkey(),dl=dailyStore(),qs=dailyQuestions(key);
+  if(dl.date!==key){dl.date=key;dl.res=[];store.set("daily",dl);}
+  var res=(dl.res||[]).map(function(r){return {q:BYID[r.id]||qs[0],picked:r.p,ok:r.ok};});
+  D={kind:"daily",qs:qs,i:res.length,res:res,score:res.filter(function(r){return r.ok;}).length,key:key};
+  if(D.i>=5){drFinish();return;}
+  show("drill");drLoad();
+}
+
+/* ---------- the drill runner shared by daily, review, category practice and duel ---------- */
+var D=null;
+var DR_NAME={daily:"Tantangan Harian",wrong:"Ulang soal salah",cat:"Latihan kategori",duel:"Duel"};
+function startWrong(){
+  var m=wrongMap(),ids=shuffle(Object.keys(m)).slice(0,10);
+  if(!ids.length){announce("Daftar soal salah masih kosong.");return;}
+  D={kind:"wrong",qs:ids.map(function(k){return BYID[k];}),i:0,res:[],score:0};show("drill");drLoad();
+}
+function startCat(c){
+  var qs=freshest(BANK.filter(function(q){return q.c===c;}),10).sort(function(a,b){return a.t-b.t;});
+  if(!qs.length)return;
+  D={kind:"cat",cat:c,qs:qs,i:0,res:[],score:0};show("drill");drLoad();
+}
+function startDuel(a,b){
+  var mode=currentMode(),qs=[];
+  for(var r=1;r<=5;r++)for(var p=0;p<2;p++){var x=freshest(BANK.filter(function(q){return q.t===r&&qs.indexOf(q)<0&&inMode(q,mode);}),1)[0];if(x)qs.push(x);}
+  D={kind:"duel",qs:qs,i:0,res:[],score:0,players:[{name:a,score:0,right:0},{name:b,score:0,right:0}]};
+  show("drill");drLoad();
+}
+function drLoad(){
+  var q=D.qs[D.i],n=D.qs.length,duel=D.kind==="duel";
+  D.opts=shuffle(q.o.map(function(t,k){return {text:t,correct:k===0};}));D.phase="ask";D.sel=-1;
+  $("drKind").textContent=D.kind==="cat"?"Latihan "+D.cat:DR_NAME[D.kind];
+  if(duel){var r=Math.floor(D.i/2)+1,pl=D.players[D.i%2];$("drCount").textContent="Giliran "+pl.name;$("drScoreL").textContent="Babak "+r+" dari 5";$("drScore").textContent=r+" poin";}
+  else{$("drCount").textContent="Soal "+(D.i+1)+" dari "+n;$("drScoreL").textContent="Benar";$("drScore").textContent=D.score;}
+  $("duelBar").hidden=!duel;
+  if(duel)$("duelBar").innerHTML=D.players.map(function(p,k){return '<div class="pl'+(k===D.i%2?" now":"")+'"><span>'+esc(p.name)+'</span><b>'+p.score+'</b></div>';}).join("");
+  $("drCat").textContent=q.c+" · tingkat "+q.t;
+  $("drText").textContent=q.q;markSeen(q);
+  var box=$("drOpts");box.innerHTML="";
+  D.opts.forEach(function(o,k){
+    var b=document.createElement("button");b.type="button";b.className="ans";
+    b.innerHTML='<span class="key" aria-hidden="true">'+KEYS[k]+'</span><span class="txt"></span>';b.querySelector(".txt").textContent=o.text;
+    b.setAttribute("aria-label","Jawaban "+KEYS[k]+": "+o.text);b.addEventListener("click",function(){drPick(k);});box.appendChild(b);
+  });
+  $("drFb").hidden=true;
+  $("drQuit").textContent=duel?"Hentikan duel":D.kind==="daily"?"Lanjutkan nanti":"Selesai";
+  drStartTimer();
+  $("drText").focus({preventScroll:true});window.scrollTo(0,0);
+  announce((duel?"Giliran "+D.players[D.i%2].name+". ":"Soal "+(D.i+1)+". ")+q.q);
+}
+function drStartTimer(){
+  drStopTimer();var el=$("drTime");
+  if(D.kind!=="duel"||SET.relax){el.hidden=true;return;}
+  D.total=30;D.deadline=Date.now()+30000;D.left=30;D.paused=false;el.hidden=false;drDraw();
+  D.timer=setInterval(function(){
+    if(D.paused)return;var left=Math.max(0,Math.ceil((D.deadline-Date.now())/1000));
+    if(left!==D.left){D.left=left;drDraw();if(left<=5&&left>0)SFX.tick();}
+    if(left===0)drPick(-1);
+  },200);
+}
+function drDraw(){var el=$("drTime");el.innerHTML=D.left+'<small>detik</small>';el.classList.toggle("low",D.left<=5);el.setAttribute("aria-label","Sisa waktu "+D.left+" detik");}
+function drStopTimer(){if(D&&D.timer){clearInterval(D.timer);D.timer=null;}}
+function drPause(){if(D&&D.timer&&!D.paused&&!$("drill").hidden){D.paused=true;D.pausedLeft=D.deadline-Date.now();}}
+function drResume(){if(D&&D.timer&&D.paused){D.paused=false;D.deadline=Date.now()+D.pausedLeft;}}
+function drPick(k){
+  if(!D||D.phase!=="ask")return;D.phase="shown";drStopTimer();
+  var q=D.qs[D.i],timedOut=k<0,ok=!timedOut&&D.opts[k].correct,btns=$("drOpts").children;
+  for(var j=0;j<btns.length;j++){var b=btns[j];b.disabled=true;if(D.opts[j].correct){b.classList.add("correct");addTag(b,"Benar");}else if(j===k){b.classList.add("wrong");addTag(b,"Jawabanmu");}}
+  var picked=timedOut?null:D.opts[k].text;
+  D.res.push({q:q,picked:picked,ok:ok,timedOut:timedOut,player:D.kind==="duel"?D.i%2:null});
+  recordCat(q.c,ok);noteWrong(q,ok);
+  if(ok)D.score++;
+  var last=D.i>=D.qs.length-1,title,stampT;
+  if(D.kind==="duel"){
+    var pl=D.players[D.i%2],pts=q.t;if(ok){pl.score+=pts;pl.right++;}
+    title=ok?pl.name+" benar, tambah "+pts+" poin.":timedOut?"Waktu "+pl.name+" habis.":"Belum tepat, "+pl.name+".";
+    $("duelBar").innerHTML=D.players.map(function(p,x){return '<div class="pl'+(x===D.i%2?" now":"")+'"><span>'+esc(p.name)+'</span><b>'+p.score+'</b></div>';}).join("");
+  }else{title=ok?"Benar.":timedOut?"Waktu habis.":"Belum tepat.";$("drScore").textContent=D.score;}
+  if(D.kind==="daily"){var dl=dailyStore();dl.res=D.res.map(function(r){return {id:r.q.id,ok:r.ok,p:r.picked};});store.set("daily",dl);dailyClose();}
+  stamp($("drStamp"),ok?"Benar":timedOut?"Waktu habis":"Salah",ok?"":"bad");
+  $("drFbTitle").textContent=title;
+  $("drFbAnswer").textContent=ok?"":"Jawaban yang benar: "+q.o[0]+".";$("drFbAnswer").hidden=ok;
+  $("drFbFact").textContent=q.f;
+  $("drNext").textContent=last?"Lihat hasil":D.kind==="duel"?"Giliran "+D.players[(D.i+1)%2].name:"Soal berikutnya";
+  $("drFb").hidden=false;
+  if(ok){SFX.correct();buzz(30);}else{SFX.wrong();buzz([70,50,70]);}
+  announce(title+" "+$("drFbAnswer").textContent);
+  $("drNext").focus({preventScroll:true});
+  $("drFb").scrollIntoView({block:"nearest",behavior:reduced?"auto":"smooth"});
+}
+function drNext(){if(!D)return;if(D.i>=D.qs.length-1){drFinish();return;}D.i++;drLoad();}
+function drQuit(){
+  if(!D)return;drStopTimer();
+  if(D.kind==="daily"||!D.res.length||D.kind==="duel"){renderStats();show("start");return;}
+  drFinish();
+}
+function squares(res){return res.map(function(r){return '<i class="'+(r.ok?"ok":"x")+'"></i>';}).join("");}
+function drFinish(){
+  drStopTimer();
+  var K=D.kind,res=D.res,n=res.length,right=res.filter(function(r){return r.ok;}).length,sum="",title="",again=true,share=false;
+  if(K==="daily"){
+    dailyClose();var dl=dailyStore(),st=dailyStreak(dl);
+    title=right===5?"Lima dari lima. Sempurna.":right+" dari 5 benar hari ini.";
+    sum='<div class="sq" aria-label="'+res.map(function(r,i){return "soal "+(i+1)+(r.ok?" benar":" salah");}).join(", ")+'" role="img">'+squares(res)+'</div><p>Runtunan <b>'+st+' hari</b> · terbaik '+(dl.best||st)+' hari</p><p class="note">Tantangan berikutnya muncul besok. Semua pemain mendapat lima soal yang sama.</p>';
+    again=false;share=true;
+  }else if(K==="duel"){
+    var a=D.players[0],b=D.players[1];store.set("duels",store.get("duels",0)+1);store.set("duelNames",[a.name,b.name]);
+    title=a.score===b.score?"Seri, "+a.score+" lawan "+b.score+".":(a.score>b.score?a.name:b.name)+" menang, "+Math.max(a.score,b.score)+" lawan "+Math.min(a.score,b.score)+".";
+    sum='<div class="duelbar">'+D.players.map(function(p){return '<div class="pl"><span>'+esc(p.name)+'</span><b>'+p.score+'</b><small>'+p.right+' dari 5 benar</small></div>';}).join("")+'</div><p class="note">Babak 1 bernilai 1 poin, babak 5 bernilai 5 poin.</p>';
+    share=true;
+  }else{
+    var left=wrongCount();
+    title="Benar "+right+" dari "+n+".";
+    sum='<div class="sq" role="img" aria-label="'+right+' benar dari '+n+'">'+squares(res)+'</div>'+(K==="wrong"?'<p>Sisa di daftar soal salah: <b>'+left+'</b></p>':'<p>Kategori '+esc(D.cat)+'. Hasilnya masuk ke rapor.</p>');
+    again=K==="cat"||left>0;
+  }
+  $("drEndKind").textContent=K==="cat"?"Latihan "+D.cat:DR_NAME[K]+(K==="daily"?", "+dateLong(D.key):"");
+  $("drEndTitle").textContent=title;$("drSum").innerHTML=sum;
+  $("drShare").hidden=!share;$("drAgain").hidden=!again;$("drAgain").textContent=K==="duel"?"Duel ulang":K==="wrong"?"Ulang lagi":"Main lagi";
+  var r='<h2>Pembahasan</h2>';
+  res.forEach(function(h,i){
+    var who=K==="duel"?esc(D.players[h.player].name)+" · ":"";
+    var st=h.ok?'<span class="r-ok">Benar</span>':h.timedOut?'<span class="r-bad">Waktu habis</span>':'<span class="r-bad">Salah: '+esc(h.picked)+'</span>';
+    r+='<div class="ritem"><div class="meta"><span>'+who+'Soal '+(i+1)+'</span><span>'+esc(h.q.c)+' · tingkat '+h.q.t+'</span>'+st+'</div><div><p class="q">'+esc(h.q.q)+'</p><p>Jawaban: <b>'+esc(h.q.o[0])+'</b></p><p class="f">'+esc(h.q.f)+'</p></div></div>';
+  });
+  $("drReview").innerHTML=r;reviewFilter($("drReview"));
+  show("drillEnd");$("drEndTitle").focus({preventScroll:true});
+  if(K==="daily"&&right===5||K==="duel")SFX.gong();
+  announce(title);
+}
+function drShareText(){
+  if(D.kind==="daily"){var dl=dailyStore();return "Tantangan Harian Puncak Nusantara, "+dateLong(D.key)+": "+D.score+" dari 5\n"+D.res.map(function(r){return r.ok?"🟩":"🟥";}).join("")+"\nRuntunan "+dailyStreak(dl)+" hari. Coba soal yang sama: "+GAME_URL;}
+  var a=D.players[0],b=D.players[1];
+  return "Duel Puncak Nusantara: "+a.name+" "+a.score+", "+b.name+" "+b.score+". Tantang temanmu: "+GAME_URL;
+}
+function drAgain(){
+  if(D.kind==="duel")startDuel(D.players[0].name,D.players[1].name);
+  else if(D.kind==="cat")startCat(D.cat);
+  else startWrong();
+}
+
+/* ---------- start-screen teasers ---------- */
+function moreTeasers(){
+  var dl=dailyStore(),key=dkey(),st=dailyStreak(dl),res=dl.date===key?(dl.res||[]):[];
+  if(res.length>=5){var r=res.filter(function(x){return x.ok;}).length;$("dailyText").textContent="Hari ini: "+r+" dari 5 benar. Runtunan "+st+" hari. Tantangan baru muncul besok.";$("dailyBtn").textContent="Lihat hasil hari ini";$("dailyBtn").classList.remove("primary");}
+  else{$("dailyText").textContent=(res.length?"Kamu berhenti di soal "+(res.length+1)+" dari 5. ":"Lima soal yang sama untuk semua pemain hari ini, dari mudah sampai sulit. ")+(st?"Runtunan "+st+" hari, jangan sampai putus.":"Main tiap hari untuk menjaga runtunan.");$("dailyBtn").textContent=res.length?"Lanjutkan tantangan":"Main tantangan hari ini";$("dailyBtn").classList.add("primary");}
+  var n=wrongCount();
+  $("wrongText").textContent=n?n+" soal pernah kamu jawab salah. Jawab benar sekali, soal itu keluar dari daftar.":"Belum ada soal salah. Soal yang kamu jawab salah di mode mana pun akan dikumpulkan di sini.";
+  $("wrongBtn").disabled=!n;$("wrongBtn").textContent=n?"Ulang soal salah ("+Math.min(n,10)+" soal)":"Ulang soal salah";
+  var c=store.get("cities",{}),got=Object.keys(c).length,fg=feats().filter(function(x){return x.ok;}).length;
+  $("badgeText").textContent=got||fg?got+" dari 15 kota sudah dilewati, "+fg+" lencana prestasi.":"Satu lencana untuk tiap kota yang berhasil kamu lewati, ditambah lencana prestasi.";
+}
+
+/* ---------- rapor additions: practice the weakest category, daily stats, exam trend ---------- */
+var renderRaporBase=renderRapor;
+renderRapor=function(){
+  renderRaporBase();
+  var body=$("raporBody"),rows=catRows(),dl=dailyStore(),done=dl.done||{},days=Object.keys(done),add="";
+  var weak=rows.filter(function(r){return r.n>=MIN_N;})[0]||rows.slice().sort(function(a,b){return a.p-b.p;})[0];
+  if(weak)add+='<div class="rpractice"><p>Latih <b>'+esc(weak.c)+'</b> dengan 10 soal dari kategori ini.</p><button class="btn" type="button" id="raporPractice">Latih '+esc(weak.c)+'</button></div>';
+  var n=wrongCount();if(n)add+='<div class="rpractice"><p><b>'+n+'</b> soal masih ada di daftar soal salah.</p><button class="btn" type="button" id="raporWrong">Ulang soal salah</button></div>';
+  if(days.length){var tot=0;days.forEach(function(k){tot+=done[k];});
+    add+='<h3>Tantangan Harian</h3><p class="rline">Runtunan <b>'+dailyStreak(dl)+'</b> hari · terbaik <b>'+(dl.best||0)+'</b> hari · dimainkan <b>'+days.length+'</b> hari · rata-rata <b>'+(tot/days.length).toFixed(1).replace(".",",")+'</b> dari 5</p>';}
+  if(add){var wrap=document.createElement("div");wrap.className="rmore";wrap.innerHTML=add;var h3=body.querySelector("h3");if(h3)body.insertBefore(wrap,h3);else body.appendChild(wrap);}
+  var ex=store.get("exams",[]);
+  if(ex.length>=2){var list=body.querySelector(".exhist");var fig=document.createElement("figure");fig.className="trend";fig.innerHTML=trendSVG(ex.slice(-10));if(list)body.insertBefore(fig,list);}
+  if(n===0&&!rows.length&&!days.length&&!ex.length)$("raporBody").innerHTML='<p>Belum ada catatan. Setelah beberapa kali main, di sini kelihatan kategori yang paling kuat dan yang perlu dilatih.</p>';
+  $("raporClear").hidden=!rows.length&&!ex.length;
+  var pb=$("raporPractice");if(pb)pb.addEventListener("click",function(){closeDlg("raporDlg");startCat(weak.c);});
+  var wb=$("raporWrong");if(wb)wb.addEventListener("click",function(){closeDlg("raporDlg");startWrong();});
+};
+/* exam totals over time: one hue, thin bars, the latest and the best labelled, the rest on hover */
+function trendSVG(ex){
+  var W=320,H=132,top=18,bot=22,ph=H-top-bot,n=ex.length,gap=W/n,bw=Math.min(22,gap*0.5),best=0,bi=0;
+  ex.forEach(function(x,i){var t=x.w+x.n+x.s;if(t>=best){best=t;bi=i;}});
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Total nilai '+n+' latihan ujian terakhir, dari '+(ex[0].w+ex[0].n+ex[0].s)+' sampai '+(ex[n-1].w+ex[n-1].n+ex[n-1].s)+'. Terbaik '+best+' dari 150.">';
+  [0,75,150].forEach(function(v){var y=top+ph-ph*v/150;s+='<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" class="tg"/>';});
+  ex.forEach(function(x,i){
+    var t=x.w+x.n+x.s,h=Math.max(2,ph*t/150),cx=gap*i+gap/2,y=top+ph-h,d=new Date(x.d).toLocaleDateString("id-ID",{day:"numeric",month:"short"});
+    s+='<g class="tb"><title>'+d+': total '+t+' dari 150, '+(x.pass?"lulus":"belum lulus")+'</title><rect x="'+(cx-gap/2)+'" y="'+top+'" width="'+gap+'" height="'+ph+'" fill="transparent"/><path d="M'+(cx-bw/2)+','+(top+ph)+'V'+(y+4)+'q0,-4 4,-4h'+(bw-8)+'q4,0 4,4V'+(top+ph)+'Z" class="tf"/></g>';
+    if(i===n-1||i===bi)s+='<text x="'+cx+'" y="'+(y-5)+'" text-anchor="middle" class="tl">'+t+'</text>';
+  });
+  s+='<text x="0" y="'+(H-4)+'" class="tx">Lebih lama</text><text x="'+W+'" y="'+(H-4)+'" text-anchor="end" class="tx">Terbaru</text></svg>';
+  return s+'<figcaption class="note">Total nilai tiap latihan, dari 150. Garis tengah 75. Daftar lengkapnya di bawah.</figcaption>';
+}
+
+/* ---------- settings ---------- */
+function applySettings(){
+  var r=document.documentElement;
+  if(SET.size)r.setAttribute("data-size",String(SET.size));else r.removeAttribute("data-size");
+  if(SET.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",SET.theme);
+  r.classList.toggle("calm",!!SET.calm);reduced=reducedOS||SET.calm;
+}
+function syncSettingsForm(){
+  [].forEach.call(document.querySelectorAll('input[name="sSize"]'),function(i){i.checked=+i.value===SET.size;});
+  [].forEach.call(document.querySelectorAll('input[name="sTheme"]'),function(i){i.checked=i.value===SET.theme;});
+  $("sRelax").checked=SET.relax;$("sCalm").checked=SET.calm;$("sSfx").checked=SET.sfx;$("sTick").checked=SET.tick;$("sDrone").checked=SET.drone;$("sVib").checked=SET.vib;
+}
+function saveSettings(){
+  var sz=document.querySelector('input[name="sSize"]:checked'),th=document.querySelector('input[name="sTheme"]:checked');
+  SET.size=sz?+sz.value:0;SET.theme=th?th.value:"auto";
+  SET.relax=$("sRelax").checked;SET.calm=$("sCalm").checked;SET.sfx=$("sSfx").checked;SET.tick=$("sTick").checked;SET.drone=$("sDrone").checked;SET.vib=$("sVib").checked;
+  store.set("set",SET);applySettings();
+  if(!SET.drone)stopDrone();else if(S&&!$("game").hidden&&(S.phase==="answering"||S.phase==="confirm"))startDrone(S.level);
+}
+
+/* ---------- small notice at the bottom: new version ready ---------- */
+var toastFn=null;
+function showToast(text,btn,fn){$("toastText").textContent=text;$("toastBtn").textContent=btn||"";$("toastBtn").hidden=!btn;toastFn=fn||null;$("toast").hidden=false;}
+function watchUpdate(reg){
+  if(!reg||!navigator.serviceWorker.controller)return;
+  var hook=function(w){if(!w)return;w.addEventListener("statechange",function(){if(w.state==="activated")showToast("Versi baru Puncak Nusantara sudah siap.","Muat ulang",function(){location.reload();});});};
+  if(reg.installing)hook(reg.installing);
+  reg.addEventListener("updatefound",function(){hook(reg.installing);});
+}
+
+/* ---------- wiring ---------- */
+function wireMore(){
+  $("dailyBtn").addEventListener("click",startDaily);
+  ["wrongBtn","wrongBtn2","wrongBtn3"].forEach(function(id){$(id).addEventListener("click",startWrong);});
+  $("badgeBtn").addEventListener("click",openBadges);
+  $("duelBtn").addEventListener("click",function(){var nm=store.get("duelNames",["",""]);$("duelA").value=nm[0]||playerName();$("duelB").value=nm[1]||"";openDlg("duelDlg");});
+  $("duelForm").addEventListener("submit",function(e){e.preventDefault();var a=($("duelA").value||"").trim()||"Pemain 1",b=($("duelB").value||"").trim()||"Pemain 2";if(a===b)b=b+" 2";closeDlg("duelDlg");startDuel(a,b);});
+  $("drNext").addEventListener("click",drNext);
+  $("drQuit").addEventListener("click",drQuit);
+  $("drShare").addEventListener("click",function(){shareFile=null;shareNow(drShareText());});
+  $("drAgain").addEventListener("click",drAgain);
+  $("drHome").addEventListener("click",function(){renderStats();show("start");});
+  $("setBtn").addEventListener("click",function(){syncSettingsForm();openDlg("setDlg");});
+  [].forEach.call($("setDlg").querySelectorAll("input"),function(i){i.addEventListener("change",saveSettings);});
+  $("toastBtn").addEventListener("click",function(){$("toast").hidden=true;if(toastFn)toastFn();});
+  $("toastX").addEventListener("click",function(){$("toast").hidden=true;});
 }
 
 
@@ -2248,15 +3257,16 @@ document.addEventListener("keydown",function(e){
     else if(e.key==="ArrowLeft"){e.preventDefault();exGo(E.i-1);}
     return;
   }
+  if(!$("drill").hidden&&D&&D.phase==="ask"&&i>=0){e.preventDefault();drPick(i);return;}
   if(!S||$("game").hidden)return;
   if(i>=0&&(S.phase==="answering"||S.phase==="confirm")){e.preventDefault();choose(i);}
   else if(e.key==="Escape"&&S.phase==="confirm"){e.preventDefault();cancelChoice();}
 });
 var savedMode=store.get("mode","mix");if(!MODES[savedMode])savedMode="mix";var modeInput=document.querySelector('input[name="mode"][value="'+savedMode+'"]');if(modeInput)modeInput.checked=true;
 $("pName").value=store.get("name","");$("ffOn").checked=store.get("ff",true);
-setMuted(muted);renderStats();
-setupInstall();
-window.__pn={bank:BANK,state:function(){return S;},ff:function(){return F;},exam:function(){return E;}};
+setMuted(muted);applySettings();renderStats();
+setupInstall();wireMore();
+window.__pn={bank:BANK,state:function(){return S;},ff:function(){return F;},exam:function(){return E;},drill:function(){return D;},daily:dailyQuestions,toast:showToast};
 })();
 
 </script>

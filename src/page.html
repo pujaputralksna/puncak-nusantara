@@ -18,6 +18,9 @@
     <div class="wordmark"><span class="flag" aria-hidden="true"><i></i><i></i></span>Puncak Nusantara</div>
     <div class="top-actions">
       <button class="tool route-btn" id="routeOpen" type="button" hidden aria-haspopup="dialog">Rute</button>
+      <button class="tool" id="setBtn" type="button" aria-haspopup="dialog" aria-label="Pengaturan">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+      </button>
       <button class="tool" id="muteBtn" type="button" aria-pressed="false" aria-label="Matikan suara">
         <svg id="sndOn" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/><path d="M16 8.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5M18.6 6c2 1.6 3 3.6 3 6s-1 4.4-3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <svg id="sndOff" hidden width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/><path d="m16.5 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -67,6 +70,26 @@
         </form>
       </div>
       <div class="extras">
+        <div class="xcard daily">
+          <h2>Tantangan Harian</h2>
+          <p id="dailyText">Lima soal yang sama untuk semua pemain hari ini, dari mudah sampai sulit. Main tiap hari untuk menjaga runtunan.</p>
+          <button class="btn primary" id="dailyBtn" type="button">Main tantangan hari ini</button>
+        </div>
+        <div class="xcard">
+          <h2>Ulang Soal Salah</h2>
+          <p id="wrongText">Soal yang pernah kamu jawab salah dikumpulkan di sini. Jawab benar sekali, soal itu keluar dari daftar.</p>
+          <button class="btn" id="wrongBtn" type="button">Ulang soal salah</button>
+        </div>
+        <div class="xcard">
+          <h2>Duel</h2>
+          <p>Dua pemain, satu HP. Lima babak, soal makin sulit, poin makin besar. Gantian menjawab.</p>
+          <button class="btn" id="duelBtn" type="button" aria-haspopup="dialog">Mulai duel</button>
+        </div>
+        <div class="xcard">
+          <h2>Lencana</h2>
+          <p id="badgeText">Satu lencana untuk tiap kota yang berhasil kamu lewati, ditambah lencana prestasi.</p>
+          <button class="btn" id="badgeBtn" type="button" aria-haspopup="dialog">Lihat peta lencana</button>
+        </div>
         <div class="xcard">
           <h2>Latihan Ujian</h2>
           <p>30 soal dalam 25 menit, dibagi tiga bagian: Wawasan, Nalar, dan Sikap. Tiap bagian punya nilai dan batas lulus sendiri.</p>
@@ -126,6 +149,7 @@
           <button class="btn primary" id="exShare" type="button">Bagikan hasil</button>
           <button class="btn" id="exAgain" type="button">Ulangi latihan</button>
           <button class="btn" id="exHome" type="button">Kembali ke awal</button>
+          <button class="btn" id="wrongBtn3" type="button" hidden>Ulang soal salah</button>
         </div>
         <div class="review" id="exReview"></div>
       </div>
@@ -192,6 +216,8 @@
             <p><b>Bang Rizal:</b> <span id="hostLine"></span></p>
           </div>
 
+          <p class="citynote" id="cityNote"></p>
+
           <div class="qcard">
             <div class="kawung" aria-hidden="true"></div>
             <div class="q-in">
@@ -219,6 +245,50 @@
           </div>
         </div>
         <aside class="route" id="routeSide" aria-label="Rute dan hadiah"></aside>
+      </div>
+    </section>
+
+    <!-- DRILL: daily challenge, wrong-answer review, category practice, duel -->
+    <section id="drill" hidden aria-labelledby="drText">
+      <div class="exam">
+        <div class="whereabouts exhead">
+          <div class="place"><span class="label" id="drKind">Tantangan Harian</span><b id="drCount">Soal 1 dari 5</b></div>
+          <div class="prize"><span id="drScoreL">Benar</span><b id="drScore">0</b></div>
+          <div class="drtime" id="drTime" role="timer" hidden></div>
+        </div>
+        <div class="duelbar" id="duelBar" hidden></div>
+        <div class="qcard">
+          <div class="kawung" aria-hidden="true"></div>
+          <div class="q-in">
+            <span class="label" id="drCat"></span>
+            <h2 class="qtext" id="drText" tabindex="-1"></h2>
+          </div>
+        </div>
+        <div class="answers" id="drOpts" role="group" aria-label="Pilihan jawaban"></div>
+        <div class="panel feedback" id="drFb" hidden>
+          <span class="stamp" id="drStamp"></span>
+          <h2 id="drFbTitle"></h2>
+          <p id="drFbAnswer"></p>
+          <p class="fact" id="drFbFact"></p>
+          <button class="btn primary" id="drNext" type="button">Lanjut</button>
+        </div>
+        <div class="row"><button class="btn" id="drQuit" type="button">Selesai</button></div>
+      </div>
+    </section>
+
+    <section id="drillEnd" hidden aria-labelledby="drEndTitle">
+      <div class="result">
+        <div>
+          <span class="label" id="drEndKind"></span>
+          <h1 id="drEndTitle" tabindex="-1"></h1>
+        </div>
+        <div class="panel drsum" id="drSum"></div>
+        <div class="actions">
+          <button class="btn primary" id="drShare" type="button">Bagikan hasil</button>
+          <button class="btn" id="drAgain" type="button">Main lagi</button>
+          <button class="btn" id="drHome" type="button">Kembali ke awal</button>
+        </div>
+        <div class="review" id="drReview"></div>
       </div>
     </section>
 
@@ -250,6 +320,7 @@
           <button class="btn" id="againBtn" type="button">Berangkat lagi</button>
           <button class="btn" id="homeBtn" type="button">Ganti karcis</button>
           <button class="btn" id="raporBtn2" type="button" aria-haspopup="dialog">Rapor</button>
+          <button class="btn" id="wrongBtn2" type="button" hidden>Ulang soal salah</button>
         </div>
         <div class="review" id="review"></div>
       </div>
@@ -290,7 +361,7 @@
 
 <dialog id="raporDlg" aria-labelledby="raporTitle" class="wide">
   <div class="dlg">
-    <h2 id="raporTitle">Rapor</h2>
+    <h2 id="raporTitle" tabindex="-1" autofocus>Rapor</h2>
     <div id="raporBody"></div>
     <div class="row"><button class="btn" type="button" id="raporClear">Hapus catatan</button><button class="btn" type="button" data-close>Tutup</button></div>
   </div>
@@ -321,6 +392,62 @@
     <div class="row"><button class="btn" type="button" data-close>Periksa lagi</button><button class="btn primary" type="button" id="exSubmitYes">Kumpulkan</button></div>
   </div>
 </dialog>
+
+<dialog id="duelDlg" aria-labelledby="duelTitle">
+  <form class="dlg" id="duelForm">
+    <h2 id="duelTitle">Duel dua pemain</h2>
+    <p>Gantian menjawab di HP ini. Babak 1 bernilai 1 poin, babak 5 bernilai 5 poin. Jalur soal mengikuti pilihan di karcis.</p>
+    <div class="field"><label for="duelA">Pemain pertama</label><input id="duelA" maxlength="16" autocomplete="off" placeholder="Pemain 1"></div>
+    <div class="field"><label for="duelB">Pemain kedua</label><input id="duelB" maxlength="16" autocomplete="off" placeholder="Pemain 2"></div>
+    <div class="row"><button class="btn" type="button" data-close>Batal</button><button class="btn primary" type="submit">Mulai duel</button></div>
+  </form>
+</dialog>
+
+<dialog id="badgeDlg" aria-labelledby="badgeTitle" class="wide">
+  <div class="dlg">
+    <h2 id="badgeTitle" tabindex="-1" autofocus>Peta lencana</h2>
+    <p id="badgeSum"></p>
+    <div id="badgeMap"></div>
+    <ol class="cities" id="badgeCities"></ol>
+    <h3>Lencana prestasi</h3>
+    <ul class="feats" id="badgeFeats"></ul>
+    <div class="row"><button class="btn" type="button" data-close>Tutup</button></div>
+  </div>
+</dialog>
+
+<dialog id="setDlg" aria-labelledby="setTitle" class="wide">
+  <div class="dlg">
+    <h2 id="setTitle" tabindex="-1" autofocus>Pengaturan</h2>
+    <fieldset class="seg"><legend>Ukuran teks</legend>
+      <div class="segs">
+        <label><input type="radio" name="sSize" value="0"><span>Biasa</span></label>
+        <label><input type="radio" name="sSize" value="1"><span>Besar</span></label>
+        <label><input type="radio" name="sSize" value="2"><span>Lebih besar</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="seg"><legend>Tema</legend>
+      <div class="segs">
+        <label><input type="radio" name="sTheme" value="auto"><span>Ikuti HP</span></label>
+        <label><input type="radio" name="sTheme" value="light"><span>Terang</span></label>
+        <label><input type="radio" name="sTheme" value="dark"><span>Gelap</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="seg"><legend>Permainan</legend>
+      <label class="check"><input type="checkbox" id="sRelax"> Tanpa batas waktu di semua persinggahan dan duel</label>
+      <label class="check"><input type="checkbox" id="sCalm"> Kurangi animasi</label>
+    </fieldset>
+    <fieldset class="seg"><legend>Suara dan getar</legend>
+      <label class="check"><input type="checkbox" id="sSfx"> Efek suara (benar, salah, bantuan)</label>
+      <label class="check"><input type="checkbox" id="sTick"> Detak waktu lima detik terakhir</label>
+      <label class="check"><input type="checkbox" id="sDrone"> Dengung latar saat menjawab</label>
+      <label class="check"><input type="checkbox" id="sVib"> Getar</label>
+    </fieldset>
+    <p class="note">Tombol speaker di atas tetap mematikan semua suara sekaligus. Latihan Ujian selalu memakai batas waktu 25 menit.</p>
+    <div class="row"><button class="btn" type="button" data-close>Selesai</button></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button class="btn" id="toastBtn" type="button"></button><button class="tool" id="toastX" type="button" aria-label="Tutup pemberitahuan">✕</button></div>
 
 <script type="application/json" id="bank">
 /*BANK*/

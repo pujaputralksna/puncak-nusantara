@@ -235,7 +235,7 @@ function submitExam(timeUp){
   var sm=store.get("seenSikap",{}),stamp=store.get("seenN",0)+1;
   E.items.forEach(function(x){
     if(x.pick>=0)X[x.sec]+=x.opts[x.pick].score;
-    if(x.sec==="s")sm[x.sk]=stamp;else{markSeen(x.q);if(x.pick>=0)recordCat(x.q.c,x.opts[x.pick].best);}
+    if(x.sec==="s")sm[x.sk]=stamp;else{markSeen(x.q);if(x.pick>=0){recordCat(x.q.c,x.opts[x.pick].best);noteWrong(x.q,x.opts[x.pick].best);}}
   });
   store.set("seenSikap",sm);
   X.total=X.w+X.n+X.s;X.pass=X.w>=PASS.w&&X.n>=PASS.n&&X.s>=PASS.s;E.score=X;
@@ -254,7 +254,7 @@ function submitExam(timeUp){
     var st=!pick?'<span class="r-bad">Kosong</span>':x.sec==="s"?'<span class="'+(pick.score>=4?"r-ok":"r-bad")+'">Nilai '+pick.score+' dari 5</span>':pick.best?'<span class="r-ok">Benar</span>':'<span class="r-bad">Salah</span>';
     r+='<div class="ritem"><div class="meta"><span>Soal '+(j+1)+'</span><span>'+secName(x.sec)+(x.sec==="s"?"":" · "+esc(x.q.c))+'</span>'+st+'</div><div><p class="q">'+esc(x.q.q)+'</p>'+(pick&&!pick.best?'<p>Jawabanmu: '+esc(pick.text)+'</p>':'')+'<p>'+(x.sec==="s"?"Jawaban terbaik":"Jawaban")+': <b>'+esc(best.text)+'</b></p><p class="f">'+esc(x.q.f)+'</p></div></div>';
   });
-  $("exReview").innerHTML=r;
+  $("exReview").innerHTML=r;reviewFilter($("exReview"));wrongButtons();
   prepareShare("exam");
   show("examEnd");$("exEndTitle").focus({preventScroll:true});
   if(X.pass)SFX.gong();else SFX.miss();
@@ -266,7 +266,7 @@ function stamp_(pass){stamp($("exStamp"),pass?"Lulus":"Belum lulus",pass?"":"bad
 var installEvt=null;
 function setupInstall(){
   var pwa=!!document.querySelector('link[rel="manifest"]');if(!pwa)return;
-  if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+  if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(watchUpdate).catch(function(){});});}
   var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
   if(standalone)return;
   var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
