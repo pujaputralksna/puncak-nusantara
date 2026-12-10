@@ -14,7 +14,7 @@
 <body>
 <div class="nusa" aria-hidden="true"></div>
 <div class="topband"><header class="top wrapx">
-    <div class="wordmark"><span class="flag" aria-hidden="true"><i></i><i></i></span>Puncak Nusantara</div>
+    <a class="wordmark" href="./" id="homeLink" aria-label="Puncak Nusantara, kembali ke beranda"><span class="flag" aria-hidden="true"><i></i><i></i></span>Puncak Nusantara</a>
     <div class="top-actions">
       <button class="tool route-btn" id="routeOpen" type="button" hidden aria-haspopup="dialog">Rute</button>
       <button class="tool" id="setBtn" type="button" aria-haspopup="dialog" aria-label="Pengaturan">
@@ -475,6 +475,14 @@
     <ol class="credits" id="creditList"></ol>
     <p>Fon: Gabarito (Naipe Foundry) dan Onest (Dmitri Voloshin), keduanya berlisensi SIL Open Font License 1.1.</p>
     <div class="row"><button class="btn" type="button" data-close>Tutup</button></div>
+  </div>
+</dialog>
+
+<dialog id="leaveDlg" aria-labelledby="leaveTitle">
+  <div class="dlg">
+    <h2 id="leaveTitle">Kembali ke beranda?</h2>
+    <p id="leaveBody"></p>
+    <div class="row"><button class="btn" type="button" data-close>Lanjutkan main</button><button class="btn primary" type="button" id="leaveYes">Ke beranda</button></div>
   </div>
 </dialog>
 

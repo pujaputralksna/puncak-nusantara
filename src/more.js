@@ -402,7 +402,40 @@ function watchUpdate(reg){
 }
 
 /* ---------- wiring ---------- */
+/* ---------- the wordmark goes home; mid-play it asks first so a stray tap does not end the trip ---------- */
+function activeWhat(){
+  if(!$("game").hidden&&S&&!(S.phase==="revealed"&&S.history.length&&S.history[S.history.length-1].ok===false))return "Perjalanan ini akan berakhir dan hadiahnya tidak dicatat.";
+  if(!$("ff").hidden&&F&&!F.done)return "Babak Jari Tercepat ini akan dibatalkan.";
+  if(!$("exam").hidden&&E&&!E.done)return "Latihan ujian ini akan dibatalkan dan jawabanmu tidak dinilai.";
+  if(!$("drill").hidden&&D&&D.kind!=="daily")return D.kind==="duel"?"Duel ini akan dihentikan dan skornya tidak dicatat.":"Sesi ini akan diakhiri. Jawaban yang sudah masuk tetap tercatat di rapor.";
+  return "";
+}
+function goHome(){
+  closeDialogs();stopTimer();stopDrone();document.body.classList.remove("tense");
+  if(E&&!E.done&&E.timer){clearInterval(E.timer);E.timer=null;}
+  if(D)drStopTimer();
+  renderStats();show("start");$("homeLink").focus({preventScroll:true});
+}
+function homeClick(e){
+  e.preventDefault();
+  if($("start").hidden===false){window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});return;}
+  var msg=activeWhat();
+  if(!msg){goHome();return;}
+  if(S&&!$("game").hidden)pauseTimer();
+  if(E&&!$("exam").hidden)exPause();
+  drPause();
+  $("leaveBody").textContent=msg;openDlg("leaveDlg");
+}
+
 function wireMore(){
+  $("homeLink").addEventListener("click",homeClick);
+  $("leaveYes").addEventListener("click",goHome);
+  $("leaveDlg").addEventListener("close",function(){
+    if(!$("start").hidden)return;
+    if(S&&!$("game").hidden&&(S.phase==="answering"||S.phase==="confirm"))resumeTimer();
+    if(E&&!E.done&&!$("exam").hidden&&!anyDlgOpen())exResume();
+    drResume();
+  });
   if(IMGS.c11){$("dailyImg").src=IMGS.c11;}
   routeUI();
   $("seasonBtn").addEventListener("click",startSeason);

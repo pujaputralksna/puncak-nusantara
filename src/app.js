@@ -315,6 +315,7 @@ function lockIn(){
   setTimeout(reveal,wait);
 }
 function reveal(timedOut){
+  if(!S||$("game").hidden)return; /* the player went back to the start screen while the answer was locked */
   document.body.classList.remove("tense");
   var q=S.qs[S.level-1];
   var correctIdx=S.opts.findIndex(function(o){return o.correct;});
@@ -498,7 +499,7 @@ function doQuit(){
   $("nextBtn").onclick=function(){finish("quit",heldPrize(S.level));};
   $("nextBtn").focus({preventScroll:true});
 }
-function closeDialogs(){["quitDlg","friendDlg","routeDlg"].forEach(closeDlg);}
+function closeDialogs(){["quitDlg","friendDlg","routeDlg","leaveDlg"].forEach(closeDlg);}
 
 /* route (prize ladder) */
 function routeHTML(passed){
