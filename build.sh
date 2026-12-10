@@ -22,7 +22,7 @@ t=open('src/page.html').read()
 nusa=urllib.parse.quote(' '.join(open('src/nusa.svg').read().split()),safe=' =:/').replace(' ','%20')
 js=open('src/app.js').read().replace('/*EXTRA*/',open('src/extra.js').read()+open('src/more.js').read())
 t=t.replace('/*STYLE*/',open('src/style.css').read().replace('/*FONT_D*/',fontD).replace('/*FONT_B*/',fontB).replace('/*NUSA*/',nusa))
-for k,f in (('BANK','bank'),('FFBANK','ffbank'),('SIKAP','sikap'),('CREDITS','credits'),('ROUTES','routes'),('SEASON','season')):
+for k,f in (('BANK','bank'),('FFBANK','ffbank'),('SIKAP','sikap'),('CREDITS','credits'),('ROUTES','routes'),('SEASON','season'),('MIRING','miring')):
     t=t.replace('/*'+k+'*/',open('src/'+f+'.json').read())
 t=t.replace('/*SCRIPT*/',js)
 os.makedirs('artifact',exist_ok=True)

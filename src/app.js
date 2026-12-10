@@ -15,7 +15,7 @@ var KEYS=["A","B","C","D"];
 /* question paths: "mix" takes everything; the others keep only their categories */
 var MODES={hist:{"Sejarah":1,"Kenegaraan":1,"Kebangsaan":1},nalar:{"Nalar":1},kini:{"Ekonomi":1,"Politik":1,"Teknologi":1,"Lingkungan":1,"Sosial":1,"Olahraga":1}};
 /* one hue per category, used for the coloured chips */
-var CATH={Sejarah:4,Kenegaraan:225,Kebangsaan:345,Politik:265,Ekonomi:145,Geografi:188,Alam:100,Lingkungan:165,Budaya:285,Seni:320,Bahasa:30,Kuliner:18,Olahraga:48,Teknologi:205,Nalar:250,Sosial:300,Wawasan:225,Sikap:30};
+var CATH={"Logika Miring":300,Sejarah:4,Kenegaraan:225,Kebangsaan:345,Politik:265,Ekonomi:145,Geografi:188,Alam:100,Lingkungan:165,Budaya:285,Seni:320,Bahasa:30,Kuliner:18,Olahraga:48,Teknologi:205,Nalar:250,Sosial:300,Wawasan:225,Sikap:30};
 function catChip(el,c,extra){el.textContent=c+(extra||"");el.className="cat";el.style.setProperty("--h",CATH[c]!=null?CATH[c]:190);}
 /* city photos (files on the web, data URIs in the artifact) and their credits */
 var IMGS=JSON.parse(document.getElementById("imgs").textContent);
@@ -101,6 +101,8 @@ var SFX={
   life:function(){tone(698,.12,"triangle",0,.12);tone(1047,.2,"triangle",.1,.1);},
   go:function(){[392,523,587].forEach(function(f,i){tone(f,.22,"triangle",i*.08,.14);});},
   gong:function(){tone(98,2.2,"sine",0,.25);tone(196,1.6,"sine",0,.08);tone(147,1.8,"sine",.02,.06);},
+  /* sad trombone for Logika Miring: four sliding notes down */
+  wah:function(){[392,370,349,262].forEach(function(f,i){tone(f,i===3?.7:.28,"sawtooth",i*.3,.09);});},
   win:function(){[523,587,698,784,1047,784,1047,1397].forEach(function(f,i){tone(f,.45,"triangle",i*.12,.15);});tone(98,2.5,"sine",1,.25);}
 };
 /* per-type sound switches from the settings: the clock tick has its own, everything else follows "efek suara" */

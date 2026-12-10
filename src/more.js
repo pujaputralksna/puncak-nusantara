@@ -66,6 +66,7 @@ function feats(){
     {n:"Puncak Nusantara",d:"Sampai di Puncak Jaya lewat Lintas Nusantara.",ok:end("nusantara")},
     {n:"Saudagar rempah",d:"Sampai di Banda Neira lewat Jalur Rempah.",ok:end("rempah")},
     {n:"Penjelajah Sumatra",d:"Sampai di Krakatau lewat Lintas Sumatra.",ok:end("sumatra")},
+    {n:"Profesor Logika Miring",d:"Sepuluh dari sepuluh di Logika Miring.",ok:store.get("miring",0)>=10},
     {n:"Ikut merayakan",d:"Menyelesaikan satu edisi musiman.",ok:played>0},
     {n:"Jari kilat",d:"Menang Jari Tercepat di bawah 8 detik.",ok:ff>0&&ff<8},
     {n:"Lulus latihan",d:"Lulus di ketiga bagian Latihan Ujian.",ok:ex.some(function(x){return x.pass;})},
@@ -134,7 +135,7 @@ function startDaily(){
 
 /* ---------- the drill runner shared by daily, review, category practice and duel ---------- */
 var D=null;
-var DR_NAME={daily:"Tantangan Harian",wrong:"Ulang soal salah",cat:"Latihan kategori",duel:"Duel"};
+var DR_NAME={miring:"Logika Miring",daily:"Tantangan Harian",wrong:"Ulang soal salah",cat:"Latihan kategori",duel:"Duel"};
 function startWrong(){
   var m=wrongMap(),ids=shuffle(Object.keys(m)).slice(0,10);
   if(!ids.length){announce("Daftar soal salah masih kosong.");return;}
@@ -152,14 +153,14 @@ function startDuel(a,b){
   show("drill");drLoad();
 }
 function drLoad(){
-  var q=D.qs[D.i],n=D.qs.length,duel=D.kind==="duel";
+  var q=D.qs[D.i],n=D.qs.length,duel=D.kind==="duel";$("drill").dataset.kind=D.kind;
   D.opts=shuffle(q.o.map(function(t,k){return {text:t,correct:k===0};}));D.phase="ask";D.sel=-1;
   $("drKind").textContent=D.kind==="cat"?"Latihan "+D.cat:D.kind==="season"?"Edisi "+D.ev.name:DR_NAME[D.kind];
   if(duel){var r=Math.floor(D.i/2)+1,pl=D.players[D.i%2];$("drCount").textContent="Giliran "+pl.name;$("drScoreL").textContent="Babak "+r+" dari 5";$("drScore").textContent=r+" poin";}
   else{$("drCount").textContent="Soal "+(D.i+1)+" dari "+n;$("drScoreL").textContent="Benar";$("drScore").textContent=D.score;}
   $("duelBar").hidden=!duel;
   if(duel)$("duelBar").innerHTML=D.players.map(function(p,k){return '<div class="pl'+(k===D.i%2?" now":"")+'"><span>'+esc(p.name)+'</span><b>'+p.score+'</b></div>';}).join("");
-  catChip($("drCat"),q.c,", tingkat "+q.t);qPhoto("dr",q);
+  catChip($("drCat"),q.c,D.kind==="miring"?"":", tingkat "+q.t);qPhoto("dr",q);
   $("drText").textContent=q.q;markSeen(q);
   var box=$("drOpts");box.innerHTML="";
   D.opts.forEach(function(o,k){
@@ -193,22 +194,23 @@ function drPick(k){
   for(var j=0;j<btns.length;j++){var b=btns[j];b.disabled=true;if(D.opts[j].correct){b.classList.add("correct");addTag(b,"Benar");}else if(j===k){b.classList.add("wrong");addTag(b,"Jawabanmu");}}
   var picked=timedOut?null:D.opts[k].text;
   D.res.push({q:q,picked:picked,ok:ok,timedOut:timedOut,player:D.kind==="duel"?D.i%2:null});
-  recordCat(q.c,ok);noteWrong(q,ok);
+  if(D.kind!=="miring"){recordCat(q.c,ok);noteWrong(q,ok);}
   if(ok)D.score++;
   var last=D.i>=D.qs.length-1,title,stampT;
   if(D.kind==="duel"){
     var pl=D.players[D.i%2],pts=q.t;if(ok){pl.score+=pts;pl.right++;}
     title=ok?pl.name+" benar, tambah "+pts+" poin.":timedOut?"Waktu "+pl.name+" habis.":"Belum tepat, "+pl.name+".";
     $("duelBar").innerHTML=D.players.map(function(p,x){return '<div class="pl'+(x===D.i%2?" now":"")+'"><span>'+esc(p.name)+'</span><b>'+p.score+'</b></div>';}).join("");
-  }else{title=ok?"Benar.":timedOut?"Waktu habis.":"Belum tepat.";$("drScore").textContent=D.score;}
+  }else if(D.kind==="miring"){title="Bang Jayus: "+jayus(ok);$("drScore").textContent=D.score;}
+  else{title=ok?"Benar.":timedOut?"Waktu habis.":"Belum tepat.";$("drScore").textContent=D.score;}
   if(D.kind==="daily"){var dl=dailyStore();dl.res=D.res.map(function(r){return {id:r.q.id,ok:r.ok,p:r.picked};});store.set("daily",dl);dailyClose();}
   stamp($("drStamp"),ok?"Benar":timedOut?"Waktu habis":"Salah",ok?"":"bad");
   $("drFbTitle").textContent=title;
-  $("drFbAnswer").textContent=ok?"":"Jawaban yang benar: "+q.o[0]+".";$("drFbAnswer").hidden=ok;
+  $("drFbAnswer").textContent=ok?"":(D.kind==="miring"?"Jawaban miringnya: ":"Jawaban yang benar: ")+q.o[0]+".";$("drFbAnswer").hidden=ok;
   $("drFbFact").textContent=q.f;
   $("drNext").textContent=last?"Lihat hasil":D.kind==="duel"?"Giliran "+D.players[(D.i+1)%2].name:"Soal berikutnya";
   $("drFb").hidden=false;
-  if(ok){SFX.correct();buzz(30);}else{SFX.wrong();buzz([70,50,70]);}
+  if(ok){SFX.correct();buzz(30);}else if(D.kind==="miring"){SFX.wah();buzz([40,40,40,40,120]);}else{SFX.wrong();buzz([70,50,70]);}
   announce(title+" "+$("drFbAnswer").textContent);
   $("drNext").focus({preventScroll:true});
   $("drFb").scrollIntoView({block:"nearest",behavior:reduced?"auto":"smooth"});
@@ -233,6 +235,11 @@ function drFinish(){
     title=a.score===b.score?"Seri, "+a.score+" lawan "+b.score+".":(a.score>b.score?a.name:b.name)+" menang, "+Math.max(a.score,b.score)+" lawan "+Math.min(a.score,b.score)+".";
     sum='<div class="duelbar">'+D.players.map(function(p){return '<div class="pl"><span>'+esc(p.name)+'</span><b>'+p.score+'</b><small>'+p.right+' dari 5 benar</small></div>';}).join("")+'</div><p class="note">Babak 1 bernilai 1 poin, babak 5 bernilai 5 poin.</p>';
     share=true;
+  }else if(K==="miring"){
+    var mb=store.get("miring",0),v=miringTitle(right);if(right>mb)store.set("miring",right);
+    title="Gelarmu: "+v[0]+".";
+    sum='<div class="sq" role="img" aria-label="'+right+' benar dari '+n+'">'+squares(res)+'</div><p><b>'+right+'</b> dari '+n+' teka-teki terjawab. '+v[1]+'</p><p class="note">Skor terbaikmu: '+Math.max(mb,right)+' dari 10.</p>';
+    share=true;
   }else if(K==="season"){
     var sk=D.ev.id+":"+new Date().getFullYear(),sm=store.get("season",{}),prev=sm[sk]||0;
     if(n>=D.qs.length&&right>prev){sm[sk]=right;store.set("season",sm);}
@@ -245,7 +252,7 @@ function drFinish(){
     sum='<div class="sq" role="img" aria-label="'+right+' benar dari '+n+'">'+squares(res)+'</div>'+(K==="wrong"?'<p>Sisa di daftar soal salah: <b>'+left+'</b></p>':'<p>Kategori '+esc(D.cat)+'. Hasilnya masuk ke rapor.</p>');
     again=K==="cat"||left>0;
   }
-  $("drEndKind").textContent=K==="cat"?"Latihan "+D.cat:K==="season"?"Edisi "+D.ev.name:DR_NAME[K]+(K==="daily"?", "+dateLong(D.key):"");
+  $("drEndKind").textContent=K==="miring"?"Logika Miring":K==="cat"?"Latihan "+D.cat:K==="season"?"Edisi "+D.ev.name:DR_NAME[K]+(K==="daily"?", "+dateLong(D.key):"");
   $("drEndTitle").textContent=title;$("drSum").innerHTML=sum;
   $("drShare").hidden=!share;$("drAgain").hidden=!again;$("drAgain").textContent=K==="duel"?"Duel ulang":K==="wrong"?"Ulang lagi":"Main lagi";
   var r='<h2>Pembahasan</h2>';
@@ -261,6 +268,7 @@ function drFinish(){
 }
 function drShareText(){
   if(D.kind==="daily"){var dl=dailyStore();return "Tantangan Harian Puncak Nusantara, "+dateLong(D.key)+": "+D.score+" dari 5\n"+D.res.map(function(r){return r.ok?"🟩":"🟥";}).join("")+"\nRuntunan "+dailyStreak(dl)+" hari. Coba soal yang sama: "+GAME_URL;}
+  if(D.kind==="miring")return "Aku dapat gelar "+miringTitle(D.score)[0]+" di Logika Miring Puncak Nusantara ("+D.score+" dari 10). Berani adu otak miring? "+GAME_URL;
   if(D.kind==="season")return "Edisi "+D.ev.name+" Puncak Nusantara: "+D.score+" dari "+D.qs.length+"\n"+D.res.map(function(r){return r.ok?"🟩":"🟥";}).join("")+"\nCoba juga: "+GAME_URL;
   var a=D.players[0],b=D.players[1];
   return "Duel Puncak Nusantara: "+a.name+" "+a.score+", "+b.name+" "+b.score+". Tantang temanmu: "+GAME_URL;
@@ -269,7 +277,25 @@ function drAgain(){
   if(D.kind==="duel")startDuel(D.players[0].name,D.players[1].name);
   else if(D.kind==="cat")startCat(D.cat);
   else if(D.kind==="season")startSeason();
+  else if(D.kind==="miring")startMiring();
   else startWrong();
+}
+
+/* ---------- Logika Miring: silly riddles where the sensible answer is the wrong one ---------- */
+var MIRING=JSON.parse(document.getElementById("miring").textContent);
+MIRING.forEach(function(q){q.id="m"+hid(q.q+"|"+q.o[0]);});
+var JAYUS_OK=["Nah, otakmu sudah miring dengan benar.","Tepat! Logikamu lentur kayak karet gelang.","Betul. Kamu berbakat jadi orang aneh.","Mantap. Saya sampai lupa ini kuis serius atau tidak.","Benar! Silakan tepuk tangan untuk dirimu sendiri, pelan-pelan saja."];
+var JAYUS_NO=["Jawabanmu masuk akal. Justru itu masalahnya.","Terlalu serius. Santai sedikit, ini bukan ujian.","Hampir. Hampir masuk logika kami.","Itu jawaban orang normal. Di sini kurang laku.","Salah, tapi saya hargai usahamu berpikir lurus."];
+function jayus(ok){var a=ok?JAYUS_OK:JAYUS_NO;return a[Math.floor(Math.random()*a.length)];}
+function miringTitle(s){
+  if(s>=10)return ["Profesor Logika Miring","Otakmu sudah sepenuhnya miring. Selamat, atau turut prihatin."];
+  if(s>=7)return ["Miring Bersertifikat","Sedikit lagi kamu tidak bisa berpikir lurus sama sekali."];
+  if(s>=4)return ["Mulai Agak Miring","Ada potensi. Rajin-rajin melihat soal dari samping."];
+  return ["Masih Kelewat Lurus","Kamu terlalu masuk akal untuk mode ini. Coba lagi sambil memiringkan kepala."];
+}
+function startMiring(){
+  D={kind:"miring",qs:freshest(MIRING,10),i:0,res:[],score:0};
+  show("drill");drLoad();
 }
 
 /* ---------- seasonal editions: a 10-question pack that appears around a national day ---------- */
@@ -336,6 +362,7 @@ function moreTeasers(){
   var got=allCities(),fg=feats().filter(function(x){return x.ok;}).length;
   $("badgeText").textContent=got||fg?got+" dari "+ROUTES.length*15+" kota di "+ROUTES.length+" jalur sudah dilewati, "+fg+" lencana prestasi.":"Satu lencana untuk tiap kota yang berhasil kamu lewati di setiap jalur, ditambah lencana prestasi.";
   seasonTeaser();
+  var mb=store.get("miring",0);if(mb)$("miringBtn").textContent="Main lagi (terbaik "+mb+"/10)";
 }
 
 /* ---------- rapor additions: practice the weakest category, daily stats, exam trend ---------- */
@@ -439,6 +466,7 @@ function wireMore(){
   if(IMGS.c11){$("dailyImg").src=IMGS.c11;}
   routeUI();
   $("seasonBtn").addEventListener("click",startSeason);
+  $("miringBtn").addEventListener("click",startMiring);
   $("creditBtn").addEventListener("click",openCredits);
   [].forEach.call(document.querySelectorAll(".photo-cr"),function(b){b.addEventListener("click",openCredits);});
   $("dailyBtn").addEventListener("click",startDaily);

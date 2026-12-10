@@ -1,0 +1,662 @@
+[
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Ada tiga apel di meja. Kamu ambil dua. Berapa apel yang kamu punya?",
+"o": [
+"Dua",
+"Satu",
+"Tiga",
+"Nol"
+],
+"f": "Yang kamu ambil itulah yang kamu punya. Sisanya masih punya meja."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Apa yang makin banyak diambil malah makin besar?",
+"o": [
+"Lubang",
+"Kue",
+"Gaji",
+"Rezeki"
+],
+"f": "Setiap sekop tanah yang diambil bikin lubangnya makin lebar. Kalau gaji, makin diambil makin tipis."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Apa yang punya empat kaki tapi tidak pernah jalan-jalan?",
+"o": [
+"Meja",
+"Kucing",
+"Kambing",
+"Kursi roda"
+],
+"f": "Meja setia di tempatnya. Diajak ke mal pun tidak mau."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Burung apa yang tidak bisa terbang?",
+"o": [
+"Burung yang lagi tidur",
+"Elang",
+"Merpati",
+"Rajawali"
+],
+"f": "Semua burung yang sedang tidur pasti tidak terbang. Coba saja tanya burungnya, eh jangan, dia lagi tidur."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Sapi apa yang bisa terbang?",
+"o": [
+"Sapi yang naik pesawat",
+"Sapi perah",
+"Sapi bali",
+"Sapi madura"
+],
+"f": "Selama tiketnya ada dan bagasinya muat, sapi mana pun bisa terbang."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Kamu ikut lomba lari dan menyalip orang di urutan kedua. Sekarang kamu di urutan berapa?",
+"o": [
+"Kedua",
+"Pertama",
+"Ketiga",
+"Terakhir"
+],
+"f": "Kamu menggantikan posisinya, bukan posisi orang pertama. Tetap semangat, tinggal satu lagi."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Lebih berat mana, satu kilogram kapas atau satu kilogram besi?",
+"o": [
+"Sama beratnya",
+"Besi",
+"Kapas",
+"Tergantung cuacanya"
+],
+"f": "Satu kilogram tetap satu kilogram. Bedanya cuma kalau dijatuhkan ke kaki."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Pak Budi punya lima anak perempuan. Setiap anak perempuannya punya satu saudara laki-laki. Berapa anak Pak Budi?",
+"o": [
+"Enam",
+"Sepuluh",
+"Lima",
+"Sebelas"
+],
+"f": "Saudara laki-lakinya cuma satu, dipakai bersama oleh kelima kakak adiknya."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Huruf apa yang paling dingin?",
+"o": [
+"B",
+"S",
+"D",
+"Z"
+],
+"f": "B selalu berada di tengah-tengah AC."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Apa yang naik terus dan tidak pernah turun?",
+"o": [
+"Umur",
+"Harga cabai",
+"Lift",
+"Layang-layang"
+],
+"f": "Harga cabai kadang turun juga. Umur tidak pernah, mau ditawar seperti apa pun."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Apa yang selalu akan datang tapi tidak pernah sampai?",
+"o": [
+"Besok",
+"Ojek pesanan",
+"Gaji",
+"Kurir paket"
+],
+"f": "Begitu besok tiba, namanya sudah berganti jadi hari ini."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Makin dipakai mengeringkan, makin basah. Apakah itu?",
+"o": [
+"Handuk",
+"Jemuran",
+"Payung",
+"Kipas angin"
+],
+"f": "Handuk rela basah demi badanmu kering. Pahlawan tanpa tanda jasa."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Punya leher, tapi tidak punya kepala. Apakah itu?",
+"o": [
+"Botol",
+"Jerapah",
+"Angsa",
+"Bebek"
+],
+"f": "Botol punya leher yang langsing, tapi tidak punya kepala untuk dipusingkan."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Punya banyak gigi, tapi tidak pernah menggigit. Apakah itu?",
+"o": [
+"Sisir",
+"Buaya",
+"Hiu",
+"Piranha"
+],
+"f": "Sisir cuma merapikan rambut. Giginya baik hati."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Lima kucing menangkap lima tikus dalam lima menit. Berapa kucing yang dibutuhkan untuk menangkap seratus tikus dalam seratus menit?",
+"o": [
+"Lima",
+"Seratus",
+"Dua puluh",
+"Lima puluh"
+],
+"f": "Setiap kucing menangkap satu tikus tiap lima menit. Dalam seratus menit, lima kucing sudah dapat seratus tikus."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Mana yang benar: 'kuning telur itu putih' atau 'kuning telur berwarna putih'?",
+"o": [
+"Dua-duanya salah",
+"Yang pertama",
+"Yang kedua",
+"Dua-duanya benar"
+],
+"f": "Kuning telur ya kuning. Yang putih itu putih telur."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Dalam setahun, ada berapa bulan yang punya tanggal 28?",
+"o": [
+"Dua belas",
+"Satu",
+"Dua",
+"Empat"
+],
+"f": "Semua bulan punya tanggal 28. Februari cuma kebetulan berhenti di situ."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Seorang sopir bus melawan arus di jalan satu arah, tapi polisi diam saja. Kenapa?",
+"o": [
+"Dia sedang jalan kaki",
+"Polisinya libur",
+"Busnya mogok",
+"Jalannya kosong"
+],
+"f": "Sopir bus juga manusia, sesekali jalan kaki. Jalan kaki melawan arus tidak ditilang."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Seekor ayam jantan bertelur di atas genteng. Telurnya jatuh ke mana?",
+"o": [
+"Ayam jantan tidak bertelur",
+"Ke kiri",
+"Ke kanan",
+"Ke talang air"
+],
+"f": "Yang bertelur itu ayam betina. Ayam jantan tugasnya membangunkan orang."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Apa yang ada di tengah-tengah kota Bogor?",
+"o": [
+"Huruf G",
+"Kebun Raya",
+"Istana",
+"Hujan"
+],
+"f": "B-O-G-O-R. Tepat di tengahnya ada huruf G. Hujan juga sering, sih."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Bebek apa yang kalau jalan selalu belok ke kiri?",
+"o": [
+"Motor bebek yang setangnya dikunci",
+"Bebek peking",
+"Bebek angsa",
+"Bebek goreng"
+],
+"f": "Setang terkunci ke kiri, ya ke kiri terus jalannya."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Apa yang dilempar saat dibutuhkan dan diangkat saat tidak dibutuhkan?",
+"o": [
+"Jangkar",
+"Payung",
+"Sampah",
+"Bola"
+],
+"f": "Kapal butuh jangkar untuk berhenti. Mau jalan lagi, jangkarnya diangkat."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Kamu masuk ke ruangan gelap membawa satu batang korek. Ada lilin, lampu minyak, dan kompor. Mana yang kamu nyalakan pertama?",
+"o": [
+"Koreknya",
+"Lilin",
+"Lampu minyak",
+"Kompor"
+],
+"f": "Mau menyalakan apa pun, koreknya dulu yang harus menyala."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Seorang peternak punya 17 kambing. Semua mati kecuali 9. Berapa kambing yang tersisa?",
+"o": [
+"Sembilan",
+"Delapan",
+"Tujuh belas",
+"Nol"
+],
+"f": "Kecuali sembilan, artinya sembilan ekor masih hidup dan sehat."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Berapa kali kamu bisa mengurangi 10 dari 100?",
+"o": [
+"Sekali",
+"Sepuluh kali",
+"Sembilan kali",
+"Tak terhingga"
+],
+"f": "Setelah dikurangi sekali, yang dikurangi berikutnya sudah 90, bukan 100 lagi."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Kenapa saat naik ojek kita duduk di belakang?",
+"o": [
+"Karena kalau di depan, kita yang jadi tukang ojeknya",
+"Supaya tidak kena angin",
+"Biar aman",
+"Karena aturannya begitu"
+],
+"f": "Yang di depan memegang setang. Kalau kamu di depan, kamu yang dapat bayaran."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Kenapa leher jerapah panjang?",
+"o": [
+"Karena kepalanya jauh dari badan",
+"Karena suka makan daun",
+"Karena keturunan",
+"Karena sering olahraga"
+],
+"f": "Kepala di atas sana, badan di bawah sini. Yang menyambungkan ya harus panjang."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Kenapa kalau tidur mata harus terpejam?",
+"o": [
+"Kalau melek, namanya belum tidur",
+"Supaya tidak silau",
+"Biar mimpinya jelas",
+"Supaya bulu mata istirahat"
+],
+"f": "Mata terbuka lebar sambil mengaku tidur itu namanya pura-pura."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Bagaimana cara memasukkan gajah ke dalam kulkas?",
+"o": [
+"Buka pintunya, masukkan gajahnya, tutup lagi",
+"Gajahnya dipotong dulu",
+"Pakai kulkas raksasa",
+"Tidak bisa"
+],
+"f": "Langkahnya cuma tiga. Soal muat atau tidak, itu urusan gajahnya."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Benda apa yang dimasukkan ke dalam air tapi tidak pernah basah?",
+"o": [
+"Bayangan",
+"Batu",
+"Ikan",
+"Spons"
+],
+"f": "Bayangan bisa masuk kolam kapan saja dan keluar tetap kering."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Apa yang bisa berjalan walaupun tidak punya kaki?",
+"o": [
+"Jam",
+"Kucing",
+"Meja",
+"Kursi"
+],
+"f": "Jam terus berjalan, bahkan saat kamu lupa waktu."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Dalam lomba lari, kamu menyalip pelari paling akhir. Sekarang kamu di urutan berapa?",
+"o": [
+"Tidak mungkin, pelari paling akhir tidak bisa disalip",
+"Terakhir",
+"Kedua dari akhir",
+"Pertama"
+],
+"f": "Kalau dia paling akhir, berarti kamu ada di belakang siapa?"
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Ayah Ani punya tiga anak: Januari, Februari, dan siapa?",
+"o": [
+"Ani",
+"Maret",
+"April",
+"Desember"
+],
+"f": "Ani sendiri anak ayahnya. Soal sudah menyebut nama dari awal."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Apa yang punya mata tapi tidak bisa melihat?",
+"o": [
+"Jarum",
+"Burung hantu",
+"Kucing",
+"Elang"
+],
+"f": "Jarum punya mata untuk memasukkan benang, bukan untuk melirik."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Pak Tono jatuh dari tangga setinggi sepuluh meter tapi tidak lecet sedikit pun. Kenapa?",
+"o": [
+"Dia jatuh dari anak tangga paling bawah",
+"Dia pakai helm",
+"Dia mendarat di kasur",
+"Dia kebal"
+],
+"f": "Tangganya memang tinggi. Untungnya Pak Tono baru naik satu anak tangga."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Monyet, tupai, dan burung berlomba memanjat pohon kelapa. Siapa yang paling dulu dapat pisang?",
+"o": [
+"Tidak ada, itu pohon kelapa",
+"Monyet",
+"Tupai",
+"Burung"
+],
+"f": "Mau secepat apa pun manjatnya, pohon kelapa tidak berbuah pisang."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Kenapa kucing kalau jalan selalu melihat ke depan?",
+"o": [
+"Karena matanya ada di depan",
+"Supaya tidak nabrak",
+"Karena malu",
+"Karena mencari ikan"
+],
+"f": "Kalau matanya di belakang, kucingnya pasti jalan mundur."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Kenapa saat hujan kita yang memakai payung?",
+"o": [
+"Karena hujannya tidak bisa memegang payung",
+"Supaya tidak basah",
+"Biar gaya",
+"Karena disuruh ibu"
+],
+"f": "Hujan sudah repot turun dari langit. Biar kita saja yang memegang payung."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Apa yang harus dipecahkan dulu sebelum bisa dipakai?",
+"o": [
+"Telur",
+"Piring",
+"Kaca",
+"Rekor"
+],
+"f": "Telur dadar tidak bisa dibuat dari telur yang masih utuh."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Apa yang selalu ada di depanmu tapi tidak bisa kamu lihat?",
+"o": [
+"Masa depan",
+"Hidung",
+"Udara",
+"Kacamata"
+],
+"f": "Masa depan selalu di depan. Kalau sudah kelihatan, namanya sekarang."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Sebuah rumah satu lantai, semua dindingnya kuning. Tangganya berwarna apa?",
+"o": [
+"Tidak ada tangga",
+"Kuning",
+"Cokelat",
+"Putih"
+],
+"f": "Rumah satu lantai tidak butuh tangga. Kecuali mau naik ke genteng."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Ada berapa huruf dalam kata 'alfabet'?",
+"o": [
+"Tujuh",
+"Dua puluh enam",
+"Dua puluh empat",
+"Lima"
+],
+"f": "A-L-F-A-B-E-T. Tujuh huruf. Jangan dihitung semua alfabetnya."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Apa yang ada di ujung pelangi?",
+"o": [
+"Huruf I",
+"Emas",
+"Awan",
+"Matahari"
+],
+"f": "P-E-L-A-N-G-I. Ujungnya I. Emasnya mungkin di kata yang lain."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Apa yang ada di tengah-tengah samudra?",
+"o": [
+"Huruf U",
+"Pulau",
+"Kapal",
+"Ikan paus"
+],
+"f": "S-A-M-U-D-R-A. Tepat di tengah ada huruf U."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Dokter memberimu tiga butir obat dan berpesan minum satu setiap setengah jam. Berapa lama sampai obatnya habis?",
+"o": [
+"Satu jam",
+"Satu setengah jam",
+"Dua jam",
+"Tiga jam"
+],
+"f": "Butir pertama sekarang, kedua setengah jam lagi, ketiga satu jam lagi. Habis."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Dua orang menggali satu lubang dalam dua jam. Berapa lama satu orang menggali setengah lubang?",
+"o": [
+"Tidak ada setengah lubang",
+"Satu jam",
+"Dua jam",
+"Empat jam"
+],
+"f": "Lubang ya lubang, mau kecil atau besar. Tidak ada lubang yang setengah."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Apa yang selalu turun tapi tidak pernah naik?",
+"o": [
+"Hujan",
+"Lift",
+"Harga",
+"Layang-layang"
+],
+"f": "Hujan turun dari langit. Pernah lihat hujan naik? Itu namanya air mancur."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Kalau kamu melempar batu ke Danau Toba, batunya jadi apa?",
+"o": [
+"Basah",
+"Tenggelam lalu hilang",
+"Jadi pasir",
+"Mengapung"
+],
+"f": "Apa pun yang jatuh ke air pasti basah. Danau Toba sedalam apa pun, aturannya sama."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Hewan apa yang paling kuat di dunia?",
+"o": [
+"Keong, karena ke mana-mana membawa rumah",
+"Gajah",
+"Gorila",
+"Semut"
+],
+"f": "Gajah bisa angkat kayu. Keong angkat rumahnya sendiri setiap hari."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Benda apa yang penuh lubang tapi tetap bisa menampung air?",
+"o": [
+"Spons",
+"Ember bocor",
+"Saringan",
+"Jala"
+],
+"f": "Spons penuh lubang, justru karena itu airnya betah di dalam."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Di depan ada dua bebek, di belakang ada dua bebek, di tengah ada satu bebek. Paling sedikit ada berapa bebek?",
+"o": [
+"Tiga",
+"Lima",
+"Empat",
+"Enam"
+],
+"f": "Bebek berbaris tiga ekor: dua di depan yang belakang, dua di belakang yang depan, satu di tengah."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Bulan apa yang paling tipis?",
+"o": [
+"Bulan sabit",
+"Februari",
+"Juni",
+"Bulan puasa"
+],
+"f": "Februari memang paling pendek, tapi yang paling tipis jelas bulan sabit."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Kenapa ikan di laut tidak pernah kehausan?",
+"o": [
+"Tinggal buka mulut, airnya sudah ada",
+"Karena minum dari sungai",
+"Karena tidak punya tenggorokan",
+"Karena tidak suka minum"
+],
+"f": "Hidup di gudang air, mau minum tinggal mangap."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Apa yang sudah jadi milikmu, tapi justru lebih sering dipakai orang lain?",
+"o": [
+"Namamu",
+"Uangmu",
+"Bajumu",
+"Sandalmu"
+],
+"f": "Orang lain memanggilmu jauh lebih sering daripada kamu menyebut namamu sendiri."
+},
+{
+"t": 1,
+"c": "Logika Miring",
+"q": "Satu meter kain dipotong jadi bagian-bagian sepanjang 10 sentimeter. Butuh berapa kali memotong?",
+"o": [
+"Sembilan kali",
+"Sepuluh kali",
+"Sebelas kali",
+"Seratus kali"
+],
+"f": "Potongan kesembilan sudah menyisakan bagian kesepuluh. Tidak perlu dipotong lagi."
+}
+]

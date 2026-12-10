@@ -572,3 +572,12 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 a.wordmark{color:inherit;text-decoration:none;border-radius:8px;padding:4px 6px;margin:-4px -6px}
 @media (hover:hover){a.wordmark:hover{background:rgba(255,255,255,.14)}}
 a.wordmark:focus-visible{outline:3px solid var(--kunyit);outline-offset:2px}
+
+/* Logika Miring card: lime, the one light-hearted colour on the board */
+.xcard.miring{background:#E4F7C2;grid-column:span 2}
+.xcard.miring .xi{transform:rotate(-12deg)}
+:root[data-theme="dark"] .xcard.miring{background:#26330F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xcard.miring{background:#26330F}}
+.extras .c-jingga{grid-column:span 2}
+@media (max-width:600px){.xcard.miring,.extras .c-jingga{grid-column:auto}}
+#drill[data-kind="miring"] .exhead{background:#4A7300}
