@@ -21,6 +21,16 @@ var CITY=[
 ];
 /* longitude, latitude of each stop, for the badge map */
 var GEO=[[95.32,5.89],[98.67,3.59],[100.37,-0.31],[104.76,-2.99],[106.85,-6.21],[107.61,-6.91],[110.36,-7.80],[112.75,-7.25],[115.22,-8.65],[119.43,-5.15],[119.89,-8.50],[124.84,1.47],[128.18,-3.70],[136.89,-4.55],[137.16,-4.08]];
+/* the photo of the current stop, with its credit on a small button */
+function cityPhoto(lv){
+  var im=$("banImg"),c=CREDITS[lv-1];
+  if(IMG[lv-1]){im.src=IMG[lv-1];im.alt=c?c.cap:place(lv);}
+  $("banCr").textContent=c?"Foto: "+c.cap:"";$("banCr").dataset.credit=lv;
+}
+function openCredits(){
+  var h="";CREDITS.forEach(function(c){h+='<li><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.cap)+'</a>, oleh '+esc(c.by)+', '+esc(c.lic)+'</li>';});
+  $("creditList").innerHTML=h;openDlg("creditDlg");
+}
 function cityNote(lv){var el=$("cityNote");el.textContent="";var b=document.createElement("b");b.textContent=place(lv)+". ";el.appendChild(b);el.appendChild(document.createTextNode(CITY[lv-1]));}
 
 /* ---------- wrong answers: kept until answered right once, anywhere ---------- */
@@ -79,7 +89,7 @@ function mapSVG(c){
 }
 function openBadges(){
   var c=store.get("cities",{}),got=0,h="";
-  PLACES.forEach(function(p,i){var on=!!c[i+1];if(on)got++;h+='<li class="'+(on?"on":"")+(SAFE[i+1]?" safe":"")+'"><span aria-hidden="true">'+(i+1)+'</span>'+p+'<span class="sr">'+(on?", sudah":", belum")+'</span></li>';});
+  PLACES.forEach(function(p,i){var on=!!c[i+1];if(on)got++;h+='<li class="'+(on?"on":"")+(SAFE[i+1]?" safe":"")+'">'+(IMG[i]?'<img src="'+IMG[i]+'" alt="" loading="lazy">':'')+'<span><i aria-hidden="true">'+(i+1)+'</i>'+p+'<span class="sr">'+(on?", sudah dilewati":", belum")+'</span></span></li>';});
   $("badgeCities").innerHTML=h;$("badgeMap").innerHTML=mapSVG(c);
   var f=feats(),fg=f.filter(function(x){return x.ok;}).length,fh="";
   f.forEach(function(x){fh+='<li class="'+(x.ok?"on":"")+'"><b>'+x.n+'</b><span>'+x.d+'</span><em>'+(x.ok?"Didapat":"Belum")+'</em></li>';});
@@ -144,7 +154,7 @@ function drLoad(){
   else{$("drCount").textContent="Soal "+(D.i+1)+" dari "+n;$("drScoreL").textContent="Benar";$("drScore").textContent=D.score;}
   $("duelBar").hidden=!duel;
   if(duel)$("duelBar").innerHTML=D.players.map(function(p,k){return '<div class="pl'+(k===D.i%2?" now":"")+'"><span>'+esc(p.name)+'</span><b>'+p.score+'</b></div>';}).join("");
-  $("drCat").textContent=q.c+" · tingkat "+q.t;
+  catChip($("drCat"),q.c,", tingkat "+q.t);
   $("drText").textContent=q.q;markSeen(q);
   var box=$("drOpts");box.innerHTML="";
   D.opts.forEach(function(o,k){
@@ -326,6 +336,10 @@ function watchUpdate(reg){
 
 /* ---------- wiring ---------- */
 function wireMore(){
+  if(IMG[14]){$("heroImg").src=IMG[14];}
+  if(IMG[10]){$("dailyImg").src=IMG[10];}
+  $("creditBtn").addEventListener("click",openCredits);
+  [].forEach.call(document.querySelectorAll(".photo-cr"),function(b){b.addEventListener("click",openCredits);});
   $("dailyBtn").addEventListener("click",startDaily);
   ["wrongBtn","wrongBtn2","wrongBtn3"].forEach(function(id){$(id).addEventListener("click",startWrong);});
   $("badgeBtn").addEventListener("click",openBadges);

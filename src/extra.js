@@ -44,21 +44,22 @@ function clearRapor(){
 }
 
 /* ---------- share: a result card drawn on canvas, plus a plain text line for WhatsApp ---------- */
-var shareFile=null,shareURL=null,shareBlob=null;
-var INK={paper:"#D5E7EC",card:"#FFFDF8",ink:"#10232C",muted:"#36505C",rule:"#CDBFA5",sogan:"#6E4019",merah:"#B3261E",merahT:"#A3201A",nila:"#22416B",ok:"#1F6E43",wash:"#F1E9DA"};
+var shareFile=null,shareURL=null,shareBlob=null,shareImg=null,shareIdx=0;
+var INK={paper:"#0A6E7A",card:"#FFFFFF",ink:"#14171F",muted:"#4A5160",rule:"#D9DDE5",sogan:"#FFC53D",merah:"#D7263D",merahT:"#B8172C",nila:"#2F4BC7",ok:"#17803F",wash:"#F3F4F7",kunyit:"#FFC53D"};
 function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
 function wrapText(g,text,x,y,maxW,lh){
   var words=String(text).split(" "),line="";
   for(var i=0;i<words.length;i++){var t=line?line+" "+words[i]:words[i];if(g.measureText(t).width>maxW&&line){g.fillText(line,x,y);y+=lh;line=words[i];}else line=t;}
   if(line){g.fillText(line,x,y);y+=lh;}return y;
 }
-function F_(w,s){return w+" "+s+'px Jakarta, system-ui, sans-serif';}
+function F_(w,s){return w+" "+s+'px Gabarito, system-ui, sans-serif';}
 function frame(g,W,H){
   g.fillStyle=INK.paper;g.fillRect(0,0,W,H);
   var x=60,y=60,w=W-120,h=H-120;
   rrect(g,x,y,w,h,22);g.fillStyle=INK.card;g.fill();g.lineWidth=5;g.strokeStyle=INK.ink;g.stroke();
   g.save();rrect(g,x,y,w,h,22);g.clip();
-  g.fillStyle=INK.sogan;
+  g.fillStyle=INK.paper;g.fillRect(x,y,w,40);
+  g.fillStyle=INK.kunyit;
   for(var k=x;k<x+w;k+=40){[[11,11,1],[29,29,1],[29,11,-1],[11,29,-1]].forEach(function(o){g.save();g.translate(k+o[0],y+10+o[1]-10);g.rotate(o[2]*Math.PI/4);g.beginPath();g.ellipse(0,0,10,6.6,0,0,Math.PI*2);g.fill();g.restore();});}
   g.restore();
   g.fillStyle=INK.ink;g.fillRect(x,y+40,w,5);
@@ -86,16 +87,25 @@ function drawGame(){
   g.fillStyle=INK.ink;g.font=F_(800,64);g.fillText(playerName(),b.x,y);y+=26;
   g.strokeStyle=INK.rule;g.setLineDash([6,8]);g.lineWidth=3;g.beginPath();g.moveTo(b.x,y);g.lineTo(b.x+b.w,y);g.stroke();g.setLineDash([]);y+=50;
   g.font=F_(800,104);var amt=rp(R.prize),aw=g.measureText(amt).width+56;
-  rrect(g,b.x,y,aw,140,12);g.fillStyle=INK.paper;g.fill();g.lineWidth=4;g.strokeStyle=INK.ink;g.stroke();
-  g.fillStyle=INK.merahT;g.fillText(amt,b.x+28,y+106);y+=196;
+  rrect(g,b.x,y,aw,140,16);g.fillStyle=INK.kunyit;g.fill();g.lineWidth=4;g.strokeStyle=INK.ink;g.stroke();
+  g.fillStyle=INK.ink;g.fillText(amt,b.x+28,y+106);y+=196;
   g.fillStyle=INK.ink;g.font="italic "+F_(500,34);y=wrapText(g,terbilang(R.prize),b.x,y,b.w,46)+30;
   /* the trip: 15 stops */
   var n=15,gap=b.w/(n-1);
   g.strokeStyle=INK.rule;g.lineWidth=4;g.setLineDash([4,8]);g.beginPath();g.moveTo(b.x,y);g.lineTo(b.x+b.w,y);g.stroke();g.setLineDash([]);
-  for(var i=0;i<n;i++){var v=R.trip[i];g.beginPath();g.arc(b.x+i*gap,y,13,0,Math.PI*2);g.fillStyle=v===true?INK.sogan:v===false?INK.merah:INK.card;g.fill();g.lineWidth=4;g.strokeStyle=v===true?INK.sogan:v===false?INK.merah:INK.rule;g.stroke();}
+  for(var i=0;i<n;i++){var v=R.trip[i];g.beginPath();g.arc(b.x+i*gap,y,13,0,Math.PI*2);g.fillStyle=v===true?INK.ok:v===false?INK.merah:INK.card;g.fill();g.lineWidth=4;g.strokeStyle=v===true?INK.ok:v===false?INK.merah:INK.rule;g.stroke();}
   y+=52;g.font=F_(700,24);g.fillStyle=INK.muted;g.fillText("Sabang",b.x,y);g.textAlign="right";g.fillText("Puncak Jaya",b.x+b.w,y);g.textAlign="left";y+=70;
   g.fillStyle=INK.ink;g.font=F_(700,32);
   y=wrapText(g,(R.kind==="win"?"Sampai di Puncak Jaya.":R.kind==="quit"?"Turun di "+R.reached+".":"Perjalanan terhenti di "+R.reached+".")+" Benar "+R.correct+" dari "+R.answered+", bantuan terpakai "+R.lifelines+".",b.x,y,b.w,44);
+  /* the photo of the stop where the trip ended fills the space above the footer */
+  var top=y+20,bot=b.bottom-140;
+  if(shareImg&&shareImg.complete&&shareImg.naturalWidth&&bot-top>120){
+    var bw=b.w,bh=bot-top,iw=shareImg.naturalWidth,ih=shareImg.naturalHeight,sc=Math.max(bw/iw,bh/ih),sw=bw/sc,sh=bh/sc;
+    g.save();rrect(g,b.x,top,bw,bh,18);g.clip();g.drawImage(shareImg,(iw-sw)/2,(ih-sh)/2,sw,sh,b.x,top,bw,bh);g.restore();
+    rrect(g,b.x,top,bw,bh,18);g.lineWidth=4;g.strokeStyle=INK.ink;g.stroke();
+    var cap=CREDITS[shareIdx]?CREDITS[shareIdx].cap:R.reached;g.font=F_(700,24);var cw=g.measureText(cap).width+28;
+    rrect(g,b.x+16,bot-56,cw,40,20);g.fillStyle="rgba(10,14,20,.72)";g.fill();g.fillStyle="#fff";g.fillText(cap,b.x+30,bot-28);
+  }
   stampAt(g,R.kind==="win"?"Puncak":R.prize>0?"Sah":"Nihil",b.x+b.w-110,b.top+150,R.kind==="win"||R.prize>0?INK.ok:INK.merahT);
   footer(g,b);return c;
 }
@@ -124,7 +134,9 @@ function prepareShare(kind){
       c.toBlob(function(bl){if(!bl)return;shareBlob=bl;shareURL=URL.createObjectURL(bl);try{shareFile=new File([bl],"puncak-nusantara.png",{type:"image/png"});}catch(e){shareFile=null;}},"image/png");
     }catch(e){}
   };
-  if(document.fonts&&document.fonts.load)document.fonts.load('800 40px Jakarta').then(go,go);else go();
+  var ready=function(){if(document.fonts&&document.fonts.load)document.fonts.load('800 40px Gabarito').then(go,go);else go();};
+  if(kind!=="exam"&&S&&S.result){shareIdx=Math.max(0,PLACES.indexOf(S.result.reached));shareImg=new Image();shareImg.onload=ready;shareImg.onerror=ready;shareImg.src=IMG[shareIdx]||"";if(!IMG[shareIdx])ready();}
+  else ready();
 }
 function gameText(){
   var R=S.result,where=R.kind==="win"?"sampai di Puncak Jaya":R.kind==="quit"?"turun di "+R.reached:"berhenti di "+R.reached;
@@ -195,7 +207,7 @@ function renderExam(focus){
   var it=E.items[E.i],within=E.items.filter(function(x,j){return x.sec===it.sec&&j<=E.i;}).length;
   $("exSection").textContent="Bagian "+secName(it.sec)+", "+within+" dari 10";
   $("exCount").textContent="Soal "+(E.i+1)+" dari "+E.items.length;
-  $("exCat").textContent=it.sec==="s"?"Sikap":it.q.c;
+  catChip($("exCat"),it.sec==="s"?"Sikap":it.q.c);
   $("exText").textContent=it.q.q;
   var box=$("exOpts");box.innerHTML="";
   it.opts.forEach(function(o,k){

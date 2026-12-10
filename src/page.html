@@ -5,16 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Puncak Nusantara</title>
 <!--PWA-->
-<meta name="description" content="Kuis 15 pertanyaan tentang sejarah dan segala hal tentang Indonesia. Berangkat dari Titik Nol Sabang, singgah di 15 kota, sampai Puncak Jaya.">
-<meta name="claude:search" content="Puncak Nusantara, kuis Indonesia, permainan kuis sejarah Indonesia, trivia Nusantara, Sabang sampai Puncak Jaya, tangga hadiah, 50:50, tanya penonton, tanya kawan, jari tercepat, latihan ujian, wawasan kebangsaan, soal nalar, rapor belajar">
+<meta name="description" content="Kuis 15 pertanyaan tentang sejarah, budaya, ekonomi, politik, dan segala hal tentang Indonesia. Berangkat dari Titik Nol Sabang, singgah di 15 kota, sampai Puncak Jaya.">
+<meta name="claude:search" content="Puncak Nusantara, kuis Indonesia, permainan kuis sejarah Indonesia, trivia Nusantara, Sabang sampai Puncak Jaya, tangga hadiah, 50:50, tanya penonton, tanya kawan, jari tercepat, latihan ujian, wawasan kebangsaan, soal nalar, rapor belajar. Kuis bergaya papan permainan berwarna cerah dengan foto asli 15 kota, tantangan harian, duel dua pemain, dan peta lencana.">
 <style>
 /*STYLE*/
 </style>
 </head>
 <body>
 <div class="nusa" aria-hidden="true"></div>
-<div class="wrap">
-  <header class="top">
+<div class="topband"><header class="top wrapx">
     <div class="wordmark"><span class="flag" aria-hidden="true"><i></i><i></i></span>Puncak Nusantara</div>
     <div class="top-actions">
       <button class="tool route-btn" id="routeOpen" type="button" hidden aria-haspopup="dialog">Rute</button>
@@ -26,22 +25,28 @@
         <svg id="sndOff" hidden width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/><path d="m16.5 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
     </div>
-  </header>
-  <div class="kawung" aria-hidden="true"></div>
+  </header></div>
+<div class="wrap">
 
   <main>
     <!-- START -->
     <section id="start" aria-labelledby="startTitle">
       <div class="start">
         <div class="intro">
-          <span class="label">Kuis 15 persinggahan</span>
-          <h1 id="startTitle">Dari Titik Nol Sabang <em>sampai Puncak Jaya.</em></h1>
-          <p class="lede">Satu pertanyaan di tiap kota. Jawab benar untuk lanjut ke timur. Makin jauh, makin sulit, makin besar hadiahnya.</p>
+          <div class="hero" id="hero">
+            <img class="hero-img" id="heroImg" alt="" width="800" height="450">
+            <div class="hero-in">
+              <h1 id="startTitle">Dari Titik Nol Sabang sampai Puncak Jaya</h1>
+              <p class="lede">Satu pertanyaan di tiap kota. Jawab benar untuk lanjut ke timur. Makin jauh, makin sulit, makin besar hadiahnya.</p>
+              <div class="hero-stops" aria-hidden="true"><span>Sabang</span><i></i><span>Jakarta</span><i></i><span>Makassar</span><i></i><span>Puncak Jaya</span></div>
+            </div>
+            <button class="photo-cr" type="button" data-credit="15" aria-label="Kredit foto">Foto: Lorentz, Papua</button>
+          </div>
           <ul class="rules">
-            <li><b>Pos aman</b><span>Jakarta (persinggahan 5) dan Makassar (persinggahan 10). Salah jawab, kamu pulang membawa hadiah pos aman terakhir yang sudah dilewati.</span></li>
-            <li><b>Bantuan</b><span>50:50, Tanya Penonton, dan Tanya Kawan sejak berangkat. Ganti Soal terbuka setelah Jakarta, Dua Kali Jawab setelah Makassar.</span></li>
-            <li><b>Waktu</b><span>30 detik sampai Jakarta, 45 detik sampai Makassar, lalu tanpa batas.</span></li>
-            <li><b>Turun</b><span>Boleh berhenti di mana saja dan membawa hadiah kota terakhir.</span></li>
+            <li class="r1"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z"/></svg></span><b>Pos aman</b><span>Jakarta dan Makassar. Salah jawab, kamu pulang membawa hadiah pos aman terakhir.</span></li>
+            <li class="r2"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 16 0v5a3 3 0 0 1-3 3h-1v-7h3M4 13h3v7H6a2 2 0 0 1-2-2Z"/></svg></span><b>Bantuan</b><span>50:50, Tanya Penonton, Tanya Kawan. Ganti Soal setelah Jakarta, Dua Kali Jawab setelah Makassar.</span></li>
+            <li class="r3"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>Waktu</b><span>30 detik sampai Jakarta, 45 detik sampai Makassar, lalu tanpa batas.</span></li>
+            <li class="r4"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 16l4-4-4-4M14 12H3"/></svg></span><b>Turun</b><span>Boleh berhenti di mana saja dan membawa hadiah kota terakhir.</span></li>
           </ul>
           <div class="records" id="stats"></div>
         </div>
@@ -59,6 +64,7 @@
               <div class="mode"><input type="radio" name="mode" id="mMix" value="mix" checked><label for="mMix"><b>Campuran</b><small>Semua kategori</small></label></div>
               <div class="mode"><input type="radio" name="mode" id="mHist" value="hist"><label for="mHist"><b>Sejarah</b><small>Sejarah, kenegaraan, kebangsaan</small></label></div>
               <div class="mode"><input type="radio" name="mode" id="mNalar" value="nalar"><label for="mNalar"><b>Asah Nalar</b><small>Logika, hitungan, padanan kata</small></label></div>
+              <div class="mode"><input type="radio" name="mode" id="mKini" value="kini"><label for="mKini"><b>Indonesia Kini</b><small>Ekonomi, politik, teknologi, lingkungan, sosial, olahraga</small></label></div>
             </fieldset>
             <label class="check"><input type="checkbox" id="ffOn" checked> Mulai dengan babak Jari Tercepat</label>
             <div class="ticket-foot">
@@ -70,33 +76,34 @@
         </form>
       </div>
       <div class="extras">
-        <div class="xcard daily">
-          <h2>Tantangan Harian</h2>
+        <div class="xcard daily" id="dailyCard">
+          <img class="daily-img" id="dailyImg" alt="" width="800" height="450">
+          <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>Tantangan Harian</h2>
           <p id="dailyText">Lima soal yang sama untuk semua pemain hari ini, dari mudah sampai sulit. Main tiap hari untuk menjaga runtunan.</p>
           <button class="btn primary" id="dailyBtn" type="button">Main tantangan hari ini</button>
         </div>
-        <div class="xcard">
-          <h2>Ulang Soal Salah</h2>
+        <div class="xcard c-jambu">
+          <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg></span>Ulang Soal Salah</h2>
           <p id="wrongText">Soal yang pernah kamu jawab salah dikumpulkan di sini. Jawab benar sekali, soal itu keluar dari daftar.</p>
           <button class="btn" id="wrongBtn" type="button">Ulang soal salah</button>
         </div>
-        <div class="xcard">
-          <h2>Duel</h2>
+        <div class="xcard c-langit">
+          <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M10 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span>Duel</h2>
           <p>Dua pemain, satu HP. Lima babak, soal makin sulit, poin makin besar. Gantian menjawab.</p>
           <button class="btn" id="duelBtn" type="button" aria-haspopup="dialog">Mulai duel</button>
         </div>
-        <div class="xcard">
-          <h2>Lencana</h2>
+        <div class="xcard c-daun">
+          <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span>Lencana</h2>
           <p id="badgeText">Satu lencana untuk tiap kota yang berhasil kamu lewati, ditambah lencana prestasi.</p>
           <button class="btn" id="badgeBtn" type="button" aria-haspopup="dialog">Lihat peta lencana</button>
         </div>
-        <div class="xcard">
-          <h2>Latihan Ujian</h2>
+        <div class="xcard c-ungu">
+          <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6Z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg></span>Latihan Ujian</h2>
           <p>30 soal dalam 25 menit, dibagi tiga bagian: Wawasan, Nalar, dan Sikap. Tiap bagian punya nilai dan batas lulus sendiri.</p>
           <button class="btn" id="examBtn" type="button">Mulai latihan ujian</button>
         </div>
-        <div class="xcard">
-          <h2>Rapor</h2>
+        <div class="xcard c-jingga">
+          <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Rapor</h2>
           <p id="raporTeaser">Persentase jawaban benar per kategori, dari semua perjalanan dan latihan ujian di HP ini.</p>
           <button class="btn" id="raporBtn" type="button" aria-haspopup="dialog">Lihat rapor</button>
         </div>
@@ -191,7 +198,9 @@
     <section id="game" hidden aria-label="Permainan">
       <div class="game">
         <div class="stage">
-          <div class="whereabouts">
+          <div class="whereabouts cityban" id="cityBan">
+            <img class="ban-img" id="banImg" alt="" width="800" height="450">
+            <button class="photo-cr" type="button" id="banCr" aria-label="Kredit foto"></button>
             <div class="place"><span class="label" id="stLevel">Persinggahan 1 dari 15</span><b id="stPlace">Sabang</b></div>
             <div class="prize"><span>Pertanyaan untuk</span><b id="stPrize">Rp100.000</b></div>
             <button class="tool quit" id="lQuit" type="button" aria-haspopup="dialog" aria-label="Berhenti">
@@ -328,6 +337,7 @@
   </main>
   <footer class="foot">
     <p>Pertanyaan dan fakta ditulis untuk permainan ini, bukan soal ujian resmi. Kawan, penonton, dan Bang Rizal adalah tokoh rekaan. Hadiah tidak dapat dicairkan.</p>
+    <p><button class="linkish" type="button" id="creditBtn" aria-haspopup="dialog">Kredit foto dan fon</button></p>
   </footer>
   <div class="sr" id="live" aria-live="assertive"></div>
 </div>
@@ -447,6 +457,16 @@
   </div>
 </dialog>
 
+<dialog id="creditDlg" aria-labelledby="creditTitle" class="wide">
+  <div class="dlg">
+    <h2 id="creditTitle" tabindex="-1" autofocus>Kredit foto dan fon</h2>
+    <p>Foto kota diambil dari Wikimedia Commons dan dipakai sesuai lisensinya. Foto dipotong dan diperkecil untuk permainan ini.</p>
+    <ol class="credits" id="creditList"></ol>
+    <p>Fon: Gabarito (Naipe Foundry) dan Onest (Dmitri Voloshin), keduanya berlisensi SIL Open Font License 1.1.</p>
+    <div class="row"><button class="btn" type="button" data-close>Tutup</button></div>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button class="btn" id="toastBtn" type="button"></button><button class="tool" id="toastX" type="button" aria-label="Tutup pemberitahuan">✕</button></div>
 
 <script type="application/json" id="bank">
@@ -454,6 +474,12 @@
 </script>
 <script type="application/json" id="ffbank">
 /*FFBANK*/
+</script>
+<script type="application/json" id="credits">
+/*CREDITS*/
+</script>
+<script type="application/json" id="imgs">
+/*IMGS*/
 </script>
 <script type="application/json" id="sikap">
 /*SIKAP*/

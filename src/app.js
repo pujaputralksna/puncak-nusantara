@@ -13,12 +13,18 @@ var SAFE={5:true,10:true};
 var UNLOCK={sw:6,dd:11};
 var KEYS=["A","B","C","D"];
 /* question paths: "mix" takes everything; the others keep only their categories */
-var MODES={hist:{"Sejarah":1,"Kenegaraan":1,"Kebangsaan":1},nalar:{"Nalar":1}};
+var MODES={hist:{"Sejarah":1,"Kenegaraan":1,"Kebangsaan":1},nalar:{"Nalar":1},kini:{"Ekonomi":1,"Politik":1,"Teknologi":1,"Lingkungan":1,"Sosial":1,"Olahraga":1}};
+/* one hue per category, used for the coloured chips */
+var CATH={Sejarah:4,Kenegaraan:225,Kebangsaan:345,Politik:265,Ekonomi:145,Geografi:188,Alam:100,Lingkungan:165,Budaya:285,Seni:320,Bahasa:30,Kuliner:18,Olahraga:48,Teknologi:205,Nalar:250,Sosial:300,Wawasan:225,Sikap:30};
+function catChip(el,c,extra){el.textContent=c+(extra||"");el.className="cat";el.style.setProperty("--h",CATH[c]!=null?CATH[c]:190);}
+/* city photos (files on the web, data URIs in the artifact) and their credits */
+var IMG=JSON.parse(document.getElementById("imgs").textContent);
+var CREDITS=JSON.parse(document.getElementById("credits").textContent);
 var FRIENDS=[
-  {id:"ratna",name:"Bu Ratna",role:"Guru sejarah SMA",fields:["Sejarah","Kenegaraan","Kebangsaan"],color:"#B3261E"},
-  {id:"togar",name:"Bang Togar",role:"Pemandu wisata keliling Nusantara",fields:["Geografi","Alam","Kuliner","Olahraga"],color:"#22416B"},
-  {id:"sekar",name:"Mbak Sekar",role:"Penari dan penulis",fields:["Budaya","Seni","Bahasa"],color:"#7A4A22"},
-  {id:"dimas",name:"Mas Dimas",role:"Guru matematika",fields:["Nalar"],color:"#1F6E43"}
+  {id:"ratna",name:"Bu Ratna",role:"Guru sejarah SMA",fields:["Sejarah","Kenegaraan","Kebangsaan","Politik"],color:"#B8172C"},
+  {id:"togar",name:"Bang Togar",role:"Pemandu wisata keliling Nusantara",fields:["Geografi","Alam","Kuliner","Olahraga","Lingkungan"],color:"#0A6E7A"},
+  {id:"sekar",name:"Mbak Sekar",role:"Penari dan wartawan",fields:["Budaya","Seni","Bahasa","Sosial"],color:"#6C3BD1"},
+  {id:"dimas",name:"Mas Dimas",role:"Guru matematika dan ekonomi",fields:["Nalar","Ekonomi","Teknologi"],color:"#17803F"}
 ];
 
 /* storage, guarded for sandboxed frames */
@@ -226,7 +232,7 @@ function loadLevel(keepHelper){
   var q=S.qs[S.level-1];
   S.opts=shuffle(q.o.map(function(text,i){return {text:text,correct:i===0};}));
   S.removed={};S.marked={};S.sel=-1;S.phase="answering";S.ddActive=false;S.fiftyHere=false;
-  $("qCat").textContent=q.c;markSeen(q);cityNote(S.level);$("qText").textContent=q.q;
+  catChip($("qCat"),q.c);markSeen(q);cityNote(S.level);cityPhoto(S.level);$("qText").textContent=q.q;
   $("stPrize").textContent=rp(LADDER[S.level-1]);
   $("stPlace").textContent=place(S.level);
   $("stLevel").textContent="Persinggahan "+S.level+" dari 15"+(SAFE[S.level]?", pos aman":"");
@@ -492,7 +498,7 @@ function finish(kind,prize){
   stopTimer();closeDialogs();
   var games=store.get("games",0)+1,best=store.get("best",0);var isBest=prize>best&&prize>0;
   store.set("games",games);if(isBest)store.set("best",prize);
-  var answered=S.history.filter(function(h){return !h.switched;});
+  var answered=S.history.filter(function(h){return !h.switched&&!h.quit;});
   var correct=answered.filter(function(h){return h.ok;}).length;
   var stop=place(S.level);
   var titles={win:"Kamu sampai di Puncak Jaya.",wrong:"Perjalanan terhenti di "+stop+".",timeout:"Waktu habis di "+stop+".",quit:S.level>1?"Kamu turun di "+place(S.level-1)+".":"Kamu turun sebelum berangkat."};
