@@ -18,8 +18,16 @@ var MODES={hist:{"Sejarah":1,"Kenegaraan":1,"Kebangsaan":1},nalar:{"Nalar":1},ki
 var CATH={Sejarah:4,Kenegaraan:225,Kebangsaan:345,Politik:265,Ekonomi:145,Geografi:188,Alam:100,Lingkungan:165,Budaya:285,Seni:320,Bahasa:30,Kuliner:18,Olahraga:48,Teknologi:205,Nalar:250,Sosial:300,Wawasan:225,Sikap:30};
 function catChip(el,c,extra){el.textContent=c+(extra||"");el.className="cat";el.style.setProperty("--h",CATH[c]!=null?CATH[c]:190);}
 /* city photos (files on the web, data URIs in the artifact) and their credits */
-var IMG=JSON.parse(document.getElementById("imgs").textContent);
+var IMGS=JSON.parse(document.getElementById("imgs").textContent);
 var CREDITS=JSON.parse(document.getElementById("credits").textContent);
+/* journeys: each route brings its own 15 stops, facts, map points and photos; questions and prizes are shared */
+var ROUTES=JSON.parse(document.getElementById("routes").textContent);
+var RT=ROUTES[0],IMG=[],CRED=[],CITY=[],GEO=[];
+function useRoute(id){
+  RT=ROUTES.filter(function(r){return r.id===id;})[0]||ROUTES[0];
+  PLACES=RT.places;CITY=RT.city;GEO=RT.geo;
+  IMG=RT.img.map(function(n){return IMGS[n]||"";});CRED=RT.img.map(function(n){return CREDITS[n]||null;});
+}
 var FRIENDS=[
   {id:"ratna",name:"Bu Ratna",role:"Guru sejarah SMA",fields:["Sejarah","Kenegaraan","Kebangsaan","Politik"],color:"#B8172C"},
   {id:"togar",name:"Bang Togar",role:"Pemandu wisata keliling Nusantara",fields:["Geografi","Alam","Kuliner","Olahraga","Lingkungan"],color:"#0A6E7A"},
@@ -32,7 +40,7 @@ var store={get:function(k,d){try{var v=localStorage.getItem("pn:"+k);return v==n
            set:function(k,v){try{localStorage.setItem("pn:"+k,JSON.stringify(v));}catch(e){}}};
 
 /* player settings: text size, theme, relaxed clock, calm motion, and which sounds play */
-var SET=(function(){var d={size:0,theme:"auto",relax:false,calm:false,sfx:true,tick:true,drone:true,vib:true},s=store.get("set",{});for(var k in s)if(k in d)d[k]=s[k];return d;})();
+var SET=(function(){var d={size:0,theme:"auto",relax:false,calm:false,sfx:true,tick:true,drone:true,vib:true,adapt:true},s=store.get("set",{});for(var k in s)if(k in d)d[k]=s[k];return d;})();
 function $(id){return document.getElementById(id);}
 function openDlg(id){var d=$(id);if(typeof d.showModal==="function"){d.showModal();}else{d.setAttribute("open","");d.classList.add("pn-open");document.body.classList.add("pn-modal");var f=d.querySelector("button");if(f)f.focus();}}
 function closeDlg(id){var d=typeof id==="string"?$(id):id;if(!d.open&&!d.hasAttribute("open"))return;if(typeof d.close==="function"){d.close();}else{d.removeAttribute("open");d.classList.remove("pn-open");document.body.classList.remove("pn-modal");d.dispatchEvent(new Event("close"));}}
@@ -175,8 +183,8 @@ function ffSubmit(timedOut){
     var best=store.get("ffBest",0),isBest=!best||took<best;if(isBest)store.set("ffBest",took);
     SFX.correct();buzz(30);stamp($("ffStamp"),"Karcis sah");
     $("ffResTitle").textContent="Benar, "+secs(took)+" detik.";
-    $("ffResBody").textContent=(isBest?"Rekor Jari Tercepat baru. ":"")+"Silakan naik, "+playerName()+". Pertanyaan pertama menunggu di Sabang.";
-    $("ffGo").textContent="Berangkat dari Sabang";
+    $("ffResBody").textContent=(isBest?"Rekor Jari Tercepat baru. ":"")+"Silakan naik, "+playerName()+". Pertanyaan pertama menunggu di "+place(1)+".";
+    $("ffGo").textContent="Berangkat dari "+place(1);
   }else{
     SFX.wrong();buzz([70,50,70]);stamp($("ffStamp"),timedOut?"Waktu habis":"Belum tepat","bad");
     $("ffResTitle").textContent=timedOut?"Waktunya habis.":"Urutannya belum tepat.";
@@ -189,15 +197,26 @@ function ffSubmit(timedOut){
 
 /* ---------- main game ---------- */
 var S=null;
+/* adaptive difficulty: a category answered well (85% or more of at least 8) gets questions one tier higher,
+   a category answered poorly (45% or less) one tier lower; prizes and the ladder stay the same */
+function adjMap(){
+  var m={};if(!SET.adapt)return m;var s=store.get("cat",{});
+  for(var c in s){var v=s[c];if(v[1]>=8){var p=v[0]/v[1];m[c]=p>=.85?1:p<=.45?-1:0;}}
+  return m;
+}
+function adjOf(c){return adjMap()[c]||0;}
 /* no repeats: every question shown gets a stamp; picks go to never-seen questions first, then the longest-ago seen */
 function seenMap(){return store.get("seen2",{});}
 function markSeen(q){var m=seenMap(),n=store.get("seenN",0)+1;store.set("seenN",n);m[q.id]=n;store.set("seen2",m);}
 function freshest(pool,k){var m=seenMap();return shuffle(pool.slice()).sort(function(a,b){return (m[a.id]||0)-(m[b.id]||0);}).slice(0,k);}
 function pickQuestions(mode){
-  var picked=[];
+  var picked=[],adj=adjMap();
   for(var lv=1;lv<=15;lv++){
     var t=tierOf(lv);
-    picked.push(freshest(BANK.filter(function(q){return q.t===t&&picked.indexOf(q)<0&&inMode(q,mode);}),1)[0]);
+    var fit=function(q){var a=Math.max(1,Math.min(5,t+(adj[q.c]||0)));return q.t===a;};
+    var pool=BANK.filter(function(q){return fit(q)&&picked.indexOf(q)<0&&inMode(q,mode);});
+    if(!pool.length)pool=BANK.filter(function(q){return q.t===t&&picked.indexOf(q)<0&&inMode(q,mode);});
+    picked.push(freshest(pool,1)[0]);
   }
   return picked;
 }
@@ -217,13 +236,13 @@ function show(id){
 }
 function hostLine(){
   var lv=S.level,n=playerName(),p=rp(LADDER[lv-1]),c=place(lv);
-  if(lv===1)return "Selamat datang di Titik Nol Kilometer, Sabang, "+n+". Pertanyaan pertama, untuk "+p+".";
-  if(lv===5)return "Kita sampai di Jakarta. Jawab benar, dan "+p+" aman di tanganmu.";
-  if(lv===6)return "Jakarta sudah jadi pos aman. Bantuan Ganti Soal sekarang bisa dipakai. Selamat datang di "+c+".";
-  if(lv===10)return "Makassar, pos aman kedua. Satu jawaban benar lagi untuk mengunci "+p+".";
+  if(lv===1)return "Selamat datang di "+RT.first+", "+n+". Pertanyaan pertama, untuk "+p+".";
+  if(lv===5)return "Kita sampai di "+c+". Jawab benar, dan "+p+" aman di tanganmu.";
+  if(lv===6)return place(5)+" sudah jadi pos aman. Bantuan Ganti Soal sekarang bisa dipakai. Selamat datang di "+c+".";
+  if(lv===10)return c+", pos aman kedua. Satu jawaban benar lagi untuk mengunci "+p+".";
   if(lv===11)return "Dari sini tidak ada batas waktu, dan Dua Kali Jawab sudah terbuka. Kita di "+c+".";
-  if(lv===14)return "Timika. Puncak Jaya sudah kelihatan, "+n+". Pertanyaan ini untuk "+p+".";
-  if(lv===15)return "Ini dia, pertanyaan terakhir di Puncak Jaya. Rp1 miliar.";
+  if(lv===14)return c+". "+place(15)+" sudah kelihatan, "+n+". Pertanyaan ini untuk "+p+".";
+  if(lv===15)return "Ini dia, pertanyaan terakhir di "+c+". Rp1 miliar.";
   var lines=["Kita singgah di "+c+". Pertanyaan untuk "+p+".","Selamat datang di "+c+", "+n+". Hadiahnya naik jadi "+p+".",c+". Pertanyaan berikutnya, untuk "+p+"."];
   return lines[lv%lines.length];
 }
@@ -232,7 +251,7 @@ function loadLevel(keepHelper){
   var q=S.qs[S.level-1];
   S.opts=shuffle(q.o.map(function(text,i){return {text:text,correct:i===0};}));
   S.removed={};S.marked={};S.sel=-1;S.phase="answering";S.ddActive=false;S.fiftyHere=false;
-  catChip($("qCat"),q.c);markSeen(q);cityNote(S.level);cityPhoto(S.level);$("qText").textContent=q.q;
+  catChip($("qCat"),q.c);qPhoto("q",q);markSeen(q);cityNote(S.level);cityPhoto(S.level);$("qText").textContent=q.q;
   $("stPrize").textContent=rp(LADDER[S.level-1]);
   $("stPlace").textContent=place(S.level);
   $("stLevel").textContent="Persinggahan "+S.level+" dari 15"+(SAFE[S.level]?", pos aman":"");
@@ -319,7 +338,7 @@ function reveal(timedOut){
   if(ok){
     SFX[S.level===15?"win":SAFE[S.level]?"gong":"correct"]();buzz(S.level===15||SAFE[S.level]?[40,60,40]:30);
     stamp($("fbStamp"),S.level===15?"Puncak":SAFE[S.level]?"Pos aman":"Benar");
-    $("fbTitle").textContent=S.level===15?"Kamu sampai di Puncak Jaya.":(SAFE[S.level]?place(S.level)+" jadi pos aman. "+rp(LADDER[S.level-1])+" terkunci.":"Benar. Hadiahmu sekarang "+rp(LADDER[S.level-1])+".");
+    $("fbTitle").textContent=S.level===15?"Kamu sampai di "+place(15)+".":(SAFE[S.level]?place(S.level)+" jadi pos aman. "+rp(LADDER[S.level-1])+" terkunci.":"Benar. Hadiahmu sekarang "+rp(LADDER[S.level-1])+".");
     $("fbAnswer").textContent=(S.level===15?"Lima belas pertanyaan, lima belas kota, semuanya benar.":"Berikutnya: "+place(S.level+1)+", untuk "+rp(LADDER[S.level])+".")+(newBadge?" Lencana baru: "+place(S.level)+".":"");
     say(S.level===15?"Luar biasa, "+playerName()+"! Satu miliar rupiah!":"Benar! Kamu baru saja memenangkan "+rp(LADDER[S.level-1])+".");
     $("nextBtn").textContent=S.level===15?"Lihat cek hadiah":"Lanjut ke "+place(S.level+1);
@@ -373,7 +392,7 @@ function renderLifelines(){
     b.disabled=used||locked||!active||blocked;
     b.classList.toggle("used",used);b.classList.toggle("waiting",!!locked);
     var lk=b.querySelector(".lock");if(lk)lk.hidden=!locked;
-    b.setAttribute("aria-label",x[2]+(used?", sudah dipakai":locked?", terbuka "+(key==="sw"?"setelah Jakarta":"setelah Makassar"):blocked?", tidak bisa digabung dengan bantuan yang sedang aktif":""));
+    b.setAttribute("aria-label",x[2]+(used?", sudah dipakai":locked?", terbuka setelah "+(key==="sw"?place(5):place(10)):blocked?", tidak bisa digabung dengan bantuan yang sedang aktif":""));
   });
   $("lQuit").disabled=!active||S.ddActive;
 }
@@ -501,7 +520,7 @@ function finish(kind,prize){
   var answered=S.history.filter(function(h){return !h.switched&&!h.quit;});
   var correct=answered.filter(function(h){return h.ok;}).length;
   var stop=place(S.level);
-  var titles={win:"Kamu sampai di Puncak Jaya.",wrong:"Perjalanan terhenti di "+stop+".",timeout:"Waktu habis di "+stop+".",quit:S.level>1?"Kamu turun di "+place(S.level-1)+".":"Kamu turun sebelum berangkat."};
+  var titles={win:"Kamu sampai di "+place(15)+".",wrong:"Perjalanan terhenti di "+stop+".",timeout:"Waktu habis di "+stop+".",quit:S.level>1?"Kamu turun di "+place(S.level-1)+".":"Kamu turun sebelum berangkat."};
   $("endEyebrow").textContent=kind==="win"?"Selamat, "+playerName():"Perjalanan selesai";
   $("endTitle").textContent=titles[kind];
   $("endPrize").textContent=rp(prize);
@@ -519,7 +538,7 @@ function finish(kind,prize){
   });
   $("review").innerHTML=r;reviewFilter($("review"));wrongButtons();
   var usedN=0;for(var k in S.used)if(S.used[k])usedN++;
-  S.result={kind:kind,prize:prize,reached:kind==="win"?"Puncak Jaya":kind==="quit"?(S.level>1?place(S.level-1):"Sabang"):stop,correct:correct,answered:answered.length,lifelines:usedN,trip:answered.map(function(h){return h.ok;})};
+  S.result={kind:kind,prize:prize,reached:kind==="win"?place(15):kind==="quit"?(S.level>1?place(S.level-1):place(1)):stop,correct:correct,answered:answered.length,lifelines:usedN,trip:answered.map(function(h){return h.ok;})};
   prepareShare();
   show("end");$("endTitle").focus({preventScroll:true});
   if(kind==="win")SFX.win();
@@ -629,6 +648,7 @@ document.addEventListener("keydown",function(e){
 });
 var savedMode=store.get("mode","mix");if(!MODES[savedMode])savedMode="mix";var modeInput=document.querySelector('input[name="mode"][value="'+savedMode+'"]');if(modeInput)modeInput.checked=true;
 $("pName").value=store.get("name","");$("ffOn").checked=store.get("ff",true);
+useRoute(store.get("route","nusantara"));
 setMuted(muted);applySettings();renderStats();
 setupInstall();wireMore();
 window.__pn={bank:BANK,state:function(){return S;},ff:function(){return F;},exam:function(){return E;},drill:function(){return D;},daily:dailyQuestions,toast:showToast};

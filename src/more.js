@@ -1,35 +1,25 @@
 
 /* ================= more.js: daily challenge, wrong-answer review, duel, badges, settings, update notice ================= */
 
-/* ---------- one line about each stop, shown under the host ---------- */
-var CITY=[
-  "Tugu Titik Nol Kilometer Indonesia berdiri di Pulau Weh, titik paling barat tempat perjalanan ini dimulai.",
-  "Istana Maimun dibangun Kesultanan Deli dan selesai pada 1891. Sampai sekarang masih dihuni kerabat sultan.",
-  "Jam Gadang berdiri sejak 1926. Bung Hatta lahir di kota ini pada 1902.",
-  "Jembatan Ampera melintasi Sungai Musi sejak 1965. Wilayah ini diyakini pernah menjadi pusat Sriwijaya.",
-  "Tugu Monas setinggi 132 meter, puncaknya berupa lidah api berlapis emas.",
-  "Gedung Merdeka menjadi tempat Konferensi Asia Afrika pada April 1955.",
-  "Sumbu filosofi dari Tugu, Keraton, sampai Panggung Krapyak masuk Warisan Dunia UNESCO pada 2023.",
-  "Pertempuran 10 November 1945 di kota ini diperingati setiap tahun sebagai Hari Pahlawan.",
-  "Puputan Badung pada 1906 dikenang lewat Monumen Bajra Sandhi di Renon.",
-  "Benteng Rotterdam awalnya bernama Benteng Ujung Pandang, dibangun Kerajaan Gowa.",
-  "Kota pelabuhan ini menjadi pintu masuk ke Taman Nasional Komodo, Warisan Dunia UNESCO sejak 1991.",
-  "Taman Nasional Bunaken di depan kota ini terkenal dengan dinding karangnya yang curam.",
-  "UNESCO menetapkan Ambon sebagai Kota Musik pada 2019.",
-  "Kota di kaki Pegunungan Sudirman ini menjadi pintu terdekat menuju puncak tertinggi Indonesia.",
-  "Puncak Jaya, sekitar 4.884 meter, adalah titik tertinggi Indonesia dan salah satu tujuh puncak benua."
-];
-/* longitude, latitude of each stop, for the badge map */
-var GEO=[[95.32,5.89],[98.67,3.59],[100.37,-0.31],[104.76,-2.99],[106.85,-6.21],[107.61,-6.91],[110.36,-7.80],[112.75,-7.25],[115.22,-8.65],[119.43,-5.15],[119.89,-8.50],[124.84,1.47],[128.18,-3.70],[136.89,-4.55],[137.16,-4.08]];
+/* ---------- per-route data (CITY, GEO, IMG, CRED, PLACES) is set by useRoute() in app.js ---------- */
+function cityKey(id){id=id||RT.id;return id==="nusantara"?"cities":"cities:"+id;}
 /* the photo of the current stop, with its credit on a small button */
 function cityPhoto(lv){
-  var im=$("banImg"),c=CREDITS[lv-1];
+  var im=$("banImg"),c=CRED[lv-1];
   if(IMG[lv-1]){im.src=IMG[lv-1];im.alt=c?c.cap:place(lv);}
   $("banCr").textContent=c?"Foto: "+c.cap:"";$("banCr").dataset.credit=lv;
 }
 function openCredits(){
-  var h="";CREDITS.forEach(function(c){h+='<li><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.cap)+'</a>, oleh '+esc(c.by)+', '+esc(c.lic)+'</li>';});
+  var h="",line=function(c){return '<li><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.cap)+'</a>, oleh '+esc(c.by)+', '+esc(c.lic)+'</li>';};
+  ROUTES.forEach(function(r){var seen={};h+='<li class="cr-h">'+esc(r.name)+'</li>';r.img.forEach(function(n){if(CREDITS[n]&&!seen[n]){seen[n]=1;h+=line(CREDITS[n]);}});});
+  h+='<li class="cr-h">Foto pada soal</li>';Object.keys(CREDITS).filter(function(k){return k.indexOf("q-")===0;}).forEach(function(k){h+=line(CREDITS[k]);});
   $("creditList").innerHTML=h;openDlg("creditDlg");
+}
+/* a photo on some questions (temples, traditional houses, animals); hidden when the question has none */
+function qPhoto(pre,q){
+  var key=q&&q.p?(IMGS[q.p]?q.p:"q-"+q.p):"",u=key&&IMGS[key],fig=$(pre+"Fig");if(!fig)return;
+  fig.hidden=!u;if(!u)return;
+  var c=CREDITS[key];$(pre+"Img").src=u;$(pre+"Img").alt=c?c.cap:"";$(pre+"Cr").textContent=c?"Foto: "+c.cap:"";
 }
 function cityNote(lv){var el=$("cityNote");el.textContent="";var b=document.createElement("b");b.textContent=place(lv)+". ";el.appendChild(b);el.appendChild(document.createTextNode(CITY[lv-1]));}
 
@@ -64,12 +54,19 @@ function reviewFilter(box){
 }
 
 /* ---------- badges: one per stop passed in the main game, plus achievements ---------- */
-function earnCity(lv){var m=store.get("cities",{});if(m[lv])return false;m[lv]=1;store.set("cities",m);return true;}
+function earnCity(lv){var k=cityKey(),m=store.get(k,{});if(m[lv])return false;m[lv]=1;store.set(k,m);return true;}
+function allCities(){var n=0;ROUTES.forEach(function(r){n+=Object.keys(store.get(cityKey(r.id),{})).length;});return n;}
 function feats(){
-  var ff=store.get("ffBest",0),c=store.get("cities",{}),ex=store.get("exams",[]),dl=dailyStore(),done=dl.done||{};
+  var ff=store.get("ffBest",0),ex=store.get("exams",[]),dl=dailyStore(),done=dl.done||{};
+  var safeAny=ROUTES.some(function(r){return store.get(cityKey(r.id),{})[5];}),end=function(id){return !!store.get(cityKey(id),{})[15];};
+  var played=Object.keys(store.get("season",{})).length;
   var perfect=Object.keys(done).some(function(k){return done[k]===5;});
   return [
-    {n:"Pos aman pertama",d:"Lolos sampai Jakarta.",ok:!!c[5]},
+    {n:"Pos aman pertama",d:"Lolos sampai pos aman pertama di jalur mana pun.",ok:safeAny},
+    {n:"Puncak Nusantara",d:"Sampai di Puncak Jaya lewat Lintas Nusantara.",ok:end("nusantara")},
+    {n:"Saudagar rempah",d:"Sampai di Banda Neira lewat Jalur Rempah.",ok:end("rempah")},
+    {n:"Penjelajah Sumatra",d:"Sampai di Krakatau lewat Lintas Sumatra.",ok:end("sumatra")},
+    {n:"Ikut merayakan",d:"Menyelesaikan satu edisi musiman.",ok:played>0},
     {n:"Jari kilat",d:"Menang Jari Tercepat di bawah 8 detik.",ok:ff>0&&ff<8},
     {n:"Lulus latihan",d:"Lulus di ketiga bagian Latihan Ujian.",ok:ex.some(function(x){return x.pass;})},
     {n:"Harian sempurna",d:"Lima dari lima di Tantangan Harian.",ok:perfect},
@@ -79,23 +76,31 @@ function feats(){
   ];
 }
 function mapSVG(c){
-  var X=function(lon){return 24+(lon-95)/(137.5-95)*592;},Y=function(lat){return 22+(6.5-lat)/16*196;};
+  /* bounds come from the route itself, padded and kept at the map's true aspect */
+  var lo=GEO.map(function(g){return g[0];}),la=GEO.map(function(g){return g[1];});
+  var x0=Math.min.apply(0,lo),x1=Math.max.apply(0,lo),y0=Math.min.apply(0,la),y1=Math.max.apply(0,la);
+  var sc=Math.min(592/Math.max(x1-x0,1),196/Math.max(y1-y0,1)),ox=24+(592-(x1-x0)*sc)/2,oy=22+(196-(y1-y0)*sc)/2;
+  var X=function(lon){return ox+(lon-x0)*sc;},Y=function(lat){return oy+(y1-lat)*sc;};
   var pts=GEO.map(function(g){return X(g[0]).toFixed(1)+","+Y(g[1]).toFixed(1);}).join(" ");
   var got=PLACES.filter(function(p,i){return c[i+1];}).length;
   var s='<svg class="bmap" viewBox="0 0 640 240" role="img" aria-label="Peta rute: '+got+' dari 15 kota sudah dilewati"><polyline points="'+pts+'" fill="none" class="bm-route"/>';
   GEO.forEach(function(g,i){s+='<circle cx="'+X(g[0]).toFixed(1)+'" cy="'+Y(g[1]).toFixed(1)+'" r="'+(i===14?9:7)+'" class="'+(c[i+1]?"bm-on":"bm-off")+'"><title>'+PLACES[i]+(c[i+1]?", sudah dilewati":", belum")+'</title></circle>';});
-  s+='<text x="'+X(GEO[0][0])+'" y="'+(Y(GEO[0][1])-14)+'" class="bm-t">Sabang</text><text x="'+(X(GEO[14][0])-4)+'" y="'+(Y(GEO[14][1])-16)+'" text-anchor="end" class="bm-t">Puncak Jaya</text>';
+  s+='<text x="'+X(GEO[0][0])+'" y="'+(Y(GEO[0][1])-14)+'" class="bm-t">'+esc(place(1))+'</text><text x="'+(X(GEO[14][0])-4)+'" y="'+(Y(GEO[14][1])-16)+'" text-anchor="end" class="bm-t">'+esc(place(15))+'</text>';
   return s+'</svg>';
 }
-function openBadges(){
-  var c=store.get("cities",{}),got=0,h="";
+function openBadges(id){
+  var keep=RT.id;if(typeof id==="string")useRoute(id);
+  var c=store.get(cityKey(),{}),got=0,h="";
+  $("badgeTabs").innerHTML=ROUTES.map(function(r){return '<button type="button" class="chip" data-r="'+r.id+'" aria-pressed="'+(r.id===RT.id)+'">'+esc(r.name)+'</button>';}).join("");
+  [].forEach.call($("badgeTabs").children,function(b){b.addEventListener("click",function(){openBadges(b.dataset.r);});});
   PLACES.forEach(function(p,i){var on=!!c[i+1];if(on)got++;h+='<li class="'+(on?"on":"")+(SAFE[i+1]?" safe":"")+'">'+(IMG[i]?'<img src="'+IMG[i]+'" alt="" loading="lazy">':'')+'<span><i aria-hidden="true">'+(i+1)+'</i>'+p+'<span class="sr">'+(on?", sudah dilewati":", belum")+'</span></span></li>';});
   $("badgeCities").innerHTML=h;$("badgeMap").innerHTML=mapSVG(c);
   var f=feats(),fg=f.filter(function(x){return x.ok;}).length,fh="";
   f.forEach(function(x){fh+='<li class="'+(x.ok?"on":"")+'"><b>'+x.n+'</b><span>'+x.d+'</span><em>'+(x.ok?"Didapat":"Belum")+'</em></li>';});
   $("badgeFeats").innerHTML=fh;
-  $("badgeSum").textContent=got+" dari 15 kota sudah dilewati, "+fg+" dari "+f.length+" lencana prestasi. Kota dihitung setelah pertanyaannya dijawab benar di permainan utama.";
-  openDlg("badgeDlg");
+  $("badgeSum").textContent=RT.name+": "+got+" dari 15 kota sudah dilewati. Semua jalur: "+allCities()+" dari "+ROUTES.length*15+" kota, "+fg+" dari "+f.length+" lencana prestasi. Kota dihitung setelah pertanyaannya dijawab benar di permainan utama.";
+  if(keep!==RT.id)useRoute(keep);
+  if(!$("badgeDlg").open)openDlg("badgeDlg");
 }
 
 /* ---------- daily challenge: same five questions for everyone on the same date ---------- */
@@ -149,12 +154,12 @@ function startDuel(a,b){
 function drLoad(){
   var q=D.qs[D.i],n=D.qs.length,duel=D.kind==="duel";
   D.opts=shuffle(q.o.map(function(t,k){return {text:t,correct:k===0};}));D.phase="ask";D.sel=-1;
-  $("drKind").textContent=D.kind==="cat"?"Latihan "+D.cat:DR_NAME[D.kind];
+  $("drKind").textContent=D.kind==="cat"?"Latihan "+D.cat:D.kind==="season"?"Edisi "+D.ev.name:DR_NAME[D.kind];
   if(duel){var r=Math.floor(D.i/2)+1,pl=D.players[D.i%2];$("drCount").textContent="Giliran "+pl.name;$("drScoreL").textContent="Babak "+r+" dari 5";$("drScore").textContent=r+" poin";}
   else{$("drCount").textContent="Soal "+(D.i+1)+" dari "+n;$("drScoreL").textContent="Benar";$("drScore").textContent=D.score;}
   $("duelBar").hidden=!duel;
   if(duel)$("duelBar").innerHTML=D.players.map(function(p,k){return '<div class="pl'+(k===D.i%2?" now":"")+'"><span>'+esc(p.name)+'</span><b>'+p.score+'</b></div>';}).join("");
-  catChip($("drCat"),q.c,", tingkat "+q.t);
+  catChip($("drCat"),q.c,", tingkat "+q.t);qPhoto("dr",q);
   $("drText").textContent=q.q;markSeen(q);
   var box=$("drOpts");box.innerHTML="";
   D.opts.forEach(function(o,k){
@@ -228,13 +233,19 @@ function drFinish(){
     title=a.score===b.score?"Seri, "+a.score+" lawan "+b.score+".":(a.score>b.score?a.name:b.name)+" menang, "+Math.max(a.score,b.score)+" lawan "+Math.min(a.score,b.score)+".";
     sum='<div class="duelbar">'+D.players.map(function(p){return '<div class="pl"><span>'+esc(p.name)+'</span><b>'+p.score+'</b><small>'+p.right+' dari 5 benar</small></div>';}).join("")+'</div><p class="note">Babak 1 bernilai 1 poin, babak 5 bernilai 5 poin.</p>';
     share=true;
+  }else if(K==="season"){
+    var sk=D.ev.id+":"+new Date().getFullYear(),sm=store.get("season",{}),prev=sm[sk]||0;
+    if(n>=D.qs.length&&right>prev){sm[sk]=right;store.set("season",sm);}
+    title="Benar "+right+" dari "+n+" di edisi "+D.ev.name+".";
+    sum='<div class="sq" role="img" aria-label="'+right+' benar dari '+n+'">'+squares(res)+'</div><p>Skor terbaikmu tahun ini: <b>'+Math.max(prev,n>=D.qs.length?right:0)+'</b> dari '+D.qs.length+'</p><p class="note">Edisi ini tersedia sampai '+mdLong(D.ev.to)+'.</p>';
+    share=true;
   }else{
     var left=wrongCount();
     title="Benar "+right+" dari "+n+".";
     sum='<div class="sq" role="img" aria-label="'+right+' benar dari '+n+'">'+squares(res)+'</div>'+(K==="wrong"?'<p>Sisa di daftar soal salah: <b>'+left+'</b></p>':'<p>Kategori '+esc(D.cat)+'. Hasilnya masuk ke rapor.</p>');
     again=K==="cat"||left>0;
   }
-  $("drEndKind").textContent=K==="cat"?"Latihan "+D.cat:DR_NAME[K]+(K==="daily"?", "+dateLong(D.key):"");
+  $("drEndKind").textContent=K==="cat"?"Latihan "+D.cat:K==="season"?"Edisi "+D.ev.name:DR_NAME[K]+(K==="daily"?", "+dateLong(D.key):"");
   $("drEndTitle").textContent=title;$("drSum").innerHTML=sum;
   $("drShare").hidden=!share;$("drAgain").hidden=!again;$("drAgain").textContent=K==="duel"?"Duel ulang":K==="wrong"?"Ulang lagi":"Main lagi";
   var r='<h2>Pembahasan</h2>';
@@ -250,14 +261,69 @@ function drFinish(){
 }
 function drShareText(){
   if(D.kind==="daily"){var dl=dailyStore();return "Tantangan Harian Puncak Nusantara, "+dateLong(D.key)+": "+D.score+" dari 5\n"+D.res.map(function(r){return r.ok?"🟩":"🟥";}).join("")+"\nRuntunan "+dailyStreak(dl)+" hari. Coba soal yang sama: "+GAME_URL;}
+  if(D.kind==="season")return "Edisi "+D.ev.name+" Puncak Nusantara: "+D.score+" dari "+D.qs.length+"\n"+D.res.map(function(r){return r.ok?"🟩":"🟥";}).join("")+"\nCoba juga: "+GAME_URL;
   var a=D.players[0],b=D.players[1];
   return "Duel Puncak Nusantara: "+a.name+" "+a.score+", "+b.name+" "+b.score+". Tantang temanmu: "+GAME_URL;
 }
 function drAgain(){
   if(D.kind==="duel")startDuel(D.players[0].name,D.players[1].name);
   else if(D.kind==="cat")startCat(D.cat);
+  else if(D.kind==="season")startSeason();
   else startWrong();
 }
+
+/* ---------- seasonal editions: a 10-question pack that appears around a national day ---------- */
+var SEASON=JSON.parse(document.getElementById("season").textContent);
+SEASON.forEach(function(ev){ev.qs.forEach(function(q){q.id="s"+hid(q.q+"|"+q.o[0]);});});
+function mdToday(){var d=new Date();return String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function mdLong(md){var p=md.split("-");return new Date(2000,+p[0]-1,+p[1]).toLocaleDateString("id-ID",{day:"numeric",month:"long"});}
+function seasonNow(){var md=mdToday();return SEASON.filter(function(e){return e.from<=md&&md<=e.to;})[0]||null;}
+function seasonNext(){var md=mdToday(),s=SEASON.slice().sort(function(a,b){return a.from<b.from?-1:1;});return s.filter(function(e){return e.from>md;})[0]||s[0];}
+function seasonTeaser(){
+  var ev=seasonNow(),card=$("seasonCard"),nx=seasonNext();
+  if(ev){
+    var best=store.get("season",{})[ev.id+":"+new Date().getFullYear()];
+    card.style.setProperty("--h",ev.h);card.classList.remove("off");
+    $("seasonName").textContent="Edisi "+ev.name;
+    $("seasonText").textContent=ev.blurb+" Tersedia sampai "+mdLong(ev.to)+"."+(best!=null?" Skor terbaikmu: "+best+" dari "+ev.qs.length+".":"");
+    $("seasonBtn").hidden=false;$("seasonBtn").textContent=best!=null?"Main lagi":"Main edisi ini";
+  }else{
+    card.style.setProperty("--h",nx.h);card.classList.add("off");
+    $("seasonName").textContent="Edisi musiman";
+    $("seasonText").textContent="Paket 10 soal khusus muncul otomatis menjelang hari besar nasional. Edisi berikutnya: "+nx.name+", mulai "+mdLong(nx.from)+".";
+    $("seasonBtn").hidden=true;
+  }
+}
+function startSeason(){
+  var ev=seasonNow();if(!ev)return;
+  D={kind:"season",ev:ev,qs:ev.qs.slice().sort(function(a,b){return a.t-b.t;}),i:0,res:[],score:0};
+  show("drill");drLoad();
+}
+
+/* ---------- route picker: three journeys, same questions and prizes ---------- */
+function routeUI(){
+  var box=$("routePick");
+  if(!box.dataset.built){
+    box.dataset.built="1";
+    box.insertAdjacentHTML("beforeend",ROUTES.map(function(r){var u=IMGS[r.img[14]]||"";return '<div class="rt"><input type="radio" name="route" id="rt-'+r.id+'" value="'+r.id+'"><label for="rt-'+r.id+'">'+(u?'<img src="'+u+'" alt="" loading="lazy">':'')+'<b>'+esc(r.name)+'</b><small>'+esc(r.sub)+'</small></label></div>';}).join(""));
+    [].forEach.call(box.querySelectorAll("input"),function(i){i.addEventListener("change",function(){store.set("route",i.value);useRoute(i.value);routeUI();warmRoute();});});
+  }
+  var on=$("rt-"+RT.id);if(on)on.checked=true;
+  var p=function(n){return place(n);};
+  $("startTitle").textContent="Dari "+(RT.id==="nusantara"?"Titik Nol Sabang":p(1))+" sampai "+p(15);
+  [1,5,10,15].forEach(function(n,k){var s=$("hs"+k);if(s)s.textContent=p(n);var m=$("rm"+k);if(m)m.textContent=p(n);});
+  $("routeMini").setAttribute("aria-label","Rute: "+p(1)+", "+p(5)+", "+p(10)+", "+p(15));
+  if(IMG[14]){$("heroImg").src=IMG[14];}
+  var hc=CRED[14];$("heroCr").textContent=hc?"Foto: "+hc.cap:"";
+  $("ruleSafe").textContent=p(5)+" dan "+p(10)+". Salah jawab, kamu pulang membawa hadiah pos aman terakhir.";
+  $("ruleHelp").textContent="50:50, Tanya Penonton, Tanya Kawan. Ganti Soal setelah "+p(5)+", Dua Kali Jawab setelah "+p(10)+".";
+  $("ruleTime").textContent="30 detik sampai "+p(5)+", 45 detik sampai "+p(10)+", lalu tanpa batas.";
+  $("startBtn").textContent="Berangkat dari "+p(1);$("ffGo").textContent="Berangkat dari "+p(1);
+  $("lockSw").textContent="setelah "+p(5);$("lockDd").textContent="setelah "+p(10);
+  $("tripA").textContent=p(1);$("tripB").textContent=p(15);
+}
+/* online, fetch the route's photos once so the service worker keeps them for offline play */
+function warmRoute(){if(!navigator.onLine)return;RT.img.forEach(function(n){if(IMGS[n]&&IMGS[n].indexOf("data:")!==0){var i=new Image();i.src=IMGS[n];}});}
 
 /* ---------- start-screen teasers ---------- */
 function moreTeasers(){
@@ -267,8 +333,9 @@ function moreTeasers(){
   var n=wrongCount();
   $("wrongText").textContent=n?n+" soal pernah kamu jawab salah. Jawab benar sekali, soal itu keluar dari daftar.":"Belum ada soal salah. Soal yang kamu jawab salah di mode mana pun akan dikumpulkan di sini.";
   $("wrongBtn").disabled=!n;$("wrongBtn").textContent=n?"Ulang soal salah ("+Math.min(n,10)+" soal)":"Ulang soal salah";
-  var c=store.get("cities",{}),got=Object.keys(c).length,fg=feats().filter(function(x){return x.ok;}).length;
-  $("badgeText").textContent=got||fg?got+" dari 15 kota sudah dilewati, "+fg+" lencana prestasi.":"Satu lencana untuk tiap kota yang berhasil kamu lewati, ditambah lencana prestasi.";
+  var got=allCities(),fg=feats().filter(function(x){return x.ok;}).length;
+  $("badgeText").textContent=got||fg?got+" dari "+ROUTES.length*15+" kota di "+ROUTES.length+" jalur sudah dilewati, "+fg+" lencana prestasi.":"Satu lencana untuk tiap kota yang berhasil kamu lewati di setiap jalur, ditambah lencana prestasi.";
+  seasonTeaser();
 }
 
 /* ---------- rapor additions: practice the weakest category, daily stats, exam trend ---------- */
@@ -314,12 +381,12 @@ function applySettings(){
 function syncSettingsForm(){
   [].forEach.call(document.querySelectorAll('input[name="sSize"]'),function(i){i.checked=+i.value===SET.size;});
   [].forEach.call(document.querySelectorAll('input[name="sTheme"]'),function(i){i.checked=i.value===SET.theme;});
-  $("sRelax").checked=SET.relax;$("sCalm").checked=SET.calm;$("sSfx").checked=SET.sfx;$("sTick").checked=SET.tick;$("sDrone").checked=SET.drone;$("sVib").checked=SET.vib;
+  $("sRelax").checked=SET.relax;$("sCalm").checked=SET.calm;$("sAdapt").checked=SET.adapt;$("sSfx").checked=SET.sfx;$("sTick").checked=SET.tick;$("sDrone").checked=SET.drone;$("sVib").checked=SET.vib;
 }
 function saveSettings(){
   var sz=document.querySelector('input[name="sSize"]:checked'),th=document.querySelector('input[name="sTheme"]:checked');
   SET.size=sz?+sz.value:0;SET.theme=th?th.value:"auto";
-  SET.relax=$("sRelax").checked;SET.calm=$("sCalm").checked;SET.sfx=$("sSfx").checked;SET.tick=$("sTick").checked;SET.drone=$("sDrone").checked;SET.vib=$("sVib").checked;
+  SET.relax=$("sRelax").checked;SET.calm=$("sCalm").checked;SET.adapt=$("sAdapt").checked;SET.sfx=$("sSfx").checked;SET.tick=$("sTick").checked;SET.drone=$("sDrone").checked;SET.vib=$("sVib").checked;
   store.set("set",SET);applySettings();
   if(!SET.drone)stopDrone();else if(S&&!$("game").hidden&&(S.phase==="answering"||S.phase==="confirm"))startDrone(S.level);
 }
@@ -336,8 +403,9 @@ function watchUpdate(reg){
 
 /* ---------- wiring ---------- */
 function wireMore(){
-  if(IMG[14]){$("heroImg").src=IMG[14];}
-  if(IMG[10]){$("dailyImg").src=IMG[10];}
+  if(IMGS.c11){$("dailyImg").src=IMGS.c11;}
+  routeUI();
+  $("seasonBtn").addEventListener("click",startSeason);
   $("creditBtn").addEventListener("click",openCredits);
   [].forEach.call(document.querySelectorAll(".photo-cr"),function(b){b.addEventListener("click",openCredits);});
   $("dailyBtn").addEventListener("click",startDaily);

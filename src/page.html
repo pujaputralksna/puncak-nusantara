@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Puncak Nusantara</title>
 <!--PWA-->
-<meta name="description" content="Kuis 15 pertanyaan tentang sejarah, budaya, ekonomi, politik, dan segala hal tentang Indonesia. Berangkat dari Titik Nol Sabang, singgah di 15 kota, sampai Puncak Jaya.">
-<meta name="claude:search" content="Puncak Nusantara, kuis Indonesia, permainan kuis sejarah Indonesia, trivia Nusantara, Sabang sampai Puncak Jaya, tangga hadiah, 50:50, tanya penonton, tanya kawan, jari tercepat, latihan ujian, wawasan kebangsaan, soal nalar, rapor belajar. Kuis bergaya papan permainan berwarna cerah dengan foto asli 15 kota, tantangan harian, duel dua pemain, dan peta lencana.">
+<meta name="description" content="Kuis 15 pertanyaan tentang sejarah, budaya, ekonomi, politik, dan segala hal tentang Indonesia. Pilih rutenya: Sabang sampai Puncak Jaya, Jalur Rempah, atau Lintas Sumatra, singgah di 15 kota.">
+<meta name="claude:search" content="Puncak Nusantara, kuis Indonesia, permainan kuis sejarah Indonesia, trivia Nusantara, Sabang sampai Puncak Jaya, tangga hadiah, 50:50, tanya penonton, tanya kawan, jari tercepat, latihan ujian, wawasan kebangsaan, soal nalar, rapor belajar. Kuis bergaya papan permainan berwarna cerah dengan foto asli kota di tiga jalur perjalanan, edisi musiman, tantangan harian, duel dua pemain, dan peta lencana.">
 <style>
 /*STYLE*/
 </style>
@@ -38,14 +38,14 @@
             <div class="hero-in">
               <h1 id="startTitle">Dari Titik Nol Sabang sampai Puncak Jaya</h1>
               <p class="lede">Satu pertanyaan di tiap kota. Jawab benar untuk lanjut ke timur. Makin jauh, makin sulit, makin besar hadiahnya.</p>
-              <div class="hero-stops" aria-hidden="true"><span>Sabang</span><i></i><span>Jakarta</span><i></i><span>Makassar</span><i></i><span>Puncak Jaya</span></div>
+              <div class="hero-stops" aria-hidden="true"><span id="hs0">Sabang</span><i></i><span id="hs1">Jakarta</span><i></i><span id="hs2">Makassar</span><i></i><span id="hs3">Puncak Jaya</span></div>
             </div>
-            <button class="photo-cr" type="button" data-credit="15" aria-label="Kredit foto">Foto: Lorentz, Papua</button>
+            <button class="photo-cr" type="button" id="heroCr" aria-label="Kredit foto"></button>
           </div>
           <ul class="rules">
-            <li class="r1"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z"/></svg></span><b>Pos aman</b><span>Jakarta dan Makassar. Salah jawab, kamu pulang membawa hadiah pos aman terakhir.</span></li>
-            <li class="r2"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 16 0v5a3 3 0 0 1-3 3h-1v-7h3M4 13h3v7H6a2 2 0 0 1-2-2Z"/></svg></span><b>Bantuan</b><span>50:50, Tanya Penonton, Tanya Kawan. Ganti Soal setelah Jakarta, Dua Kali Jawab setelah Makassar.</span></li>
-            <li class="r3"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>Waktu</b><span>30 detik sampai Jakarta, 45 detik sampai Makassar, lalu tanpa batas.</span></li>
+            <li class="r1"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z"/></svg></span><b>Pos aman</b><span id="ruleSafe">Jakarta dan Makassar. Salah jawab, kamu pulang membawa hadiah pos aman terakhir.</span></li>
+            <li class="r2"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 16 0v5a3 3 0 0 1-3 3h-1v-7h3M4 13h3v7H6a2 2 0 0 1-2-2Z"/></svg></span><b>Bantuan</b><span id="ruleHelp">50:50, Tanya Penonton, Tanya Kawan. Ganti Soal setelah Jakarta, Dua Kali Jawab setelah Makassar.</span></li>
+            <li class="r3"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>Waktu</b><span id="ruleTime">30 detik sampai Jakarta, 45 detik sampai Makassar, lalu tanpa batas.</span></li>
             <li class="r4"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 16l4-4-4-4M14 12H3"/></svg></span><b>Turun</b><span>Boleh berhenti di mana saja dan membawa hadiah kota terakhir.</span></li>
           </ul>
           <div class="records" id="stats"></div>
@@ -54,7 +54,8 @@
         <form class="ticket" id="ticket" aria-labelledby="ticketTitle">
           <div class="ticket-head"><strong id="ticketTitle">Karcis perjalanan</strong><span id="ticketNo"></span></div>
           <div class="ticket-body">
-            <div class="route-mini" aria-label="Rute: Sabang, Jakarta, Makassar, Puncak Jaya"><span>Sabang</span><i></i><span>Jakarta</span><i></i><span>Makassar</span><i></i><span>Puncak Jaya</span></div>
+            <div class="route-mini" id="routeMini" aria-label="Rute"><span id="rm0">Sabang</span><i></i><span id="rm1">Jakarta</span><i></i><span id="rm2">Makassar</span><i></i><span id="rm3">Puncak Jaya</span></div>
+            <fieldset class="routes" id="routePick"><legend>Rute perjalanan</legend></fieldset>
             <div class="field">
               <label for="pName">Nama penumpang</label>
               <input id="pName" maxlength="24" autocomplete="nickname" placeholder="Pendaki">
@@ -81,6 +82,11 @@
           <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>Tantangan Harian</h2>
           <p id="dailyText">Lima soal yang sama untuk semua pemain hari ini, dari mudah sampai sulit. Main tiap hari untuk menjaga runtunan.</p>
           <button class="btn primary" id="dailyBtn" type="button">Main tantangan hari ini</button>
+        </div>
+        <div class="xcard season" id="seasonCard">
+          <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span id="seasonName">Edisi musiman</span></h2>
+          <p id="seasonText">Paket soal khusus muncul otomatis menjelang hari besar nasional.</p>
+          <button class="btn" id="seasonBtn" type="button" hidden>Main edisi ini</button>
         </div>
         <div class="xcard c-jambu">
           <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg></span>Ulang Soal Salah</h2>
@@ -125,7 +131,8 @@
         <div class="exbar" id="exBar" aria-hidden="true"></div>
         <div class="qcard">
           <div class="kawung" aria-hidden="true"></div>
-          <div class="q-in">
+          <figure class="qphoto" id="exFig" hidden><img id="exImg" alt="" width="640" height="360"><button class="photo-cr" type="button" id="exCr" aria-label="Kredit foto"></button></figure>
+            <div class="q-in">
             <span class="label" id="exCat">Wawasan</span>
             <h2 class="qtext" id="exText" tabindex="-1"></h2>
           </div>
@@ -216,8 +223,8 @@
             <button class="coupon" id="lFifty" type="button"><span class="glyph" aria-hidden="true">50:50</span><span class="lbl">Buang dua</span></button>
             <button class="coupon" id="lPoll" type="button"><span class="glyph" aria-hidden="true"><svg width="24" height="20" viewBox="0 0 24 20"><path d="M1 20V11h5v9Zm8.5 0V2h5v18ZM18 20v-6h5v6Z" fill="currentColor"/></svg></span><span class="lbl">Tanya Penonton</span></button>
             <button class="coupon" id="lFriend" type="button" aria-haspopup="dialog"><span class="glyph" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6.6 2.5 9.9 2l1.6 5-2.4 1.7a12 12 0 0 0 6.2 6.2l1.7-2.4 5 1.6-.5 3.3A3 3 0 0 1 18.6 20 16.6 16.6 0 0 1 4 5.4a3 3 0 0 1 2.6-2.9Z" fill="currentColor"/></svg></span><span class="lbl">Tanya Kawan</span></button>
-            <button class="coupon" id="lSwitch" type="button"><span class="glyph" aria-hidden="true">⇄</span><span class="lbl">Ganti Soal</span><small class="lock">setelah Jakarta</small></button>
-            <button class="coupon" id="lDouble" type="button"><span class="glyph" aria-hidden="true">2×</span><span class="lbl">Dua Kali Jawab</span><small class="lock">setelah Makassar</small></button>
+            <button class="coupon" id="lSwitch" type="button"><span class="glyph" aria-hidden="true">⇄</span><span class="lbl">Ganti Soal</span><small class="lock" id="lockSw">setelah Jakarta</small></button>
+            <button class="coupon" id="lDouble" type="button"><span class="glyph" aria-hidden="true">2×</span><span class="lbl">Dua Kali Jawab</span><small class="lock" id="lockDd">setelah Makassar</small></button>
           </div>
 
           <div class="host">
@@ -229,6 +236,7 @@
 
           <div class="qcard">
             <div class="kawung" aria-hidden="true"></div>
+            <figure class="qphoto" id="qFig" hidden><img id="qImg" alt="" width="640" height="360"><button class="photo-cr" type="button" id="qCr" aria-label="Kredit foto"></button></figure>
             <div class="q-in">
               <span class="label" id="qCat">Sejarah</span>
               <h2 class="qtext" id="qText" tabindex="-1"></h2>
@@ -268,7 +276,8 @@
         <div class="duelbar" id="duelBar" hidden></div>
         <div class="qcard">
           <div class="kawung" aria-hidden="true"></div>
-          <div class="q-in">
+          <figure class="qphoto" id="drFig" hidden><img id="drImg" alt="" width="640" height="360"><button class="photo-cr" type="button" id="drCr" aria-label="Kredit foto"></button></figure>
+            <div class="q-in">
             <span class="label" id="drCat"></span>
             <h2 class="qtext" id="drText" tabindex="-1"></h2>
           </div>
@@ -310,7 +319,7 @@
         </div>
         <div>
           <div class="trip" id="trip" aria-hidden="true"></div>
-          <div class="trip-ends"><span>Sabang</span><span>Puncak Jaya</span></div>
+          <div class="trip-ends"><span id="tripA">Sabang</span><span id="tripB">Puncak Jaya</span></div>
         </div>
         <div class="cheque" role="group" aria-label="Cek hadiah">
           <div class="kawung" aria-hidden="true"></div>
@@ -416,6 +425,7 @@
 <dialog id="badgeDlg" aria-labelledby="badgeTitle" class="wide">
   <div class="dlg">
     <h2 id="badgeTitle" tabindex="-1" autofocus>Peta lencana</h2>
+    <div class="row" id="badgeTabs" role="group" aria-label="Pilih jalur"></div>
     <p id="badgeSum"></p>
     <div id="badgeMap"></div>
     <ol class="cities" id="badgeCities"></ol>
@@ -445,6 +455,7 @@
     <fieldset class="seg"><legend>Permainan</legend>
       <label class="check"><input type="checkbox" id="sRelax"> Tanpa batas waktu di semua persinggahan dan duel</label>
       <label class="check"><input type="checkbox" id="sCalm"> Kurangi animasi</label>
+      <label class="check"><input type="checkbox" id="sAdapt"> Tingkat soal menyesuaikan kemampuan (kategori yang sering benar dinaikkan, yang sering salah diturunkan)</label>
     </fieldset>
     <fieldset class="seg"><legend>Suara dan getar</legend>
       <label class="check"><input type="checkbox" id="sSfx"> Efek suara (benar, salah, bantuan)</label>
@@ -474,6 +485,12 @@
 </script>
 <script type="application/json" id="ffbank">
 /*FFBANK*/
+</script>
+<script type="application/json" id="routes">
+/*ROUTES*/
+</script>
+<script type="application/json" id="season">
+/*SEASON*/
 </script>
 <script type="application/json" id="credits">
 /*CREDITS*/

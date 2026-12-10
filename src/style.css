@@ -536,3 +536,34 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 /* start cards: fixed column counts so the grid closes without holes (daily and rapor take two cells) */
 @media (min-width:601px){.extras{grid-template-columns:repeat(2,minmax(0,1fr))}.extras .c-jingga{grid-column:span 2}}
 @media (min-width:1000px){.extras{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ---------- route picker, seasonal card, question photos ---------- */
+.routes{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.routes legend{font-family:var(--fd);font-weight:700;font-size:16px;padding:0;margin-bottom:8px}
+.rt{position:relative;min-width:0}
+.rt input{position:absolute;opacity:0;inset:0;margin:0}
+.rt label{display:grid;gap:2px;border:2px solid var(--rule);border-radius:14px;overflow:hidden;height:100%;padding-bottom:8px;background:var(--card)}
+.rt img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:4px}
+.rt b{font-family:var(--fd);font-size:15px;line-height:1.15;padding:0 10px}
+.rt small{font-size:12.5px;color:var(--muted);line-height:1.25;padding:0 10px}
+.rt input:checked + label{border-color:var(--line);background:var(--t-kunyit);box-shadow:0 3px 0 var(--shade)}
+.rt input:checked + label b::after{content:" ✓";color:var(--merah-text)}
+.rt input:focus-visible + label{outline:3px solid var(--kunyit);outline-offset:2px}
+.xcard.season{grid-column:span 2;background:hsl(var(--h,0) 90% 88%)}
+.xcard.season.off{background:var(--wash)}
+:root[data-theme="dark"] .xcard.season{background:hsl(var(--h,0) 45% 20%)}
+:root[data-theme="dark"] .xcard.season.off{background:var(--wash)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xcard.season{background:hsl(var(--h,0) 45% 20%)}:root:not([data-theme="light"]) .xcard.season.off{background:var(--wash)}}
+.xcard.season .btn{background:var(--merah);color:#fff;border-color:var(--shade)}
+.extras .c-jingga{grid-column:1/-1}
+.qphoto{position:relative;margin:0;border-bottom:2px solid var(--line);background:var(--wash)}
+.qphoto img{display:block;width:100%;aspect-ratio:16/9;max-height:260px;object-fit:cover}
+.credits .cr-h{list-style:none;margin:8px 0 0 -20px;font-family:var(--fd);font-weight:800;font-size:15px;color:var(--ink)}
+@media (max-width:600px){
+  .routes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .rt b{font-size:13.5px;padding:0 6px}
+  .rt small{display:none}
+  .xcard.season{grid-column:auto}
+  .extras .c-jingga{grid-column:auto}
+  .qphoto img{max-height:200px}
+}

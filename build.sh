@@ -10,16 +10,19 @@ b64=lambda f:base64.b64encode(open(f,'rb').read()).decode()
 fontD=b64('src/fonts/gabarito.woff2');fontB=b64('src/fonts/onest.woff2')
 # city photos: separate files on Pages (cached by the service worker), data URIs inside the single-file artifact
 import glob,shutil
-imgs=sorted(glob.glob('src/img/c*.webp'))
+imgs=sorted(glob.glob('src/img/*.webp'))
 os.makedirs('img',exist_ok=True)
 for f in imgs: shutil.copy(f,'img/'+os.path.basename(f))
-imgFiles=json.dumps(['img/'+os.path.basename(f) for f in imgs])
-imgData=json.dumps(['data:image/webp;base64,'+b64(f) for f in imgs])
+name=lambda f:os.path.basename(f)[:-5]
+imgFiles=json.dumps({name(f):'img/'+os.path.basename(f) for f in imgs})
+imgData=json.dumps({name(f):'data:image/webp;base64,'+b64(f) for f in imgs})
+# precached for offline: the default route and the question photos; other routes are cached when picked
+pre=[f for f in imgs if name(f)[0] in 'cq']
 t=open('src/page.html').read()
 nusa=urllib.parse.quote(' '.join(open('src/nusa.svg').read().split()),safe=' =:/').replace(' ','%20')
 js=open('src/app.js').read().replace('/*EXTRA*/',open('src/extra.js').read()+open('src/more.js').read())
 t=t.replace('/*STYLE*/',open('src/style.css').read().replace('/*FONT_D*/',fontD).replace('/*FONT_B*/',fontB).replace('/*NUSA*/',nusa))
-for k,f in (('BANK','bank'),('FFBANK','ffbank'),('SIKAP','sikap'),('CREDITS','credits')):
+for k,f in (('BANK','bank'),('FFBANK','ffbank'),('SIKAP','sikap'),('CREDITS','credits'),('ROUTES','routes'),('SEASON','season')):
     t=t.replace('/*'+k+'*/',open('src/'+f+'.json').read())
 t=t.replace('/*SCRIPT*/',js)
 os.makedirs('artifact',exist_ok=True)
@@ -44,6 +47,6 @@ json.dump({"name":"Puncak Nusantara","short_name":"Puncak","description":"Kuis I
   "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},
   open('manifest.webmanifest','w'),ensure_ascii=False,indent=1)
 ver=hashlib.sha1(page.encode()+b''.join(open(f,'rb').read() for f in imgs)).hexdigest()[:10]
-open('sw.js','w').write(open('src/sw.js').read().replace('__VER__',ver).replace('"__IMGS__"',', '.join('"img/%s"'%os.path.basename(f) for f in imgs)))
+open('sw.js','w').write(open('src/sw.js').read().replace('__VER__',ver).replace('"__IMGS__"',', '.join('"img/%s"'%os.path.basename(f) for f in pre)))
 print('built',len(page)//1024,'KB')
 PY

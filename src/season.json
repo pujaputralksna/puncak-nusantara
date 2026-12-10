@@ -1,0 +1,1050 @@
+[
+{
+"id": "kartini",
+"name": "Hari Kartini",
+"from": "04-14",
+"to": "04-24",
+"day": "21 April",
+"h": 330,
+"blurb": "Sepuluh soal tentang R.A. Kartini dan perempuan pelopor Nusantara.",
+"qs": [
+{
+"t": 1,
+"c": "Sejarah",
+"q": "R.A. Kartini lahir pada tanggal?",
+"o": [
+"21 April 1879",
+"2 Mei 1889",
+"22 Desember 1879",
+"17 Agustus 1879"
+],
+"f": "Tanggal lahirnya diperingati sebagai Hari Kartini."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Kartini wafat pada 1904 di kota?",
+"o": [
+"Rembang",
+"Jepara",
+"Semarang",
+"Kudus"
+],
+"f": "Ia wafat beberapa hari setelah melahirkan putranya, pada usia 25 tahun."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Suami Kartini menjabat sebagai bupati di?",
+"o": [
+"Rembang",
+"Jepara",
+"Demak",
+"Pati"
+],
+"f": "Suaminya adalah K.R.M. Adipati Ario Singgih Djojo Adhiningrat."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Surat-surat Kartini dihimpun dan diterbitkan di Belanda oleh?",
+"o": [
+"J.H. Abendanon",
+"Snouck Hurgronje",
+"Multatuli",
+"Van Deventer"
+],
+"f": "Buku itu berjudul Door Duisternis tot Licht."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Buku Door Duisternis tot Licht pertama kali terbit pada tahun?",
+"o": [
+"1911",
+"1904",
+"1922",
+"1938"
+],
+"f": "Judulnya kemudian dikenal sebagai Habis Gelap Terbitlah Terang."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Terjemahan Habis Gelap Terbitlah Terang tahun 1938 yang terkenal dikerjakan oleh?",
+"o": [
+"Armijn Pane",
+"Sutan Takdir Alisjahbana",
+"Abdul Muis",
+"Marah Roesli"
+],
+"f": "Terjemahan Armijn Pane disusun ulang dalam beberapa babak."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Kartini ditetapkan sebagai Pahlawan Kemerdekaan Nasional pada tahun?",
+"o": [
+"1964",
+"1945",
+"1959",
+"1971"
+],
+"f": "Penetapan itu dilakukan Presiden Soekarno."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Sekolah Kartini yang pertama didirikan Yayasan Kartini pada 1912 berada di kota?",
+"o": [
+"Semarang",
+"Jepara",
+"Batavia",
+"Surabaya"
+],
+"f": "Yayasan ini didirikan keluarga Van Deventer."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Laksamana perempuan dari Kesultanan Aceh yang melawan armada Cornelis de Houtman adalah?",
+"o": [
+"Malahayati",
+"Cut Nyak Dhien",
+"Cut Meutia",
+"Pocut Baren"
+],
+"f": "Malahayati memimpin pasukan Inong Balee, para janda prajurit."
+},
+{
+"t": 5,
+"c": "Sejarah",
+"q": "Maria Walanda Maramis mendirikan organisasi PIKAT pada 1917 untuk memajukan perempuan di?",
+"o": [
+"Minahasa",
+"Ambon",
+"Toraja",
+"Sangihe"
+],
+"f": "PIKAT adalah Percintaan Ibu Kepada Anak Temurunnya."
+}
+]
+},
+{
+"id": "pendidikan",
+"name": "Bulan Pendidikan dan Kebangkitan",
+"from": "05-01",
+"to": "05-20",
+"day": "2 dan 20 Mei",
+"h": 210,
+"blurb": "Dari Taman Siswa sampai Budi Utomo. Menyambut Hari Pendidikan dan Hari Kebangkitan Nasional.",
+"qs": [
+{
+"t": 1,
+"c": "Kebangsaan",
+"q": "Semboyan pendidikan tut wuri handayani artinya?",
+"o": [
+"Dari belakang memberi dorongan",
+"Di depan memberi teladan",
+"Di tengah membangun semangat",
+"Belajar sepanjang hayat"
+],
+"f": "Semboyan lengkapnya: ing ngarsa sung tuladha, ing madya mangun karsa, tut wuri handayani."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Nama asli Ki Hajar Dewantara adalah?",
+"o": [
+"Raden Mas Soewardi Soerjaningrat",
+"Raden Soetomo",
+"Mas Mansur",
+"Tjipto Mangoenkoesoemo"
+],
+"f": "Ia mengganti namanya pada 1922 agar lebih dekat dengan rakyat."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Perguruan Taman Siswa didirikan pada 1922 di kota?",
+"o": [
+"Yogyakarta",
+"Surakarta",
+"Bandung",
+"Batavia"
+],
+"f": "Taman Siswa membuka pendidikan bagi rakyat biasa."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Ki Hajar Dewantara menjadi menteri apa dalam kabinet pertama Republik?",
+"o": [
+"Menteri Pengajaran",
+"Menteri Penerangan",
+"Menteri Sosial",
+"Menteri Dalam Negeri"
+],
+"f": "Ia dijuluki Bapak Pendidikan Nasional."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Budi Utomo didirikan oleh para pelajar STOVIA yang dipelopori?",
+"o": [
+"Soetomo",
+"Ki Hajar Dewantara",
+"Douwes Dekker",
+"H.O.S. Tjokroaminoto"
+],
+"f": "Gagasan awalnya datang dari dr. Wahidin Sudirohusodo."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "STOVIA adalah sekolah untuk mendidik?",
+"o": [
+"Dokter",
+"Guru",
+"Insinyur",
+"Pegawai pamong praja"
+],
+"f": "Gedungnya kini menjadi Museum Kebangkitan Nasional."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Hari Kebangkitan Nasional pertama kali diperingati pada 1948 di kota?",
+"o": [
+"Yogyakarta",
+"Jakarta",
+"Bandung",
+"Surabaya"
+],
+"f": "Saat itu Yogyakarta menjadi ibu kota Republik."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Perguruan tinggi teknik pertama di Hindia Belanda yang dibuka pada 1920, tempat Soekarno belajar, berada di?",
+"o": [
+"Bandung",
+"Batavia",
+"Surabaya",
+"Delft"
+],
+"f": "Kini kampus itu bernama Institut Teknologi Bandung."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Universitas negeri pertama yang didirikan pemerintah Republik, pada 1949, adalah?",
+"o": [
+"Universitas Gadjah Mada",
+"Universitas Indonesia",
+"Institut Teknologi Bandung",
+"Universitas Airlangga"
+],
+"f": "UGM diresmikan pada 19 Desember 1949 di Yogyakarta."
+},
+{
+"t": 5,
+"c": "Sejarah",
+"q": "Dewi Sartika membuka sekolah perempuan pertamanya di halaman rumah bupati di kota?",
+"o": [
+"Bandung",
+"Garut",
+"Tasikmalaya",
+"Sumedang"
+],
+"f": "Sekolah itu dibuka pada 1904 dengan nama Sakola Istri."
+}
+]
+},
+{
+"id": "pancasila",
+"name": "Hari Lahir Pancasila",
+"from": "05-25",
+"to": "06-05",
+"day": "1 Juni",
+"h": 0,
+"blurb": "Sepuluh soal tentang lahirnya dasar negara.",
+"qs": [
+{
+"t": 1,
+"c": "Kebangsaan",
+"q": "Kata Pancasila berasal dari bahasa Sanskerta yang berarti?",
+"o": [
+"Lima dasar",
+"Lima bintang",
+"Lima pulau",
+"Lima raja"
+],
+"f": "Panca berarti lima dan sila berarti dasar atau asas."
+},
+{
+"t": 2,
+"c": "Kebangsaan",
+"q": "Hari Lahir Pancasila menjadi hari libur nasional sejak tahun?",
+"o": [
+"2017",
+"1945",
+"1998",
+"2010"
+],
+"f": "Penetapannya lewat Keputusan Presiden pada 2016."
+},
+{
+"t": 2,
+"c": "Kebangsaan",
+"q": "Garuda Pancasila menoleh ke arah?",
+"o": [
+"Kanan",
+"Kiri",
+"Depan",
+"Atas"
+],
+"f": "Arah kanan sering dimaknai sebagai arah kebaikan."
+},
+{
+"t": 3,
+"c": "Kebangsaan",
+"q": "Mata rantai pada lambang sila kedua berbentuk persegi dan bulat. Keduanya melambangkan?",
+"o": [
+"Laki-laki dan perempuan",
+"Darat dan laut",
+"Siang dan malam",
+"Raja dan rakyat"
+],
+"f": "Rantai yang tak terputus melambangkan hubungan antarmanusia."
+},
+{
+"t": 3,
+"c": "Kebangsaan",
+"q": "Panitia Sembilan yang merumuskan Piagam Jakarta diketuai oleh?",
+"o": [
+"Soekarno",
+"Mohammad Hatta",
+"Radjiman Wedyodiningrat",
+"Muhammad Yamin"
+],
+"f": "Piagam Jakarta ditandatangani pada 22 Juni 1945."
+},
+{
+"t": 4,
+"c": "Kebangsaan",
+"q": "Mana yang BUKAN anggota Panitia Sembilan?",
+"o": [
+"Soepomo",
+"A.A. Maramis",
+"Agus Salim",
+"Wahid Hasjim"
+],
+"f": "Soepomo menyampaikan gagasan negara integralistik dalam sidang BPUPKI."
+},
+{
+"t": 4,
+"c": "Kebangsaan",
+"q": "Satu-satunya anggota Panitia Sembilan yang beragama Kristen adalah?",
+"o": [
+"A.A. Maramis",
+"Ahmad Soebardjo",
+"Abikoesno Tjokrosoejoso",
+"Kahar Muzakkir"
+],
+"f": "Maramis kemudian menjadi menteri keuangan."
+},
+{
+"t": 3,
+"c": "Kebangsaan",
+"q": "Rumusan Pancasila yang berlaku sekarang disahkan oleh PPKI pada tanggal?",
+"o": [
+"18 Agustus 1945",
+"1 Juni 1945",
+"22 Juni 1945",
+"17 Agustus 1945"
+],
+"f": "Rumusan itu tercantum dalam Pembukaan UUD 1945."
+},
+{
+"t": 5,
+"c": "Kebangsaan",
+"q": "Pidato Soekarno pada 1 Juni 1945 kemudian dibukukan dengan judul?",
+"o": [
+"Lahirnja Pantja Sila",
+"Indonesia Menggugat",
+"Di Bawah Bendera Revolusi",
+"Mentjapai Indonesia Merdeka"
+],
+"f": "Buku itu pertama kali terbit pada 1947."
+},
+{
+"t": 4,
+"c": "Kebangsaan",
+"q": "Badan yang dibentuk pada 2018 untuk membina ideologi Pancasila disingkat?",
+"o": [
+"BPIP",
+"BP7",
+"BPUPKI",
+"Lemhannas"
+],
+"f": "Pada masa Orde Baru ada lembaga serupa bernama BP7."
+}
+]
+},
+{
+"id": "agustusan",
+"name": "Agustusan",
+"from": "08-01",
+"to": "08-31",
+"day": "17 Agustus",
+"h": 355,
+"blurb": "Sepuluh soal tentang proklamasi dan tradisi tujuh belasan.",
+"qs": [
+{
+"t": 1,
+"c": "Budaya",
+"q": "Lomba tujuh belasan memanjat batang licin untuk mengambil hadiah di puncaknya disebut?",
+"o": [
+"Panjat pinang",
+"Balap karung",
+"Tarik tambang",
+"Gebuk bantal"
+],
+"f": "Batangnya dilumuri pelumas agar sulit dipanjat."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Proklamasi kemerdekaan dibacakan sekitar pukul?",
+"o": [
+"10.00 pagi",
+"07.00 pagi",
+"12.00 siang",
+"16.00 sore"
+],
+"f": "Pembacaan berlangsung di halaman rumah Jalan Pegangsaan Timur 56."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Hari proklamasi 17 Agustus 1945 bertepatan dengan bulan?",
+"o": [
+"Ramadan",
+"Syawal",
+"Muharam",
+"Zulhijah"
+],
+"f": "Tanggal itu jatuh pada 9 Ramadan 1364 Hijriah."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Konsep naskah proklamasi tulisan tangan Soekarno yang sempat dibuang diselamatkan oleh wartawan?",
+"o": [
+"B.M. Diah",
+"Adam Malik",
+"Sayuti Melik",
+"Mochtar Lubis"
+],
+"f": "Naskah itu baru diserahkan kepada negara pada 1992."
+},
+{
+"t": 3,
+"c": "Kenegaraan",
+"q": "Pencetus pasukan pengibar bendera yang kini disebut Paskibraka adalah?",
+"o": [
+"Husein Mutahar",
+"Latief Hendraningrat",
+"Suhud",
+"Sudirman"
+],
+"f": "Mutahar juga menciptakan lagu Hari Merdeka dan Syukur."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Tempat pembacaan proklamasi di Jalan Pegangsaan Timur 56 kini ditandai dengan?",
+"o": [
+"Tugu Proklamasi",
+"Monas",
+"Gedung Joang",
+"Museum Fatahillah"
+],
+"f": "Rumah aslinya dibongkar pada 1960-an."
+},
+{
+"t": 2,
+"c": "Kenegaraan",
+"q": "Sejak 2015, presiden menyampaikan pidato kenegaraan menjelang Hari Kemerdekaan dalam acara?",
+"o": [
+"Sidang tahunan MPR",
+"Rapat paripurna DPRD",
+"Upacara di Monas",
+"Kongres pemuda"
+],
+"f": "Sidang itu digelar setiap 16 Agustus."
+},
+{
+"t": 4,
+"c": "Kenegaraan",
+"q": "Upacara peringatan Hari Kemerdekaan pertama kali digelar di Ibu Kota Nusantara pada tahun?",
+"o": [
+"2024",
+"2022",
+"2023",
+"2025"
+],
+"f": "Upacara itu diselenggarakan di Istana Garuda, Kalimantan Timur."
+},
+{
+"t": 2,
+"c": "Kenegaraan",
+"q": "Peringatan Hari Kemerdekaan pada 2025 adalah peringatan yang ke?",
+"o": [
+"80",
+"75",
+"79",
+"81"
+],
+"f": "Dihitung dari tahun 1945."
+},
+{
+"t": 5,
+"c": "Sejarah",
+"q": "Pengibar Bendera Pusaka pada 17 Agustus 1945, selain Suhud, adalah?",
+"o": [
+"Latief Hendraningrat",
+"Husein Mutahar",
+"Sukarni",
+"Chaerul Saleh"
+],
+"f": "Fatmawati yang menjahit benderanya ikut hadir di upacara itu."
+}
+]
+},
+{
+"id": "batik",
+"name": "Hari Batik",
+"from": "09-25",
+"to": "10-05",
+"day": "2 Oktober",
+"h": 25,
+"blurb": "Sepuluh soal tentang batik, dari canting sampai motif keraton.",
+"qs": [
+{
+"t": 1,
+"c": "Budaya",
+"q": "Alat kecil berujung tembaga untuk menorehkan lilin pada batik tulis disebut?",
+"o": [
+"Canting",
+"Cap",
+"Gawangan",
+"Wajan"
+],
+"f": "Gawangan adalah tempat membentangkan kain saat dibatik."
+},
+{
+"t": 1,
+"c": "Budaya",
+"q": "Bahan penutup kain pada proses membatik, yang dibuat dari lilin, disebut?",
+"o": [
+"Malam",
+"Getah",
+"Kanji",
+"Pewarna"
+],
+"f": "Bagian yang tertutup malam tidak terkena pewarna."
+},
+{
+"t": 2,
+"c": "Budaya",
+"q": "Batik yang dibuat dengan stempel tembaga disebut batik?",
+"o": [
+"Cap",
+"Tulis",
+"Printing",
+"Lukis"
+],
+"f": "Batik cap jauh lebih cepat dibuat daripada batik tulis."
+},
+{
+"t": 2,
+"c": "Budaya",
+"q": "Motif batik mega mendung yang menyerupai awan berasal dari?",
+"o": [
+"Cirebon",
+"Pekalongan",
+"Solo",
+"Lasem"
+],
+"f": "Motif ini dipengaruhi seni Tionghoa."
+},
+{
+"t": 2,
+"c": "Budaya",
+"q": "Kota yang dijuluki Kota Batik dan memiliki Museum Batik adalah?",
+"o": [
+"Pekalongan",
+"Cirebon",
+"Lasem",
+"Garut"
+],
+"f": "Pekalongan masuk jejaring Kota Kreatif UNESCO pada 2014."
+},
+{
+"t": 3,
+"c": "Budaya",
+"q": "Batik sogan yang didominasi warna cokelat khas dari daerah?",
+"o": [
+"Solo dan Yogyakarta",
+"Madura",
+"Cirebon",
+"Pekalongan"
+],
+"f": "Warna sogan berasal dari kulit kayu pohon soga."
+},
+{
+"t": 3,
+"c": "Budaya",
+"q": "Batik Lasem terkenal dengan warna merah darah ayam yang disebut?",
+"o": [
+"Abang getih pitik",
+"Merah bata",
+"Merah sogan",
+"Abang Cirebon"
+],
+"f": "Batik Lasem banyak dipengaruhi budaya Tionghoa."
+},
+{
+"t": 3,
+"c": "Budaya",
+"q": "Motif parang dulu hanya boleh dipakai kalangan?",
+"o": [
+"Keraton",
+"Petani",
+"Pedagang",
+"Prajurit"
+],
+"f": "Ada beberapa motif larangan yang dikhususkan bagi raja dan keluarganya."
+},
+{
+"t": 4,
+"c": "Budaya",
+"q": "Motif kawung, salah satu motif batik tertua, diyakini terinspirasi dari bentuk?",
+"o": [
+"Buah aren",
+"Bunga teratai",
+"Daun sirih",
+"Sisik ikan"
+],
+"f": "Empat bulatan lonjong yang tersusun menyerupai irisan buah aren."
+},
+{
+"t": 4,
+"c": "Budaya",
+"q": "Desa sentra batik terkenal di Kabupaten Cirebon adalah?",
+"o": [
+"Trusmi",
+"Laweyan",
+"Kauman",
+"Giriloyo"
+],
+"f": "Laweyan di Solo dan Giriloyo di Bantul juga terkenal sebagai kampung batik."
+}
+]
+},
+{
+"id": "sumpah",
+"name": "Sumpah Pemuda",
+"from": "10-20",
+"to": "10-31",
+"day": "28 Oktober",
+"h": 45,
+"blurb": "Sepuluh soal menyambut Hari Sumpah Pemuda dan Bulan Bahasa.",
+"qs": [
+{
+"t": 1,
+"c": "Sejarah",
+"q": "Kongres Pemuda II yang melahirkan Sumpah Pemuda berlangsung pada tanggal?",
+"o": [
+"27 sampai 28 Oktober 1928",
+"1 sampai 2 Juni 1945",
+"20 sampai 21 Mei 1908",
+"22 sampai 25 Desember 1928"
+],
+"f": "Ikrar dibacakan pada hari kedua, 28 Oktober 1928."
+},
+{
+"t": 1,
+"c": "Sejarah",
+"q": "Isi Sumpah Pemuda menyatakan satu tanah air, satu bangsa, dan?",
+"o": [
+"Menjunjung bahasa persatuan",
+"Satu agama",
+"Satu suku",
+"Satu pemerintahan"
+],
+"f": "Butir ketiga bukan mengaku berbahasa satu, tetapi menjunjung bahasa persatuan."
+},
+{
+"t": 2,
+"c": "Seni",
+"q": "Lagu Indonesia Raya pertama kali diperdengarkan di Kongres Pemuda II dengan alat musik?",
+"o": [
+"Biola",
+"Piano",
+"Gitar",
+"Angklung"
+],
+"f": "W.R. Supratman memainkannya tanpa syair agar tidak dibubarkan polisi kolonial."
+},
+{
+"t": 2,
+"c": "Kebangsaan",
+"q": "Setiap bulan Oktober diperingati sebagai Bulan?",
+"o": [
+"Bahasa",
+"Pendidikan",
+"Budaya",
+"Kebangkitan"
+],
+"f": "Bulan Bahasa dikaitkan dengan ikrar menjunjung bahasa persatuan."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Kongres Pemuda I pada 1926 dipimpin oleh?",
+"o": [
+"Mohammad Tabrani",
+"Soegondo Djojopoespito",
+"Muhammad Yamin",
+"Amir Sjarifuddin"
+],
+"f": "Soegondo memimpin Kongres Pemuda II."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Organisasi pemuda yang menyelenggarakan Kongres Pemuda II adalah?",
+"o": [
+"Perhimpunan Pelajar-Pelajar Indonesia",
+"Budi Utomo",
+"Perhimpunan Indonesia",
+"Sarekat Islam"
+],
+"f": "PPPI beranggotakan pelajar dari berbagai daerah."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Organisasi pemuda dari Sumatra yang ikut Kongres Pemuda II bernama?",
+"o": [
+"Jong Sumatranen Bond",
+"Jong Java",
+"Jong Celebes",
+"Pemuda Kaum Betawi"
+],
+"f": "Mohammad Hatta pernah aktif di organisasi ini."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Mana yang BUKAN organisasi peserta Kongres Pemuda II?",
+"o": [
+"Indische Partij",
+"Jong Java",
+"Jong Ambon",
+"Jong Bataks Bond"
+],
+"f": "Indische Partij sudah dibubarkan pemerintah kolonial pada 1913."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Gedung di Jalan Kramat Raya 106 tempat sidang terakhir Kongres Pemuda II adalah milik?",
+"o": [
+"Sie Kong Liong",
+"Soegondo Djojopoespito",
+"Mohammad Husni Thamrin",
+"Pemerintah kolonial"
+],
+"f": "Gedung itu dulu dipakai sebagai pondokan pelajar bernama Indonesische Clubgebouw."
+},
+{
+"t": 5,
+"c": "Sejarah",
+"q": "Ikrar Sumpah Pemuda dirumuskan dalam secarik kertas oleh Muhammad Yamin saat mendengarkan pidato?",
+"o": [
+"Mr. Sunario",
+"Soekarno",
+"Mohammad Hatta",
+"Ki Hajar Dewantara"
+],
+"f": "Yamin lalu menyodorkan rumusannya kepada Soegondo."
+}
+]
+},
+{
+"id": "pahlawan",
+"name": "Hari Pahlawan",
+"from": "11-01",
+"to": "11-15",
+"day": "10 November",
+"h": 15,
+"blurb": "Sepuluh soal tentang pertempuran Surabaya dan para pahlawan nasional.",
+"qs": [
+{
+"t": 1,
+"c": "Kebangsaan",
+"q": "Gelar pahlawan nasional diberikan oleh?",
+"o": [
+"Presiden",
+"DPR",
+"MPR",
+"Gubernur"
+],
+"f": "Usulan biasanya datang dari pemerintah daerah dan dikaji dewan gelar."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Insiden perobekan bendera Belanda di Surabaya pada September 1945 terjadi di hotel yang kini bernama?",
+"o": [
+"Hotel Majapahit",
+"Hotel Indonesia",
+"Hotel Savoy Homann",
+"Hotel Des Indes"
+],
+"f": "Dulu hotel itu bernama Hotel Yamato atau Hotel Oranje."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Pada insiden Hotel Yamato, para pemuda merobek bagian bendera Belanda yang berwarna?",
+"o": [
+"Biru",
+"Merah",
+"Putih",
+"Oranye"
+],
+"f": "Yang tersisa adalah merah dan putih."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Nama asli Bung Tomo adalah?",
+"o": [
+"Sutomo",
+"Soetomo Wiryo",
+"Sumarsono",
+"Tomo Kusumo"
+],
+"f": "Ia membakar semangat arek-arek Suroboyo lewat siaran radio."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Ultimatum agar rakyat Surabaya menyerahkan senjata paling lambat 10 November 1945 dikeluarkan oleh?",
+"o": [
+"Mayor Jenderal E.C. Mansergh",
+"Brigadir Mallaby",
+"Jenderal Christison",
+"Laksamana Mountbatten"
+],
+"f": "Rakyat Surabaya menolak ultimatum itu."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Taman Makam Pahlawan Nasional Utama di Jakarta berada di kawasan?",
+"o": [
+"Kalibata",
+"Menteng",
+"Kemayoran",
+"Senayan"
+],
+"f": "Banyak pahlawan dan tokoh negara dimakamkan di sana."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Tugu Pahlawan di Surabaya diresmikan Presiden Soekarno pada tahun?",
+"o": [
+"1952",
+"1945",
+"1965",
+"1975"
+],
+"f": "Peresmiannya dilakukan pada 10 November."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Tokoh yang pertama kali ditetapkan sebagai pahlawan nasional, pada 1959, adalah?",
+"o": [
+"Abdul Muis",
+"Kartini",
+"Ki Hajar Dewantara",
+"Pangeran Diponegoro"
+],
+"f": "Abdul Muis dikenal sebagai wartawan, penulis Salah Asuhan, dan tokoh Sarekat Islam."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Bung Tomo baru ditetapkan sebagai pahlawan nasional pada tahun?",
+"o": [
+"2008",
+"1981",
+"1995",
+"2015"
+],
+"f": "Ia wafat pada 1981."
+},
+{
+"t": 5,
+"c": "Sejarah",
+"q": "Bung Tomo wafat pada 1981 di kota?",
+"o": [
+"Mekkah",
+"Surabaya",
+"Jakarta",
+"Malang"
+],
+"f": "Ia wafat saat menunaikan ibadah haji, lalu dimakamkan di Surabaya."
+}
+]
+},
+{
+"id": "ibu",
+"name": "Hari Ibu",
+"from": "12-08",
+"to": "12-25",
+"day": "22 Desember",
+"h": 340,
+"blurb": "Sepuluh soal tentang Kongres Perempuan dan peran ibu dalam sejarah bangsa.",
+"qs": [
+{
+"t": 1,
+"c": "Kebangsaan",
+"q": "Hari Ibu di Indonesia diperingati setiap tanggal?",
+"o": [
+"22 Desember",
+"21 April",
+"8 Maret",
+"10 November"
+],
+"f": "Tanggal ini mengenang pembukaan Kongres Perempuan Indonesia pertama."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Kongres Perempuan Indonesia pertama digelar pada tahun?",
+"o": [
+"1928",
+"1908",
+"1945",
+"1938"
+],
+"f": "Kongres itu berlangsung beberapa minggu setelah Sumpah Pemuda."
+},
+{
+"t": 2,
+"c": "Seni",
+"q": "Lagu anak Kasih Ibu (kasih ibu kepada beta) diciptakan oleh?",
+"o": [
+"S.M. Mochtar",
+"Ibu Sud",
+"A.T. Mahmud",
+"Pak Kasur"
+],
+"f": "Lagu ini sering dinyanyikan saat Hari Ibu."
+},
+{
+"t": 2,
+"c": "Kebangsaan",
+"q": "Di banyak negara, Mother's Day diperingati pada bulan?",
+"o": [
+"Mei",
+"Desember",
+"April",
+"Agustus"
+],
+"f": "Hari Ibu di Indonesia lahir dari sejarah pergerakan perempuan, bukan dari Mother's Day."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Kongres Perempuan Indonesia pertama berlangsung di pendapa bernama?",
+"o": [
+"Dalem Jayadipuran",
+"Pendopo Agung Kepatihan",
+"Gedung Agung",
+"Ndalem Pujokusuman"
+],
+"f": "Bangunan ini berada di Yogyakarta."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Ketua Kongres Perempuan Indonesia pertama adalah?",
+"o": [
+"R.A. Soekonto",
+"Nyi Hajar Dewantara",
+"Siti Sundari",
+"Maria Ulfah"
+],
+"f": "Kongres dihadiri sekitar 30 organisasi perempuan."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Penetapan 22 Desember sebagai Hari Ibu diputuskan dalam Kongres Perempuan Indonesia III tahun 1938 di kota?",
+"o": [
+"Bandung",
+"Yogyakarta",
+"Jakarta",
+"Semarang"
+],
+"f": "Penetapan resmi oleh pemerintah dilakukan Presiden Soekarno pada 1959."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Federasi organisasi perempuan yang berdiri pada 1946 dan meneruskan semangat kongres itu adalah?",
+"o": [
+"Kowani",
+"Dharma Wanita",
+"PKK",
+"Gerwani"
+],
+"f": "Kowani adalah Kongres Wanita Indonesia."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Organisasi gabungan yang lahir dari Kongres Perempuan Indonesia pertama bernama?",
+"o": [
+"Perikatan Perempuan Indonesia",
+"Aisyiyah",
+"Putri Mardika",
+"Kowani"
+],
+"f": "Organisasi itu kemudian berganti nama menjadi Perikatan Perkumpulan Istri Indonesia."
+},
+{
+"t": 5,
+"c": "Sejarah",
+"q": "Monumen pergerakan perempuan Indonesia, Mandala Bhakti Wanitatama, berada di kota?",
+"o": [
+"Yogyakarta",
+"Jakarta",
+"Bandung",
+"Surabaya"
+],
+"f": "Monumen ini berdiri di Jalan Laksda Adisucipto."
+}
+]
+}
+]

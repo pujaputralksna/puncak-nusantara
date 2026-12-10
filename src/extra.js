@@ -25,10 +25,10 @@ function renderRapor(){
   }
   h+='<div class="sbars">';
   rows.forEach(function(r){
-    var tag=r.n<MIN_N?"belum cukup data":r.p<WEAK?"perlu latihan":r.p>=STRONG?"kuat":"";
+    var tag=r.n<MIN_N?"belum cukup data":r.p<WEAK?"perlu latihan":r.p>=STRONG?"kuat":"";var aj=adjOf(r.c);if(aj)tag+=(tag?", ":"")+(aj>0?"soal dinaikkan":"soal diturunkan");
     h+=sbar(r.c,r.p,WEAK,'<b>'+r.p+'%</b> · '+r.r+' dari '+r.n+(tag?' · <em class="t-'+(r.n<MIN_N?"na":r.p<WEAK?"weak":"ok")+'">'+tag+'</em>':''));
   });
-  h+='</div><p class="note">Garis tipis menandai '+WEAK+'%. Kategori dengan kurang dari '+MIN_N+' jawaban belum dinilai.</p>';
+  h+='</div><p class="note">Garis tipis menandai '+WEAK+'%. Kategori dengan kurang dari '+MIN_N+' jawaban belum dinilai.'+(SET.adapt?' Kategori yang 85% benar atau lebih dari minimal 8 jawaban mendapat soal satu tingkat lebih sulit, yang 45% atau kurang satu tingkat lebih mudah.':'')+'</p>';
   if(ex.length){
     h+='<h3>Latihan ujian terakhir</h3><ol class="exhist">';
     ex.slice(-5).reverse().forEach(function(x){h+='<li><span>'+new Date(x.d).toLocaleDateString("id-ID",{day:"numeric",month:"short"})+'</span><span>Wawasan '+x.w+', Nalar '+x.n+', Sikap '+x.s+'</span><b>'+(x.w+x.n+x.s)+'</b><span class="'+(x.pass?"r-ok":"r-bad")+'">'+(x.pass?"Lulus":"Belum lulus")+'</span></li>';});
@@ -94,16 +94,16 @@ function drawGame(){
   var n=15,gap=b.w/(n-1);
   g.strokeStyle=INK.rule;g.lineWidth=4;g.setLineDash([4,8]);g.beginPath();g.moveTo(b.x,y);g.lineTo(b.x+b.w,y);g.stroke();g.setLineDash([]);
   for(var i=0;i<n;i++){var v=R.trip[i];g.beginPath();g.arc(b.x+i*gap,y,13,0,Math.PI*2);g.fillStyle=v===true?INK.ok:v===false?INK.merah:INK.card;g.fill();g.lineWidth=4;g.strokeStyle=v===true?INK.ok:v===false?INK.merah:INK.rule;g.stroke();}
-  y+=52;g.font=F_(700,24);g.fillStyle=INK.muted;g.fillText("Sabang",b.x,y);g.textAlign="right";g.fillText("Puncak Jaya",b.x+b.w,y);g.textAlign="left";y+=70;
+  y+=52;g.font=F_(700,24);g.fillStyle=INK.muted;g.fillText(place(1),b.x,y);g.textAlign="right";g.fillText(place(15),b.x+b.w,y);g.textAlign="left";y+=70;
   g.fillStyle=INK.ink;g.font=F_(700,32);
-  y=wrapText(g,(R.kind==="win"?"Sampai di Puncak Jaya.":R.kind==="quit"?"Turun di "+R.reached+".":"Perjalanan terhenti di "+R.reached+".")+" Benar "+R.correct+" dari "+R.answered+", bantuan terpakai "+R.lifelines+".",b.x,y,b.w,44);
+  y=wrapText(g,(R.kind==="win"?"Sampai di "+place(15)+".":R.kind==="quit"?"Turun di "+R.reached+".":"Perjalanan terhenti di "+R.reached+".")+" Benar "+R.correct+" dari "+R.answered+", bantuan terpakai "+R.lifelines+".",b.x,y,b.w,44);
   /* the photo of the stop where the trip ended fills the space above the footer */
   var top=y+20,bot=b.bottom-140;
   if(shareImg&&shareImg.complete&&shareImg.naturalWidth&&bot-top>120){
     var bw=b.w,bh=bot-top,iw=shareImg.naturalWidth,ih=shareImg.naturalHeight,sc=Math.max(bw/iw,bh/ih),sw=bw/sc,sh=bh/sc;
     g.save();rrect(g,b.x,top,bw,bh,18);g.clip();g.drawImage(shareImg,(iw-sw)/2,(ih-sh)/2,sw,sh,b.x,top,bw,bh);g.restore();
     rrect(g,b.x,top,bw,bh,18);g.lineWidth=4;g.strokeStyle=INK.ink;g.stroke();
-    var cap=CREDITS[shareIdx]?CREDITS[shareIdx].cap:R.reached;g.font=F_(700,24);var cw=g.measureText(cap).width+28;
+    var cap=CRED[shareIdx]?CRED[shareIdx].cap:R.reached;g.font=F_(700,24);var cw=g.measureText(cap).width+28;
     rrect(g,b.x+16,bot-56,cw,40,20);g.fillStyle="rgba(10,14,20,.72)";g.fill();g.fillStyle="#fff";g.fillText(cap,b.x+30,bot-28);
   }
   stampAt(g,R.kind==="win"?"Puncak":R.prize>0?"Sah":"Nihil",b.x+b.w-110,b.top+150,R.kind==="win"||R.prize>0?INK.ok:INK.merahT);
@@ -139,7 +139,7 @@ function prepareShare(kind){
   else ready();
 }
 function gameText(){
-  var R=S.result,where=R.kind==="win"?"sampai di Puncak Jaya":R.kind==="quit"?"turun di "+R.reached:"berhenti di "+R.reached;
+  var R=S.result,where=R.kind==="win"?"sampai di "+R.reached:R.kind==="quit"?"turun di "+R.reached:"berhenti di "+R.reached;
   return "Aku "+where+" di Puncak Nusantara dan membawa pulang "+rp(R.prize)+". Benar "+R.correct+" dari "+R.answered+", bantuan terpakai "+R.lifelines+". Coba kalahkan: "+GAME_URL;
 }
 function examText(){
@@ -207,7 +207,7 @@ function renderExam(focus){
   var it=E.items[E.i],within=E.items.filter(function(x,j){return x.sec===it.sec&&j<=E.i;}).length;
   $("exSection").textContent="Bagian "+secName(it.sec)+", "+within+" dari 10";
   $("exCount").textContent="Soal "+(E.i+1)+" dari "+E.items.length;
-  catChip($("exCat"),it.sec==="s"?"Sikap":it.q.c);
+  catChip($("exCat"),it.sec==="s"?"Sikap":it.q.c);qPhoto("ex",it.sec==="s"?null:it.q);
   $("exText").textContent=it.q.q;
   var box=$("exOpts");box.innerHTML="";
   it.opts.forEach(function(o,k){

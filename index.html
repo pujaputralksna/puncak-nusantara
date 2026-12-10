@@ -18,8 +18,8 @@
 <meta property="og:image" content="https://rookie4693.github.io/puncak-nusantara/icons/og.png">
 <meta property="og:url" content="https://rookie4693.github.io/puncak-nusantara/">
 <meta property="og:type" content="website">
-<meta name="description" content="Kuis 15 pertanyaan tentang sejarah, budaya, ekonomi, politik, dan segala hal tentang Indonesia. Berangkat dari Titik Nol Sabang, singgah di 15 kota, sampai Puncak Jaya.">
-<meta name="claude:search" content="Puncak Nusantara, kuis Indonesia, permainan kuis sejarah Indonesia, trivia Nusantara, Sabang sampai Puncak Jaya, tangga hadiah, 50:50, tanya penonton, tanya kawan, jari tercepat, latihan ujian, wawasan kebangsaan, soal nalar, rapor belajar. Kuis bergaya papan permainan berwarna cerah dengan foto asli 15 kota, tantangan harian, duel dua pemain, dan peta lencana.">
+<meta name="description" content="Kuis 15 pertanyaan tentang sejarah, budaya, ekonomi, politik, dan segala hal tentang Indonesia. Pilih rutenya: Sabang sampai Puncak Jaya, Jalur Rempah, atau Lintas Sumatra, singgah di 15 kota.">
+<meta name="claude:search" content="Puncak Nusantara, kuis Indonesia, permainan kuis sejarah Indonesia, trivia Nusantara, Sabang sampai Puncak Jaya, tangga hadiah, 50:50, tanya penonton, tanya kawan, jari tercepat, latihan ujian, wawasan kebangsaan, soal nalar, rapor belajar. Kuis bergaya papan permainan berwarna cerah dengan foto asli kota di tiga jalur perjalanan, edisi musiman, tantangan harian, duel dua pemain, dan peta lencana.">
 <style>
 /* VOICE occasion: a bright game board for players of all ages, loud but tidy
    IDEA a travel pass from Sabang to Puncak Jaya: each stop is a real city photo, each card a coloured ticket stub
@@ -560,6 +560,37 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 @media (min-width:601px){.extras{grid-template-columns:repeat(2,minmax(0,1fr))}.extras .c-jingga{grid-column:span 2}}
 @media (min-width:1000px){.extras{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
+/* ---------- route picker, seasonal card, question photos ---------- */
+.routes{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.routes legend{font-family:var(--fd);font-weight:700;font-size:16px;padding:0;margin-bottom:8px}
+.rt{position:relative;min-width:0}
+.rt input{position:absolute;opacity:0;inset:0;margin:0}
+.rt label{display:grid;gap:2px;border:2px solid var(--rule);border-radius:14px;overflow:hidden;height:100%;padding-bottom:8px;background:var(--card)}
+.rt img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:4px}
+.rt b{font-family:var(--fd);font-size:15px;line-height:1.15;padding:0 10px}
+.rt small{font-size:12.5px;color:var(--muted);line-height:1.25;padding:0 10px}
+.rt input:checked + label{border-color:var(--line);background:var(--t-kunyit);box-shadow:0 3px 0 var(--shade)}
+.rt input:checked + label b::after{content:" ✓";color:var(--merah-text)}
+.rt input:focus-visible + label{outline:3px solid var(--kunyit);outline-offset:2px}
+.xcard.season{grid-column:span 2;background:hsl(var(--h,0) 90% 88%)}
+.xcard.season.off{background:var(--wash)}
+:root[data-theme="dark"] .xcard.season{background:hsl(var(--h,0) 45% 20%)}
+:root[data-theme="dark"] .xcard.season.off{background:var(--wash)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xcard.season{background:hsl(var(--h,0) 45% 20%)}:root:not([data-theme="light"]) .xcard.season.off{background:var(--wash)}}
+.xcard.season .btn{background:var(--merah);color:#fff;border-color:var(--shade)}
+.extras .c-jingga{grid-column:1/-1}
+.qphoto{position:relative;margin:0;border-bottom:2px solid var(--line);background:var(--wash)}
+.qphoto img{display:block;width:100%;aspect-ratio:16/9;max-height:260px;object-fit:cover}
+.credits .cr-h{list-style:none;margin:8px 0 0 -20px;font-family:var(--fd);font-weight:800;font-size:15px;color:var(--ink)}
+@media (max-width:600px){
+  .routes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .rt b{font-size:13.5px;padding:0 6px}
+  .rt small{display:none}
+  .xcard.season{grid-column:auto}
+  .extras .c-jingga{grid-column:auto}
+  .qphoto img{max-height:200px}
+}
+
 </style>
 </head>
 <body>
@@ -589,14 +620,14 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
             <div class="hero-in">
               <h1 id="startTitle">Dari Titik Nol Sabang sampai Puncak Jaya</h1>
               <p class="lede">Satu pertanyaan di tiap kota. Jawab benar untuk lanjut ke timur. Makin jauh, makin sulit, makin besar hadiahnya.</p>
-              <div class="hero-stops" aria-hidden="true"><span>Sabang</span><i></i><span>Jakarta</span><i></i><span>Makassar</span><i></i><span>Puncak Jaya</span></div>
+              <div class="hero-stops" aria-hidden="true"><span id="hs0">Sabang</span><i></i><span id="hs1">Jakarta</span><i></i><span id="hs2">Makassar</span><i></i><span id="hs3">Puncak Jaya</span></div>
             </div>
-            <button class="photo-cr" type="button" data-credit="15" aria-label="Kredit foto">Foto: Lorentz, Papua</button>
+            <button class="photo-cr" type="button" id="heroCr" aria-label="Kredit foto"></button>
           </div>
           <ul class="rules">
-            <li class="r1"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z"/></svg></span><b>Pos aman</b><span>Jakarta dan Makassar. Salah jawab, kamu pulang membawa hadiah pos aman terakhir.</span></li>
-            <li class="r2"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 16 0v5a3 3 0 0 1-3 3h-1v-7h3M4 13h3v7H6a2 2 0 0 1-2-2Z"/></svg></span><b>Bantuan</b><span>50:50, Tanya Penonton, Tanya Kawan. Ganti Soal setelah Jakarta, Dua Kali Jawab setelah Makassar.</span></li>
-            <li class="r3"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>Waktu</b><span>30 detik sampai Jakarta, 45 detik sampai Makassar, lalu tanpa batas.</span></li>
+            <li class="r1"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z"/></svg></span><b>Pos aman</b><span id="ruleSafe">Jakarta dan Makassar. Salah jawab, kamu pulang membawa hadiah pos aman terakhir.</span></li>
+            <li class="r2"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 16 0v5a3 3 0 0 1-3 3h-1v-7h3M4 13h3v7H6a2 2 0 0 1-2-2Z"/></svg></span><b>Bantuan</b><span id="ruleHelp">50:50, Tanya Penonton, Tanya Kawan. Ganti Soal setelah Jakarta, Dua Kali Jawab setelah Makassar.</span></li>
+            <li class="r3"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>Waktu</b><span id="ruleTime">30 detik sampai Jakarta, 45 detik sampai Makassar, lalu tanpa batas.</span></li>
             <li class="r4"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 16l4-4-4-4M14 12H3"/></svg></span><b>Turun</b><span>Boleh berhenti di mana saja dan membawa hadiah kota terakhir.</span></li>
           </ul>
           <div class="records" id="stats"></div>
@@ -605,7 +636,8 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
         <form class="ticket" id="ticket" aria-labelledby="ticketTitle">
           <div class="ticket-head"><strong id="ticketTitle">Karcis perjalanan</strong><span id="ticketNo"></span></div>
           <div class="ticket-body">
-            <div class="route-mini" aria-label="Rute: Sabang, Jakarta, Makassar, Puncak Jaya"><span>Sabang</span><i></i><span>Jakarta</span><i></i><span>Makassar</span><i></i><span>Puncak Jaya</span></div>
+            <div class="route-mini" id="routeMini" aria-label="Rute"><span id="rm0">Sabang</span><i></i><span id="rm1">Jakarta</span><i></i><span id="rm2">Makassar</span><i></i><span id="rm3">Puncak Jaya</span></div>
+            <fieldset class="routes" id="routePick"><legend>Rute perjalanan</legend></fieldset>
             <div class="field">
               <label for="pName">Nama penumpang</label>
               <input id="pName" maxlength="24" autocomplete="nickname" placeholder="Pendaki">
@@ -632,6 +664,11 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
           <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>Tantangan Harian</h2>
           <p id="dailyText">Lima soal yang sama untuk semua pemain hari ini, dari mudah sampai sulit. Main tiap hari untuk menjaga runtunan.</p>
           <button class="btn primary" id="dailyBtn" type="button">Main tantangan hari ini</button>
+        </div>
+        <div class="xcard season" id="seasonCard">
+          <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span id="seasonName">Edisi musiman</span></h2>
+          <p id="seasonText">Paket soal khusus muncul otomatis menjelang hari besar nasional.</p>
+          <button class="btn" id="seasonBtn" type="button" hidden>Main edisi ini</button>
         </div>
         <div class="xcard c-jambu">
           <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg></span>Ulang Soal Salah</h2>
@@ -676,7 +713,8 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
         <div class="exbar" id="exBar" aria-hidden="true"></div>
         <div class="qcard">
           <div class="kawung" aria-hidden="true"></div>
-          <div class="q-in">
+          <figure class="qphoto" id="exFig" hidden><img id="exImg" alt="" width="640" height="360"><button class="photo-cr" type="button" id="exCr" aria-label="Kredit foto"></button></figure>
+            <div class="q-in">
             <span class="label" id="exCat">Wawasan</span>
             <h2 class="qtext" id="exText" tabindex="-1"></h2>
           </div>
@@ -767,8 +805,8 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
             <button class="coupon" id="lFifty" type="button"><span class="glyph" aria-hidden="true">50:50</span><span class="lbl">Buang dua</span></button>
             <button class="coupon" id="lPoll" type="button"><span class="glyph" aria-hidden="true"><svg width="24" height="20" viewBox="0 0 24 20"><path d="M1 20V11h5v9Zm8.5 0V2h5v18ZM18 20v-6h5v6Z" fill="currentColor"/></svg></span><span class="lbl">Tanya Penonton</span></button>
             <button class="coupon" id="lFriend" type="button" aria-haspopup="dialog"><span class="glyph" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6.6 2.5 9.9 2l1.6 5-2.4 1.7a12 12 0 0 0 6.2 6.2l1.7-2.4 5 1.6-.5 3.3A3 3 0 0 1 18.6 20 16.6 16.6 0 0 1 4 5.4a3 3 0 0 1 2.6-2.9Z" fill="currentColor"/></svg></span><span class="lbl">Tanya Kawan</span></button>
-            <button class="coupon" id="lSwitch" type="button"><span class="glyph" aria-hidden="true">⇄</span><span class="lbl">Ganti Soal</span><small class="lock">setelah Jakarta</small></button>
-            <button class="coupon" id="lDouble" type="button"><span class="glyph" aria-hidden="true">2×</span><span class="lbl">Dua Kali Jawab</span><small class="lock">setelah Makassar</small></button>
+            <button class="coupon" id="lSwitch" type="button"><span class="glyph" aria-hidden="true">⇄</span><span class="lbl">Ganti Soal</span><small class="lock" id="lockSw">setelah Jakarta</small></button>
+            <button class="coupon" id="lDouble" type="button"><span class="glyph" aria-hidden="true">2×</span><span class="lbl">Dua Kali Jawab</span><small class="lock" id="lockDd">setelah Makassar</small></button>
           </div>
 
           <div class="host">
@@ -780,6 +818,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 
           <div class="qcard">
             <div class="kawung" aria-hidden="true"></div>
+            <figure class="qphoto" id="qFig" hidden><img id="qImg" alt="" width="640" height="360"><button class="photo-cr" type="button" id="qCr" aria-label="Kredit foto"></button></figure>
             <div class="q-in">
               <span class="label" id="qCat">Sejarah</span>
               <h2 class="qtext" id="qText" tabindex="-1"></h2>
@@ -819,7 +858,8 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
         <div class="duelbar" id="duelBar" hidden></div>
         <div class="qcard">
           <div class="kawung" aria-hidden="true"></div>
-          <div class="q-in">
+          <figure class="qphoto" id="drFig" hidden><img id="drImg" alt="" width="640" height="360"><button class="photo-cr" type="button" id="drCr" aria-label="Kredit foto"></button></figure>
+            <div class="q-in">
             <span class="label" id="drCat"></span>
             <h2 class="qtext" id="drText" tabindex="-1"></h2>
           </div>
@@ -861,7 +901,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
         </div>
         <div>
           <div class="trip" id="trip" aria-hidden="true"></div>
-          <div class="trip-ends"><span>Sabang</span><span>Puncak Jaya</span></div>
+          <div class="trip-ends"><span id="tripA">Sabang</span><span id="tripB">Puncak Jaya</span></div>
         </div>
         <div class="cheque" role="group" aria-label="Cek hadiah">
           <div class="kawung" aria-hidden="true"></div>
@@ -967,6 +1007,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 <dialog id="badgeDlg" aria-labelledby="badgeTitle" class="wide">
   <div class="dlg">
     <h2 id="badgeTitle" tabindex="-1" autofocus>Peta lencana</h2>
+    <div class="row" id="badgeTabs" role="group" aria-label="Pilih jalur"></div>
     <p id="badgeSum"></p>
     <div id="badgeMap"></div>
     <ol class="cities" id="badgeCities"></ol>
@@ -996,6 +1037,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
     <fieldset class="seg"><legend>Permainan</legend>
       <label class="check"><input type="checkbox" id="sRelax"> Tanpa batas waktu di semua persinggahan dan duel</label>
       <label class="check"><input type="checkbox" id="sCalm"> Kurangi animasi</label>
+      <label class="check"><input type="checkbox" id="sAdapt"> Tingkat soal menyesuaikan kemampuan (kategori yang sering benar dinaikkan, yang sering salah diturunkan)</label>
     </fieldset>
     <fieldset class="seg"><legend>Suara dan getar</legend>
       <label class="check"><input type="checkbox" id="sSfx"> Efek suara (benar, salah, bantuan)</label>
@@ -2304,102 +2346,1219 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 ]
 
 </script>
-<script type="application/json" id="credits">
+<script type="application/json" id="routes">
+[
+{"id":"nusantara","name":"Lintas Nusantara","sub":"Sabang sampai Puncak Jaya","first":"Titik Nol Kilometer, Sabang",
+ "places":["Sabang","Medan","Bukittinggi","Palembang","Jakarta","Bandung","Yogyakarta","Surabaya","Denpasar","Makassar","Labuan Bajo","Manado","Ambon","Timika","Puncak Jaya"],
+ "city":[
+  "Tugu Titik Nol Kilometer Indonesia berdiri di Pulau Weh, titik paling barat tempat perjalanan ini dimulai.",
+  "Istana Maimun dibangun Kesultanan Deli dan selesai pada 1891. Sampai sekarang masih dihuni kerabat sultan.",
+  "Jam Gadang berdiri sejak 1926. Bung Hatta lahir di kota ini pada 1902.",
+  "Jembatan Ampera melintasi Sungai Musi sejak 1965. Wilayah ini diyakini pernah menjadi pusat Sriwijaya.",
+  "Tugu Monas setinggi 132 meter, puncaknya berupa lidah api berlapis emas.",
+  "Gedung Merdeka menjadi tempat Konferensi Asia Afrika pada April 1955.",
+  "Sumbu filosofi dari Tugu, Keraton, sampai Panggung Krapyak masuk Warisan Dunia UNESCO pada 2023.",
+  "Pertempuran 10 November 1945 di kota ini diperingati setiap tahun sebagai Hari Pahlawan.",
+  "Puputan Badung pada 1906 dikenang lewat Monumen Bajra Sandhi di Renon.",
+  "Benteng Rotterdam awalnya bernama Benteng Ujung Pandang, dibangun Kerajaan Gowa.",
+  "Kota pelabuhan ini menjadi pintu masuk ke Taman Nasional Komodo, Warisan Dunia UNESCO sejak 1991.",
+  "Taman Nasional Bunaken di depan kota ini terkenal dengan dinding karangnya yang curam.",
+  "UNESCO menetapkan Ambon sebagai Kota Musik pada 2019.",
+  "Kota di kaki Pegunungan Sudirman ini menjadi pintu terdekat menuju puncak tertinggi Indonesia.",
+  "Puncak Jaya, sekitar 4.884 meter, adalah titik tertinggi Indonesia dan salah satu tujuh puncak benua."],
+ "geo":[[95.32,5.89],[98.67,3.59],[100.37,-0.31],[104.76,-2.99],[106.85,-6.21],[107.61,-6.91],[110.36,-7.80],[112.75,-7.25],[115.22,-8.65],[119.43,-5.15],[119.89,-8.50],[124.84,1.47],[128.18,-3.70],[136.89,-4.55],[137.16,-4.08]],
+ "img":["c01","c02","c03","c04","c05","c06","c07","c08","c09","c10","c11","c12","c13","c14","c15"]},
+{"id":"rempah","name":"Jalur Rempah","sub":"Barus sampai Banda Neira","first":"Barus, bandar kapur barus di pantai barat Sumatra",
+ "places":["Barus","Banda Aceh","Palembang","Banten","Sunda Kelapa","Cirebon","Demak","Gresik","Makassar","Baubau","Ternate","Tidore","Ambon","Saparua","Banda Neira"],
+ "city":[
+  "Pelabuhan kuno di pantai barat Sumatra ini terkenal sejak berabad-abad lalu sebagai sumber kapur barus.",
+  "Kesultanan Aceh pernah menguasai perdagangan lada di Selat Malaka. Masjid Raya Baiturrahman tetap berdiri saat tsunami 2004.",
+  "Sriwijaya yang diyakini berpusat di sini menguasai jalur dagang Selat Malaka dan Selat Sunda.",
+  "Kesultanan Banten makmur dari perdagangan lada. Armada Belanda pertama di bawah Cornelis de Houtman tiba di sini pada 1596.",
+  "Pelabuhan tua Jakarta ini masih disinggahi kapal kayu pinisi yang mengangkut barang antarpulau.",
+  "Keraton Kasepuhan memadukan unsur Jawa, Islam, Tionghoa, dan Eropa, cermin kota pelabuhan yang terbuka.",
+  "Masjid Agung Demak, salah satu masjid tertua di Jawa, menurut tradisi dibangun bersama para Wali Songo.",
+  "Maulana Malik Ibrahim, salah satu Wali Songo yang wafat pada 1419, dimakamkan di kota pelabuhan ini.",
+  "Pelabuhan Paotere masih ramai oleh perahu kayu. Pada abad ke-17 Makassar menjadi bandar bebas yang menolak monopoli VOC.",
+  "Benteng Keraton Buton di Baubau disebut sebagai salah satu benteng terluas di dunia.",
+  "Cengkih dari Ternate dan pulau-pulau sekitarnya diburu pedagang dari Arab, Tiongkok, sampai Eropa.",
+  "Kesultanan Tidore bersekutu dengan Spanyol dan pernah memiliki pengaruh sampai pesisir Papua.",
+  "VOC menjadikan Ambon pusat penanaman cengkih yang dimonopoli.",
+  "Benteng Duurstede di Saparua direbut pasukan Pattimura pada Mei 1817.",
+  "Kepulauan Banda dulu satu-satunya sumber pala di dunia. Hatta dan Sjahrir pernah diasingkan di Banda Neira."],
+ "geo":[[98.40,2.01],[95.32,5.55],[104.76,-2.99],[106.15,-6.04],[106.81,-6.12],[108.57,-6.73],[110.64,-6.89],[112.65,-7.16],[119.41,-5.13],[122.61,-5.47],[127.38,0.79],[127.43,0.68],[128.18,-3.70],[128.65,-3.58],[129.90,-4.52]],
+ "img":["r01","r02","c04","r04","r05","r06","r07","r08","r09","r10","r11","r12","c13","r14","r15"]},
+{"id":"sumatra","name":"Lintas Sumatra","sub":"Banda Aceh sampai Krakatau","first":"Banda Aceh, ujung utara Pulau Sumatra",
+ "places":["Banda Aceh","Takengon","Medan","Danau Toba","Nias","Bukittinggi","Padang","Siak","Muaro Jambi","Gunung Kerinci","Bengkulu","Palembang","Way Kambas","Bakauheni","Krakatau"],
+ "city":[
+  "Masjid Raya Baiturrahman tetap berdiri saat tsunami 2004 dan menjadi tempat berlindung warga.",
+  "Kota di tepi Danau Laut Tawar ini dikelilingi kebun kopi arabika Gayo.",
+  "Istana Maimun dibangun Kesultanan Deli dan selesai pada 1891.",
+  "Pulau Samosir di tengah danau terangkat dari kaldera bekas letusan sekitar 74.000 tahun lalu.",
+  "Desa-desa adat di selatan Nias terkenal dengan tradisi lompat batu dan rumah adat omo sebua.",
+  "Ngarai Sianok adalah lembah curam sepanjang sekitar 15 kilometer di pinggir kota.",
+  "Jembatan Siti Nurbaya melintasi Batang Arau. Namanya diambil dari tokoh novel karya Marah Roesli.",
+  "Istana Siak selesai dibangun pada 1889. Sultan terakhirnya, Syarif Kasim II, menyerahkan kerajaannya kepada Republik.",
+  "Kompleks percandian Muaro Jambi di tepi Batanghari diyakini pernah menjadi pusat belajar agama Buddha.",
+  "Gunung Kerinci, sekitar 3.805 meter, adalah gunung api tertinggi di Indonesia.",
+  "Benteng Marlborough dibangun Inggris pada awal abad ke-18, ketika Bengkulu menjadi pos dagang lada mereka.",
+  "Jembatan Ampera melintasi Sungai Musi sejak 1965.",
+  "Taman nasional ini punya pusat latihan gajah dan suaka badak sumatra.",
+  "Menara Siger di Pelabuhan Bakauheni menjadi gerbang Sumatra bagi penyeberang dari Jawa.",
+  "Letusan Krakatau tahun 1883 terdengar sampai Pulau Rodrigues di Samudra Hindia, hampir 4.800 kilometer jauhnya."],
+ "geo":[[95.32,5.55],[96.85,4.62],[98.67,3.59],[98.93,2.66],[97.75,0.59],[100.37,-0.31],[100.36,-0.95],[102.05,0.80],[103.67,-1.48],[101.26,-1.70],[102.25,-3.79],[104.76,-2.99],[105.77,-4.93],[105.75,-5.87],[105.42,-6.10]],
+ "img":["r02","s02","c02","s04","s05","s06","s07","s08","s09","s10","s11","c04","s13","s14","s15"]}
+]
+
+</script>
+<script type="application/json" id="season">
 [
 {
+"id": "kartini",
+"name": "Hari Kartini",
+"from": "04-14",
+"to": "04-24",
+"day": "21 April",
+"h": 330,
+"blurb": "Sepuluh soal tentang R.A. Kartini dan perempuan pelopor Nusantara.",
+"qs": [
+{
+"t": 1,
+"c": "Sejarah",
+"q": "R.A. Kartini lahir pada tanggal?",
+"o": [
+"21 April 1879",
+"2 Mei 1889",
+"22 Desember 1879",
+"17 Agustus 1879"
+],
+"f": "Tanggal lahirnya diperingati sebagai Hari Kartini."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Kartini wafat pada 1904 di kota?",
+"o": [
+"Rembang",
+"Jepara",
+"Semarang",
+"Kudus"
+],
+"f": "Ia wafat beberapa hari setelah melahirkan putranya, pada usia 25 tahun."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Suami Kartini menjabat sebagai bupati di?",
+"o": [
+"Rembang",
+"Jepara",
+"Demak",
+"Pati"
+],
+"f": "Suaminya adalah K.R.M. Adipati Ario Singgih Djojo Adhiningrat."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Surat-surat Kartini dihimpun dan diterbitkan di Belanda oleh?",
+"o": [
+"J.H. Abendanon",
+"Snouck Hurgronje",
+"Multatuli",
+"Van Deventer"
+],
+"f": "Buku itu berjudul Door Duisternis tot Licht."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Buku Door Duisternis tot Licht pertama kali terbit pada tahun?",
+"o": [
+"1911",
+"1904",
+"1922",
+"1938"
+],
+"f": "Judulnya kemudian dikenal sebagai Habis Gelap Terbitlah Terang."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Terjemahan Habis Gelap Terbitlah Terang tahun 1938 yang terkenal dikerjakan oleh?",
+"o": [
+"Armijn Pane",
+"Sutan Takdir Alisjahbana",
+"Abdul Muis",
+"Marah Roesli"
+],
+"f": "Terjemahan Armijn Pane disusun ulang dalam beberapa babak."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Kartini ditetapkan sebagai Pahlawan Kemerdekaan Nasional pada tahun?",
+"o": [
+"1964",
+"1945",
+"1959",
+"1971"
+],
+"f": "Penetapan itu dilakukan Presiden Soekarno."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Sekolah Kartini yang pertama didirikan Yayasan Kartini pada 1912 berada di kota?",
+"o": [
+"Semarang",
+"Jepara",
+"Batavia",
+"Surabaya"
+],
+"f": "Yayasan ini didirikan keluarga Van Deventer."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Laksamana perempuan dari Kesultanan Aceh yang melawan armada Cornelis de Houtman adalah?",
+"o": [
+"Malahayati",
+"Cut Nyak Dhien",
+"Cut Meutia",
+"Pocut Baren"
+],
+"f": "Malahayati memimpin pasukan Inong Balee, para janda prajurit."
+},
+{
+"t": 5,
+"c": "Sejarah",
+"q": "Maria Walanda Maramis mendirikan organisasi PIKAT pada 1917 untuk memajukan perempuan di?",
+"o": [
+"Minahasa",
+"Ambon",
+"Toraja",
+"Sangihe"
+],
+"f": "PIKAT adalah Percintaan Ibu Kepada Anak Temurunnya."
+}
+]
+},
+{
+"id": "pendidikan",
+"name": "Bulan Pendidikan dan Kebangkitan",
+"from": "05-01",
+"to": "05-20",
+"day": "2 dan 20 Mei",
+"h": 210,
+"blurb": "Dari Taman Siswa sampai Budi Utomo. Menyambut Hari Pendidikan dan Hari Kebangkitan Nasional.",
+"qs": [
+{
+"t": 1,
+"c": "Kebangsaan",
+"q": "Semboyan pendidikan tut wuri handayani artinya?",
+"o": [
+"Dari belakang memberi dorongan",
+"Di depan memberi teladan",
+"Di tengah membangun semangat",
+"Belajar sepanjang hayat"
+],
+"f": "Semboyan lengkapnya: ing ngarsa sung tuladha, ing madya mangun karsa, tut wuri handayani."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Nama asli Ki Hajar Dewantara adalah?",
+"o": [
+"Raden Mas Soewardi Soerjaningrat",
+"Raden Soetomo",
+"Mas Mansur",
+"Tjipto Mangoenkoesoemo"
+],
+"f": "Ia mengganti namanya pada 1922 agar lebih dekat dengan rakyat."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Perguruan Taman Siswa didirikan pada 1922 di kota?",
+"o": [
+"Yogyakarta",
+"Surakarta",
+"Bandung",
+"Batavia"
+],
+"f": "Taman Siswa membuka pendidikan bagi rakyat biasa."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Ki Hajar Dewantara menjadi menteri apa dalam kabinet pertama Republik?",
+"o": [
+"Menteri Pengajaran",
+"Menteri Penerangan",
+"Menteri Sosial",
+"Menteri Dalam Negeri"
+],
+"f": "Ia dijuluki Bapak Pendidikan Nasional."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Budi Utomo didirikan oleh para pelajar STOVIA yang dipelopori?",
+"o": [
+"Soetomo",
+"Ki Hajar Dewantara",
+"Douwes Dekker",
+"H.O.S. Tjokroaminoto"
+],
+"f": "Gagasan awalnya datang dari dr. Wahidin Sudirohusodo."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "STOVIA adalah sekolah untuk mendidik?",
+"o": [
+"Dokter",
+"Guru",
+"Insinyur",
+"Pegawai pamong praja"
+],
+"f": "Gedungnya kini menjadi Museum Kebangkitan Nasional."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Hari Kebangkitan Nasional pertama kali diperingati pada 1948 di kota?",
+"o": [
+"Yogyakarta",
+"Jakarta",
+"Bandung",
+"Surabaya"
+],
+"f": "Saat itu Yogyakarta menjadi ibu kota Republik."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Perguruan tinggi teknik pertama di Hindia Belanda yang dibuka pada 1920, tempat Soekarno belajar, berada di?",
+"o": [
+"Bandung",
+"Batavia",
+"Surabaya",
+"Delft"
+],
+"f": "Kini kampus itu bernama Institut Teknologi Bandung."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Universitas negeri pertama yang didirikan pemerintah Republik, pada 1949, adalah?",
+"o": [
+"Universitas Gadjah Mada",
+"Universitas Indonesia",
+"Institut Teknologi Bandung",
+"Universitas Airlangga"
+],
+"f": "UGM diresmikan pada 19 Desember 1949 di Yogyakarta."
+},
+{
+"t": 5,
+"c": "Sejarah",
+"q": "Dewi Sartika membuka sekolah perempuan pertamanya di halaman rumah bupati di kota?",
+"o": [
+"Bandung",
+"Garut",
+"Tasikmalaya",
+"Sumedang"
+],
+"f": "Sekolah itu dibuka pada 1904 dengan nama Sakola Istri."
+}
+]
+},
+{
+"id": "pancasila",
+"name": "Hari Lahir Pancasila",
+"from": "05-25",
+"to": "06-05",
+"day": "1 Juni",
+"h": 0,
+"blurb": "Sepuluh soal tentang lahirnya dasar negara.",
+"qs": [
+{
+"t": 1,
+"c": "Kebangsaan",
+"q": "Kata Pancasila berasal dari bahasa Sanskerta yang berarti?",
+"o": [
+"Lima dasar",
+"Lima bintang",
+"Lima pulau",
+"Lima raja"
+],
+"f": "Panca berarti lima dan sila berarti dasar atau asas."
+},
+{
+"t": 2,
+"c": "Kebangsaan",
+"q": "Hari Lahir Pancasila menjadi hari libur nasional sejak tahun?",
+"o": [
+"2017",
+"1945",
+"1998",
+"2010"
+],
+"f": "Penetapannya lewat Keputusan Presiden pada 2016."
+},
+{
+"t": 2,
+"c": "Kebangsaan",
+"q": "Garuda Pancasila menoleh ke arah?",
+"o": [
+"Kanan",
+"Kiri",
+"Depan",
+"Atas"
+],
+"f": "Arah kanan sering dimaknai sebagai arah kebaikan."
+},
+{
+"t": 3,
+"c": "Kebangsaan",
+"q": "Mata rantai pada lambang sila kedua berbentuk persegi dan bulat. Keduanya melambangkan?",
+"o": [
+"Laki-laki dan perempuan",
+"Darat dan laut",
+"Siang dan malam",
+"Raja dan rakyat"
+],
+"f": "Rantai yang tak terputus melambangkan hubungan antarmanusia."
+},
+{
+"t": 3,
+"c": "Kebangsaan",
+"q": "Panitia Sembilan yang merumuskan Piagam Jakarta diketuai oleh?",
+"o": [
+"Soekarno",
+"Mohammad Hatta",
+"Radjiman Wedyodiningrat",
+"Muhammad Yamin"
+],
+"f": "Piagam Jakarta ditandatangani pada 22 Juni 1945."
+},
+{
+"t": 4,
+"c": "Kebangsaan",
+"q": "Mana yang BUKAN anggota Panitia Sembilan?",
+"o": [
+"Soepomo",
+"A.A. Maramis",
+"Agus Salim",
+"Wahid Hasjim"
+],
+"f": "Soepomo menyampaikan gagasan negara integralistik dalam sidang BPUPKI."
+},
+{
+"t": 4,
+"c": "Kebangsaan",
+"q": "Satu-satunya anggota Panitia Sembilan yang beragama Kristen adalah?",
+"o": [
+"A.A. Maramis",
+"Ahmad Soebardjo",
+"Abikoesno Tjokrosoejoso",
+"Kahar Muzakkir"
+],
+"f": "Maramis kemudian menjadi menteri keuangan."
+},
+{
+"t": 3,
+"c": "Kebangsaan",
+"q": "Rumusan Pancasila yang berlaku sekarang disahkan oleh PPKI pada tanggal?",
+"o": [
+"18 Agustus 1945",
+"1 Juni 1945",
+"22 Juni 1945",
+"17 Agustus 1945"
+],
+"f": "Rumusan itu tercantum dalam Pembukaan UUD 1945."
+},
+{
+"t": 5,
+"c": "Kebangsaan",
+"q": "Pidato Soekarno pada 1 Juni 1945 kemudian dibukukan dengan judul?",
+"o": [
+"Lahirnja Pantja Sila",
+"Indonesia Menggugat",
+"Di Bawah Bendera Revolusi",
+"Mentjapai Indonesia Merdeka"
+],
+"f": "Buku itu pertama kali terbit pada 1947."
+},
+{
+"t": 4,
+"c": "Kebangsaan",
+"q": "Badan yang dibentuk pada 2018 untuk membina ideologi Pancasila disingkat?",
+"o": [
+"BPIP",
+"BP7",
+"BPUPKI",
+"Lemhannas"
+],
+"f": "Pada masa Orde Baru ada lembaga serupa bernama BP7."
+}
+]
+},
+{
+"id": "agustusan",
+"name": "Agustusan",
+"from": "08-01",
+"to": "08-31",
+"day": "17 Agustus",
+"h": 355,
+"blurb": "Sepuluh soal tentang proklamasi dan tradisi tujuh belasan.",
+"qs": [
+{
+"t": 1,
+"c": "Budaya",
+"q": "Lomba tujuh belasan memanjat batang licin untuk mengambil hadiah di puncaknya disebut?",
+"o": [
+"Panjat pinang",
+"Balap karung",
+"Tarik tambang",
+"Gebuk bantal"
+],
+"f": "Batangnya dilumuri pelumas agar sulit dipanjat."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Proklamasi kemerdekaan dibacakan sekitar pukul?",
+"o": [
+"10.00 pagi",
+"07.00 pagi",
+"12.00 siang",
+"16.00 sore"
+],
+"f": "Pembacaan berlangsung di halaman rumah Jalan Pegangsaan Timur 56."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Hari proklamasi 17 Agustus 1945 bertepatan dengan bulan?",
+"o": [
+"Ramadan",
+"Syawal",
+"Muharam",
+"Zulhijah"
+],
+"f": "Tanggal itu jatuh pada 9 Ramadan 1364 Hijriah."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Konsep naskah proklamasi tulisan tangan Soekarno yang sempat dibuang diselamatkan oleh wartawan?",
+"o": [
+"B.M. Diah",
+"Adam Malik",
+"Sayuti Melik",
+"Mochtar Lubis"
+],
+"f": "Naskah itu baru diserahkan kepada negara pada 1992."
+},
+{
+"t": 3,
+"c": "Kenegaraan",
+"q": "Pencetus pasukan pengibar bendera yang kini disebut Paskibraka adalah?",
+"o": [
+"Husein Mutahar",
+"Latief Hendraningrat",
+"Suhud",
+"Sudirman"
+],
+"f": "Mutahar juga menciptakan lagu Hari Merdeka dan Syukur."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Tempat pembacaan proklamasi di Jalan Pegangsaan Timur 56 kini ditandai dengan?",
+"o": [
+"Tugu Proklamasi",
+"Monas",
+"Gedung Joang",
+"Museum Fatahillah"
+],
+"f": "Rumah aslinya dibongkar pada 1960-an."
+},
+{
+"t": 2,
+"c": "Kenegaraan",
+"q": "Sejak 2015, presiden menyampaikan pidato kenegaraan menjelang Hari Kemerdekaan dalam acara?",
+"o": [
+"Sidang tahunan MPR",
+"Rapat paripurna DPRD",
+"Upacara di Monas",
+"Kongres pemuda"
+],
+"f": "Sidang itu digelar setiap 16 Agustus."
+},
+{
+"t": 4,
+"c": "Kenegaraan",
+"q": "Upacara peringatan Hari Kemerdekaan pertama kali digelar di Ibu Kota Nusantara pada tahun?",
+"o": [
+"2024",
+"2022",
+"2023",
+"2025"
+],
+"f": "Upacara itu diselenggarakan di Istana Garuda, Kalimantan Timur."
+},
+{
+"t": 2,
+"c": "Kenegaraan",
+"q": "Peringatan Hari Kemerdekaan pada 2025 adalah peringatan yang ke?",
+"o": [
+"80",
+"75",
+"79",
+"81"
+],
+"f": "Dihitung dari tahun 1945."
+},
+{
+"t": 5,
+"c": "Sejarah",
+"q": "Pengibar Bendera Pusaka pada 17 Agustus 1945, selain Suhud, adalah?",
+"o": [
+"Latief Hendraningrat",
+"Husein Mutahar",
+"Sukarni",
+"Chaerul Saleh"
+],
+"f": "Fatmawati yang menjahit benderanya ikut hadir di upacara itu."
+}
+]
+},
+{
+"id": "batik",
+"name": "Hari Batik",
+"from": "09-25",
+"to": "10-05",
+"day": "2 Oktober",
+"h": 25,
+"blurb": "Sepuluh soal tentang batik, dari canting sampai motif keraton.",
+"qs": [
+{
+"t": 1,
+"c": "Budaya",
+"q": "Alat kecil berujung tembaga untuk menorehkan lilin pada batik tulis disebut?",
+"o": [
+"Canting",
+"Cap",
+"Gawangan",
+"Wajan"
+],
+"f": "Gawangan adalah tempat membentangkan kain saat dibatik."
+},
+{
+"t": 1,
+"c": "Budaya",
+"q": "Bahan penutup kain pada proses membatik, yang dibuat dari lilin, disebut?",
+"o": [
+"Malam",
+"Getah",
+"Kanji",
+"Pewarna"
+],
+"f": "Bagian yang tertutup malam tidak terkena pewarna."
+},
+{
+"t": 2,
+"c": "Budaya",
+"q": "Batik yang dibuat dengan stempel tembaga disebut batik?",
+"o": [
+"Cap",
+"Tulis",
+"Printing",
+"Lukis"
+],
+"f": "Batik cap jauh lebih cepat dibuat daripada batik tulis."
+},
+{
+"t": 2,
+"c": "Budaya",
+"q": "Motif batik mega mendung yang menyerupai awan berasal dari?",
+"o": [
+"Cirebon",
+"Pekalongan",
+"Solo",
+"Lasem"
+],
+"f": "Motif ini dipengaruhi seni Tionghoa."
+},
+{
+"t": 2,
+"c": "Budaya",
+"q": "Kota yang dijuluki Kota Batik dan memiliki Museum Batik adalah?",
+"o": [
+"Pekalongan",
+"Cirebon",
+"Lasem",
+"Garut"
+],
+"f": "Pekalongan masuk jejaring Kota Kreatif UNESCO pada 2014."
+},
+{
+"t": 3,
+"c": "Budaya",
+"q": "Batik sogan yang didominasi warna cokelat khas dari daerah?",
+"o": [
+"Solo dan Yogyakarta",
+"Madura",
+"Cirebon",
+"Pekalongan"
+],
+"f": "Warna sogan berasal dari kulit kayu pohon soga."
+},
+{
+"t": 3,
+"c": "Budaya",
+"q": "Batik Lasem terkenal dengan warna merah darah ayam yang disebut?",
+"o": [
+"Abang getih pitik",
+"Merah bata",
+"Merah sogan",
+"Abang Cirebon"
+],
+"f": "Batik Lasem banyak dipengaruhi budaya Tionghoa."
+},
+{
+"t": 3,
+"c": "Budaya",
+"q": "Motif parang dulu hanya boleh dipakai kalangan?",
+"o": [
+"Keraton",
+"Petani",
+"Pedagang",
+"Prajurit"
+],
+"f": "Ada beberapa motif larangan yang dikhususkan bagi raja dan keluarganya."
+},
+{
+"t": 4,
+"c": "Budaya",
+"q": "Motif kawung, salah satu motif batik tertua, diyakini terinspirasi dari bentuk?",
+"o": [
+"Buah aren",
+"Bunga teratai",
+"Daun sirih",
+"Sisik ikan"
+],
+"f": "Empat bulatan lonjong yang tersusun menyerupai irisan buah aren."
+},
+{
+"t": 4,
+"c": "Budaya",
+"q": "Desa sentra batik terkenal di Kabupaten Cirebon adalah?",
+"o": [
+"Trusmi",
+"Laweyan",
+"Kauman",
+"Giriloyo"
+],
+"f": "Laweyan di Solo dan Giriloyo di Bantul juga terkenal sebagai kampung batik."
+}
+]
+},
+{
+"id": "sumpah",
+"name": "Sumpah Pemuda",
+"from": "10-20",
+"to": "10-31",
+"day": "28 Oktober",
+"h": 45,
+"blurb": "Sepuluh soal menyambut Hari Sumpah Pemuda dan Bulan Bahasa.",
+"qs": [
+{
+"t": 1,
+"c": "Sejarah",
+"q": "Kongres Pemuda II yang melahirkan Sumpah Pemuda berlangsung pada tanggal?",
+"o": [
+"27 sampai 28 Oktober 1928",
+"1 sampai 2 Juni 1945",
+"20 sampai 21 Mei 1908",
+"22 sampai 25 Desember 1928"
+],
+"f": "Ikrar dibacakan pada hari kedua, 28 Oktober 1928."
+},
+{
+"t": 1,
+"c": "Sejarah",
+"q": "Isi Sumpah Pemuda menyatakan satu tanah air, satu bangsa, dan?",
+"o": [
+"Menjunjung bahasa persatuan",
+"Satu agama",
+"Satu suku",
+"Satu pemerintahan"
+],
+"f": "Butir ketiga bukan mengaku berbahasa satu, tetapi menjunjung bahasa persatuan."
+},
+{
+"t": 2,
+"c": "Seni",
+"q": "Lagu Indonesia Raya pertama kali diperdengarkan di Kongres Pemuda II dengan alat musik?",
+"o": [
+"Biola",
+"Piano",
+"Gitar",
+"Angklung"
+],
+"f": "W.R. Supratman memainkannya tanpa syair agar tidak dibubarkan polisi kolonial."
+},
+{
+"t": 2,
+"c": "Kebangsaan",
+"q": "Setiap bulan Oktober diperingati sebagai Bulan?",
+"o": [
+"Bahasa",
+"Pendidikan",
+"Budaya",
+"Kebangkitan"
+],
+"f": "Bulan Bahasa dikaitkan dengan ikrar menjunjung bahasa persatuan."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Kongres Pemuda I pada 1926 dipimpin oleh?",
+"o": [
+"Mohammad Tabrani",
+"Soegondo Djojopoespito",
+"Muhammad Yamin",
+"Amir Sjarifuddin"
+],
+"f": "Soegondo memimpin Kongres Pemuda II."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Organisasi pemuda yang menyelenggarakan Kongres Pemuda II adalah?",
+"o": [
+"Perhimpunan Pelajar-Pelajar Indonesia",
+"Budi Utomo",
+"Perhimpunan Indonesia",
+"Sarekat Islam"
+],
+"f": "PPPI beranggotakan pelajar dari berbagai daerah."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Organisasi pemuda dari Sumatra yang ikut Kongres Pemuda II bernama?",
+"o": [
+"Jong Sumatranen Bond",
+"Jong Java",
+"Jong Celebes",
+"Pemuda Kaum Betawi"
+],
+"f": "Mohammad Hatta pernah aktif di organisasi ini."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Mana yang BUKAN organisasi peserta Kongres Pemuda II?",
+"o": [
+"Indische Partij",
+"Jong Java",
+"Jong Ambon",
+"Jong Bataks Bond"
+],
+"f": "Indische Partij sudah dibubarkan pemerintah kolonial pada 1913."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Gedung di Jalan Kramat Raya 106 tempat sidang terakhir Kongres Pemuda II adalah milik?",
+"o": [
+"Sie Kong Liong",
+"Soegondo Djojopoespito",
+"Mohammad Husni Thamrin",
+"Pemerintah kolonial"
+],
+"f": "Gedung itu dulu dipakai sebagai pondokan pelajar bernama Indonesische Clubgebouw."
+},
+{
+"t": 5,
+"c": "Sejarah",
+"q": "Ikrar Sumpah Pemuda dirumuskan dalam secarik kertas oleh Muhammad Yamin saat mendengarkan pidato?",
+"o": [
+"Mr. Sunario",
+"Soekarno",
+"Mohammad Hatta",
+"Ki Hajar Dewantara"
+],
+"f": "Yamin lalu menyodorkan rumusannya kepada Soegondo."
+}
+]
+},
+{
+"id": "pahlawan",
+"name": "Hari Pahlawan",
+"from": "11-01",
+"to": "11-15",
+"day": "10 November",
+"h": 15,
+"blurb": "Sepuluh soal tentang pertempuran Surabaya dan para pahlawan nasional.",
+"qs": [
+{
+"t": 1,
+"c": "Kebangsaan",
+"q": "Gelar pahlawan nasional diberikan oleh?",
+"o": [
+"Presiden",
+"DPR",
+"MPR",
+"Gubernur"
+],
+"f": "Usulan biasanya datang dari pemerintah daerah dan dikaji dewan gelar."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Insiden perobekan bendera Belanda di Surabaya pada September 1945 terjadi di hotel yang kini bernama?",
+"o": [
+"Hotel Majapahit",
+"Hotel Indonesia",
+"Hotel Savoy Homann",
+"Hotel Des Indes"
+],
+"f": "Dulu hotel itu bernama Hotel Yamato atau Hotel Oranje."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Pada insiden Hotel Yamato, para pemuda merobek bagian bendera Belanda yang berwarna?",
+"o": [
+"Biru",
+"Merah",
+"Putih",
+"Oranye"
+],
+"f": "Yang tersisa adalah merah dan putih."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Nama asli Bung Tomo adalah?",
+"o": [
+"Sutomo",
+"Soetomo Wiryo",
+"Sumarsono",
+"Tomo Kusumo"
+],
+"f": "Ia membakar semangat arek-arek Suroboyo lewat siaran radio."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Ultimatum agar rakyat Surabaya menyerahkan senjata paling lambat 10 November 1945 dikeluarkan oleh?",
+"o": [
+"Mayor Jenderal E.C. Mansergh",
+"Brigadir Mallaby",
+"Jenderal Christison",
+"Laksamana Mountbatten"
+],
+"f": "Rakyat Surabaya menolak ultimatum itu."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Taman Makam Pahlawan Nasional Utama di Jakarta berada di kawasan?",
+"o": [
+"Kalibata",
+"Menteng",
+"Kemayoran",
+"Senayan"
+],
+"f": "Banyak pahlawan dan tokoh negara dimakamkan di sana."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Tugu Pahlawan di Surabaya diresmikan Presiden Soekarno pada tahun?",
+"o": [
+"1952",
+"1945",
+"1965",
+"1975"
+],
+"f": "Peresmiannya dilakukan pada 10 November."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Tokoh yang pertama kali ditetapkan sebagai pahlawan nasional, pada 1959, adalah?",
+"o": [
+"Abdul Muis",
+"Kartini",
+"Ki Hajar Dewantara",
+"Pangeran Diponegoro"
+],
+"f": "Abdul Muis dikenal sebagai wartawan, penulis Salah Asuhan, dan tokoh Sarekat Islam."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Bung Tomo baru ditetapkan sebagai pahlawan nasional pada tahun?",
+"o": [
+"2008",
+"1981",
+"1995",
+"2015"
+],
+"f": "Ia wafat pada 1981."
+},
+{
+"t": 5,
+"c": "Sejarah",
+"q": "Bung Tomo wafat pada 1981 di kota?",
+"o": [
+"Mekkah",
+"Surabaya",
+"Jakarta",
+"Malang"
+],
+"f": "Ia wafat saat menunaikan ibadah haji, lalu dimakamkan di Surabaya."
+}
+]
+},
+{
+"id": "ibu",
+"name": "Hari Ibu",
+"from": "12-08",
+"to": "12-25",
+"day": "22 Desember",
+"h": 340,
+"blurb": "Sepuluh soal tentang Kongres Perempuan dan peran ibu dalam sejarah bangsa.",
+"qs": [
+{
+"t": 1,
+"c": "Kebangsaan",
+"q": "Hari Ibu di Indonesia diperingati setiap tanggal?",
+"o": [
+"22 Desember",
+"21 April",
+"8 Maret",
+"10 November"
+],
+"f": "Tanggal ini mengenang pembukaan Kongres Perempuan Indonesia pertama."
+},
+{
+"t": 2,
+"c": "Sejarah",
+"q": "Kongres Perempuan Indonesia pertama digelar pada tahun?",
+"o": [
+"1928",
+"1908",
+"1945",
+"1938"
+],
+"f": "Kongres itu berlangsung beberapa minggu setelah Sumpah Pemuda."
+},
+{
+"t": 2,
+"c": "Seni",
+"q": "Lagu anak Kasih Ibu (kasih ibu kepada beta) diciptakan oleh?",
+"o": [
+"S.M. Mochtar",
+"Ibu Sud",
+"A.T. Mahmud",
+"Pak Kasur"
+],
+"f": "Lagu ini sering dinyanyikan saat Hari Ibu."
+},
+{
+"t": 2,
+"c": "Kebangsaan",
+"q": "Di banyak negara, Mother's Day diperingati pada bulan?",
+"o": [
+"Mei",
+"Desember",
+"April",
+"Agustus"
+],
+"f": "Hari Ibu di Indonesia lahir dari sejarah pergerakan perempuan, bukan dari Mother's Day."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Kongres Perempuan Indonesia pertama berlangsung di pendapa bernama?",
+"o": [
+"Dalem Jayadipuran",
+"Pendopo Agung Kepatihan",
+"Gedung Agung",
+"Ndalem Pujokusuman"
+],
+"f": "Bangunan ini berada di Yogyakarta."
+},
+{
+"t": 3,
+"c": "Sejarah",
+"q": "Ketua Kongres Perempuan Indonesia pertama adalah?",
+"o": [
+"R.A. Soekonto",
+"Nyi Hajar Dewantara",
+"Siti Sundari",
+"Maria Ulfah"
+],
+"f": "Kongres dihadiri sekitar 30 organisasi perempuan."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Penetapan 22 Desember sebagai Hari Ibu diputuskan dalam Kongres Perempuan Indonesia III tahun 1938 di kota?",
+"o": [
+"Bandung",
+"Yogyakarta",
+"Jakarta",
+"Semarang"
+],
+"f": "Penetapan resmi oleh pemerintah dilakukan Presiden Soekarno pada 1959."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Federasi organisasi perempuan yang berdiri pada 1946 dan meneruskan semangat kongres itu adalah?",
+"o": [
+"Kowani",
+"Dharma Wanita",
+"PKK",
+"Gerwani"
+],
+"f": "Kowani adalah Kongres Wanita Indonesia."
+},
+{
+"t": 4,
+"c": "Sejarah",
+"q": "Organisasi gabungan yang lahir dari Kongres Perempuan Indonesia pertama bernama?",
+"o": [
+"Perikatan Perempuan Indonesia",
+"Aisyiyah",
+"Putri Mardika",
+"Kowani"
+],
+"f": "Organisasi itu kemudian berganti nama menjadi Perikatan Perkumpulan Istri Indonesia."
+},
+{
+"t": 5,
+"c": "Sejarah",
+"q": "Monumen pergerakan perempuan Indonesia, Mandala Bhakti Wanitatama, berada di kota?",
+"o": [
+"Yogyakarta",
+"Jakarta",
+"Bandung",
+"Surabaya"
+],
+"f": "Monumen ini berdiri di Jalan Laksda Adisucipto."
+}
+]
+}
+]
+</script>
+<script type="application/json" id="credits">
+{
+"c01": {
 "cap": "Pulau Rubiah, Sabang",
 "by": "fitri agung",
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Rubiah_Island_Aceh.jpg"
 },
-{
+"c02": {
 "cap": "Istana Maimun, Medan",
 "by": "Si Gam",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Istana_Maimoon.jpg"
 },
-{
+"c03": {
 "cap": "Jam Gadang, Bukittinggi",
 "by": "Crisco 1492",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Jam_Gadang,_Bukittinggi,_2016-02-12_01.jpg"
 },
-{
+"c04": {
 "cap": "Jembatan Ampera, Palembang",
 "by": "Gunawan Kartapranata",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Ampera_Bridge_at_Night,_Palembang.jpg"
 },
-{
+"c05": {
 "cap": "Monumen Nasional, Jakarta",
 "by": "Ramayoni",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Monumen_Nasional,_Jakarta,_Indonesia.jpg"
 },
-{
+"c06": {
 "cap": "Gedung Merdeka, Bandung",
 "by": "Chainwit.",
 "lic": "CC BY 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Bandung_-_Gedung_Merdeka_(2025)_-_img_03.jpg"
 },
-{
+"c07": {
 "cap": "Candi Prambanan, Daerah Istimewa Yogyakarta",
 "by": "CEphoto, Uwe Aranas",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Prambanan-temple-complex-02.jpg"
 },
-{
+"c08": {
 "cap": "Tugu Pahlawan, Surabaya",
 "by": "sbamueller",
 "lic": "CC BY-SA 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Tugu_Pahlawan_Surabaya.jpg"
 },
-{
+"c09": {
 "cap": "Monumen Bajra Sandhi, Denpasar",
 "by": "trezy humanoiz from Denpasar, indonesia",
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Bajra_Sandhi_Monument_Denpasar_Bali_Indonesia.jpg"
 },
-{
+"c10": {
 "cap": "Benteng Rotterdam, Makassar",
 "by": "Sanko.",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Fort_Rotterdam,_Makassar,_Indonesia_-_20100227-02.jpg"
 },
-{
+"c11": {
 "cap": "Pulau Padar, dekat Labuan Bajo",
 "by": "YUS JULIADI",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Pulau_Padar_1.jpg"
 },
-{
+"c12": {
 "cap": "Senja di perairan Bunaken, Manado",
 "by": "Niek van Son",
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Sunset_at_Bunaken_Island,_Sulawesi,_2016.jpg"
 },
-{
+"c13": {
 "cap": "Kota Ambon dan Teluk Ambon",
 "by": "Bas de Koning",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Kota_Ambon.jpg"
 },
-{
+"c14": {
 "cap": "Jalan di Kota Timika",
 "by": "22Kartika",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Timika_city.JPG"
 },
-{
+"c15": {
 "cap": "Pegunungan di Taman Nasional Lorentz, Papua",
 "by": "Ganjarmustika1904",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Taman_Nasional_Lorentz.jpg"
 }
-]
+}
 </script>
 <script type="application/json" id="imgs">
-["img/c01.webp", "img/c02.webp", "img/c03.webp", "img/c04.webp", "img/c05.webp", "img/c06.webp", "img/c07.webp", "img/c08.webp", "img/c09.webp", "img/c10.webp", "img/c11.webp", "img/c12.webp", "img/c13.webp", "img/c14.webp", "img/c15.webp"]
+{"c01": "img/c01.webp", "c02": "img/c02.webp", "c03": "img/c03.webp", "c04": "img/c04.webp", "c05": "img/c05.webp", "c06": "img/c06.webp", "c07": "img/c07.webp", "c08": "img/c08.webp", "c09": "img/c09.webp", "c10": "img/c10.webp", "c11": "img/c11.webp", "c12": "img/c12.webp", "c13": "img/c13.webp", "c14": "img/c14.webp", "c15": "img/c15.webp"}
 </script>
 <script type="application/json" id="sikap">
 [
@@ -2467,8 +3626,16 @@ var MODES={hist:{"Sejarah":1,"Kenegaraan":1,"Kebangsaan":1},nalar:{"Nalar":1},ki
 var CATH={Sejarah:4,Kenegaraan:225,Kebangsaan:345,Politik:265,Ekonomi:145,Geografi:188,Alam:100,Lingkungan:165,Budaya:285,Seni:320,Bahasa:30,Kuliner:18,Olahraga:48,Teknologi:205,Nalar:250,Sosial:300,Wawasan:225,Sikap:30};
 function catChip(el,c,extra){el.textContent=c+(extra||"");el.className="cat";el.style.setProperty("--h",CATH[c]!=null?CATH[c]:190);}
 /* city photos (files on the web, data URIs in the artifact) and their credits */
-var IMG=JSON.parse(document.getElementById("imgs").textContent);
+var IMGS=JSON.parse(document.getElementById("imgs").textContent);
 var CREDITS=JSON.parse(document.getElementById("credits").textContent);
+/* journeys: each route brings its own 15 stops, facts, map points and photos; questions and prizes are shared */
+var ROUTES=JSON.parse(document.getElementById("routes").textContent);
+var RT=ROUTES[0],IMG=[],CRED=[],CITY=[],GEO=[];
+function useRoute(id){
+  RT=ROUTES.filter(function(r){return r.id===id;})[0]||ROUTES[0];
+  PLACES=RT.places;CITY=RT.city;GEO=RT.geo;
+  IMG=RT.img.map(function(n){return IMGS[n]||"";});CRED=RT.img.map(function(n){return CREDITS[n]||null;});
+}
 var FRIENDS=[
   {id:"ratna",name:"Bu Ratna",role:"Guru sejarah SMA",fields:["Sejarah","Kenegaraan","Kebangsaan","Politik"],color:"#B8172C"},
   {id:"togar",name:"Bang Togar",role:"Pemandu wisata keliling Nusantara",fields:["Geografi","Alam","Kuliner","Olahraga","Lingkungan"],color:"#0A6E7A"},
@@ -2481,7 +3648,7 @@ var store={get:function(k,d){try{var v=localStorage.getItem("pn:"+k);return v==n
            set:function(k,v){try{localStorage.setItem("pn:"+k,JSON.stringify(v));}catch(e){}}};
 
 /* player settings: text size, theme, relaxed clock, calm motion, and which sounds play */
-var SET=(function(){var d={size:0,theme:"auto",relax:false,calm:false,sfx:true,tick:true,drone:true,vib:true},s=store.get("set",{});for(var k in s)if(k in d)d[k]=s[k];return d;})();
+var SET=(function(){var d={size:0,theme:"auto",relax:false,calm:false,sfx:true,tick:true,drone:true,vib:true,adapt:true},s=store.get("set",{});for(var k in s)if(k in d)d[k]=s[k];return d;})();
 function $(id){return document.getElementById(id);}
 function openDlg(id){var d=$(id);if(typeof d.showModal==="function"){d.showModal();}else{d.setAttribute("open","");d.classList.add("pn-open");document.body.classList.add("pn-modal");var f=d.querySelector("button");if(f)f.focus();}}
 function closeDlg(id){var d=typeof id==="string"?$(id):id;if(!d.open&&!d.hasAttribute("open"))return;if(typeof d.close==="function"){d.close();}else{d.removeAttribute("open");d.classList.remove("pn-open");document.body.classList.remove("pn-modal");d.dispatchEvent(new Event("close"));}}
@@ -2624,8 +3791,8 @@ function ffSubmit(timedOut){
     var best=store.get("ffBest",0),isBest=!best||took<best;if(isBest)store.set("ffBest",took);
     SFX.correct();buzz(30);stamp($("ffStamp"),"Karcis sah");
     $("ffResTitle").textContent="Benar, "+secs(took)+" detik.";
-    $("ffResBody").textContent=(isBest?"Rekor Jari Tercepat baru. ":"")+"Silakan naik, "+playerName()+". Pertanyaan pertama menunggu di Sabang.";
-    $("ffGo").textContent="Berangkat dari Sabang";
+    $("ffResBody").textContent=(isBest?"Rekor Jari Tercepat baru. ":"")+"Silakan naik, "+playerName()+". Pertanyaan pertama menunggu di "+place(1)+".";
+    $("ffGo").textContent="Berangkat dari "+place(1);
   }else{
     SFX.wrong();buzz([70,50,70]);stamp($("ffStamp"),timedOut?"Waktu habis":"Belum tepat","bad");
     $("ffResTitle").textContent=timedOut?"Waktunya habis.":"Urutannya belum tepat.";
@@ -2638,15 +3805,26 @@ function ffSubmit(timedOut){
 
 /* ---------- main game ---------- */
 var S=null;
+/* adaptive difficulty: a category answered well (85% or more of at least 8) gets questions one tier higher,
+   a category answered poorly (45% or less) one tier lower; prizes and the ladder stay the same */
+function adjMap(){
+  var m={};if(!SET.adapt)return m;var s=store.get("cat",{});
+  for(var c in s){var v=s[c];if(v[1]>=8){var p=v[0]/v[1];m[c]=p>=.85?1:p<=.45?-1:0;}}
+  return m;
+}
+function adjOf(c){return adjMap()[c]||0;}
 /* no repeats: every question shown gets a stamp; picks go to never-seen questions first, then the longest-ago seen */
 function seenMap(){return store.get("seen2",{});}
 function markSeen(q){var m=seenMap(),n=store.get("seenN",0)+1;store.set("seenN",n);m[q.id]=n;store.set("seen2",m);}
 function freshest(pool,k){var m=seenMap();return shuffle(pool.slice()).sort(function(a,b){return (m[a.id]||0)-(m[b.id]||0);}).slice(0,k);}
 function pickQuestions(mode){
-  var picked=[];
+  var picked=[],adj=adjMap();
   for(var lv=1;lv<=15;lv++){
     var t=tierOf(lv);
-    picked.push(freshest(BANK.filter(function(q){return q.t===t&&picked.indexOf(q)<0&&inMode(q,mode);}),1)[0]);
+    var fit=function(q){var a=Math.max(1,Math.min(5,t+(adj[q.c]||0)));return q.t===a;};
+    var pool=BANK.filter(function(q){return fit(q)&&picked.indexOf(q)<0&&inMode(q,mode);});
+    if(!pool.length)pool=BANK.filter(function(q){return q.t===t&&picked.indexOf(q)<0&&inMode(q,mode);});
+    picked.push(freshest(pool,1)[0]);
   }
   return picked;
 }
@@ -2666,13 +3844,13 @@ function show(id){
 }
 function hostLine(){
   var lv=S.level,n=playerName(),p=rp(LADDER[lv-1]),c=place(lv);
-  if(lv===1)return "Selamat datang di Titik Nol Kilometer, Sabang, "+n+". Pertanyaan pertama, untuk "+p+".";
-  if(lv===5)return "Kita sampai di Jakarta. Jawab benar, dan "+p+" aman di tanganmu.";
-  if(lv===6)return "Jakarta sudah jadi pos aman. Bantuan Ganti Soal sekarang bisa dipakai. Selamat datang di "+c+".";
-  if(lv===10)return "Makassar, pos aman kedua. Satu jawaban benar lagi untuk mengunci "+p+".";
+  if(lv===1)return "Selamat datang di "+RT.first+", "+n+". Pertanyaan pertama, untuk "+p+".";
+  if(lv===5)return "Kita sampai di "+c+". Jawab benar, dan "+p+" aman di tanganmu.";
+  if(lv===6)return place(5)+" sudah jadi pos aman. Bantuan Ganti Soal sekarang bisa dipakai. Selamat datang di "+c+".";
+  if(lv===10)return c+", pos aman kedua. Satu jawaban benar lagi untuk mengunci "+p+".";
   if(lv===11)return "Dari sini tidak ada batas waktu, dan Dua Kali Jawab sudah terbuka. Kita di "+c+".";
-  if(lv===14)return "Timika. Puncak Jaya sudah kelihatan, "+n+". Pertanyaan ini untuk "+p+".";
-  if(lv===15)return "Ini dia, pertanyaan terakhir di Puncak Jaya. Rp1 miliar.";
+  if(lv===14)return c+". "+place(15)+" sudah kelihatan, "+n+". Pertanyaan ini untuk "+p+".";
+  if(lv===15)return "Ini dia, pertanyaan terakhir di "+c+". Rp1 miliar.";
   var lines=["Kita singgah di "+c+". Pertanyaan untuk "+p+".","Selamat datang di "+c+", "+n+". Hadiahnya naik jadi "+p+".",c+". Pertanyaan berikutnya, untuk "+p+"."];
   return lines[lv%lines.length];
 }
@@ -2681,7 +3859,7 @@ function loadLevel(keepHelper){
   var q=S.qs[S.level-1];
   S.opts=shuffle(q.o.map(function(text,i){return {text:text,correct:i===0};}));
   S.removed={};S.marked={};S.sel=-1;S.phase="answering";S.ddActive=false;S.fiftyHere=false;
-  catChip($("qCat"),q.c);markSeen(q);cityNote(S.level);cityPhoto(S.level);$("qText").textContent=q.q;
+  catChip($("qCat"),q.c);qPhoto("q",q);markSeen(q);cityNote(S.level);cityPhoto(S.level);$("qText").textContent=q.q;
   $("stPrize").textContent=rp(LADDER[S.level-1]);
   $("stPlace").textContent=place(S.level);
   $("stLevel").textContent="Persinggahan "+S.level+" dari 15"+(SAFE[S.level]?", pos aman":"");
@@ -2768,7 +3946,7 @@ function reveal(timedOut){
   if(ok){
     SFX[S.level===15?"win":SAFE[S.level]?"gong":"correct"]();buzz(S.level===15||SAFE[S.level]?[40,60,40]:30);
     stamp($("fbStamp"),S.level===15?"Puncak":SAFE[S.level]?"Pos aman":"Benar");
-    $("fbTitle").textContent=S.level===15?"Kamu sampai di Puncak Jaya.":(SAFE[S.level]?place(S.level)+" jadi pos aman. "+rp(LADDER[S.level-1])+" terkunci.":"Benar. Hadiahmu sekarang "+rp(LADDER[S.level-1])+".");
+    $("fbTitle").textContent=S.level===15?"Kamu sampai di "+place(15)+".":(SAFE[S.level]?place(S.level)+" jadi pos aman. "+rp(LADDER[S.level-1])+" terkunci.":"Benar. Hadiahmu sekarang "+rp(LADDER[S.level-1])+".");
     $("fbAnswer").textContent=(S.level===15?"Lima belas pertanyaan, lima belas kota, semuanya benar.":"Berikutnya: "+place(S.level+1)+", untuk "+rp(LADDER[S.level])+".")+(newBadge?" Lencana baru: "+place(S.level)+".":"");
     say(S.level===15?"Luar biasa, "+playerName()+"! Satu miliar rupiah!":"Benar! Kamu baru saja memenangkan "+rp(LADDER[S.level-1])+".");
     $("nextBtn").textContent=S.level===15?"Lihat cek hadiah":"Lanjut ke "+place(S.level+1);
@@ -2822,7 +4000,7 @@ function renderLifelines(){
     b.disabled=used||locked||!active||blocked;
     b.classList.toggle("used",used);b.classList.toggle("waiting",!!locked);
     var lk=b.querySelector(".lock");if(lk)lk.hidden=!locked;
-    b.setAttribute("aria-label",x[2]+(used?", sudah dipakai":locked?", terbuka "+(key==="sw"?"setelah Jakarta":"setelah Makassar"):blocked?", tidak bisa digabung dengan bantuan yang sedang aktif":""));
+    b.setAttribute("aria-label",x[2]+(used?", sudah dipakai":locked?", terbuka setelah "+(key==="sw"?place(5):place(10)):blocked?", tidak bisa digabung dengan bantuan yang sedang aktif":""));
   });
   $("lQuit").disabled=!active||S.ddActive;
 }
@@ -2950,7 +4128,7 @@ function finish(kind,prize){
   var answered=S.history.filter(function(h){return !h.switched&&!h.quit;});
   var correct=answered.filter(function(h){return h.ok;}).length;
   var stop=place(S.level);
-  var titles={win:"Kamu sampai di Puncak Jaya.",wrong:"Perjalanan terhenti di "+stop+".",timeout:"Waktu habis di "+stop+".",quit:S.level>1?"Kamu turun di "+place(S.level-1)+".":"Kamu turun sebelum berangkat."};
+  var titles={win:"Kamu sampai di "+place(15)+".",wrong:"Perjalanan terhenti di "+stop+".",timeout:"Waktu habis di "+stop+".",quit:S.level>1?"Kamu turun di "+place(S.level-1)+".":"Kamu turun sebelum berangkat."};
   $("endEyebrow").textContent=kind==="win"?"Selamat, "+playerName():"Perjalanan selesai";
   $("endTitle").textContent=titles[kind];
   $("endPrize").textContent=rp(prize);
@@ -2968,7 +4146,7 @@ function finish(kind,prize){
   });
   $("review").innerHTML=r;reviewFilter($("review"));wrongButtons();
   var usedN=0;for(var k in S.used)if(S.used[k])usedN++;
-  S.result={kind:kind,prize:prize,reached:kind==="win"?"Puncak Jaya":kind==="quit"?(S.level>1?place(S.level-1):"Sabang"):stop,correct:correct,answered:answered.length,lifelines:usedN,trip:answered.map(function(h){return h.ok;})};
+  S.result={kind:kind,prize:prize,reached:kind==="win"?place(15):kind==="quit"?(S.level>1?place(S.level-1):place(1)):stop,correct:correct,answered:answered.length,lifelines:usedN,trip:answered.map(function(h){return h.ok;})};
   prepareShare();
   show("end");$("endTitle").focus({preventScroll:true});
   if(kind==="win")SFX.win();
@@ -3046,10 +4224,10 @@ function renderRapor(){
   }
   h+='<div class="sbars">';
   rows.forEach(function(r){
-    var tag=r.n<MIN_N?"belum cukup data":r.p<WEAK?"perlu latihan":r.p>=STRONG?"kuat":"";
+    var tag=r.n<MIN_N?"belum cukup data":r.p<WEAK?"perlu latihan":r.p>=STRONG?"kuat":"";var aj=adjOf(r.c);if(aj)tag+=(tag?", ":"")+(aj>0?"soal dinaikkan":"soal diturunkan");
     h+=sbar(r.c,r.p,WEAK,'<b>'+r.p+'%</b> · '+r.r+' dari '+r.n+(tag?' · <em class="t-'+(r.n<MIN_N?"na":r.p<WEAK?"weak":"ok")+'">'+tag+'</em>':''));
   });
-  h+='</div><p class="note">Garis tipis menandai '+WEAK+'%. Kategori dengan kurang dari '+MIN_N+' jawaban belum dinilai.</p>';
+  h+='</div><p class="note">Garis tipis menandai '+WEAK+'%. Kategori dengan kurang dari '+MIN_N+' jawaban belum dinilai.'+(SET.adapt?' Kategori yang 85% benar atau lebih dari minimal 8 jawaban mendapat soal satu tingkat lebih sulit, yang 45% atau kurang satu tingkat lebih mudah.':'')+'</p>';
   if(ex.length){
     h+='<h3>Latihan ujian terakhir</h3><ol class="exhist">';
     ex.slice(-5).reverse().forEach(function(x){h+='<li><span>'+new Date(x.d).toLocaleDateString("id-ID",{day:"numeric",month:"short"})+'</span><span>Wawasan '+x.w+', Nalar '+x.n+', Sikap '+x.s+'</span><b>'+(x.w+x.n+x.s)+'</b><span class="'+(x.pass?"r-ok":"r-bad")+'">'+(x.pass?"Lulus":"Belum lulus")+'</span></li>';});
@@ -3115,16 +4293,16 @@ function drawGame(){
   var n=15,gap=b.w/(n-1);
   g.strokeStyle=INK.rule;g.lineWidth=4;g.setLineDash([4,8]);g.beginPath();g.moveTo(b.x,y);g.lineTo(b.x+b.w,y);g.stroke();g.setLineDash([]);
   for(var i=0;i<n;i++){var v=R.trip[i];g.beginPath();g.arc(b.x+i*gap,y,13,0,Math.PI*2);g.fillStyle=v===true?INK.ok:v===false?INK.merah:INK.card;g.fill();g.lineWidth=4;g.strokeStyle=v===true?INK.ok:v===false?INK.merah:INK.rule;g.stroke();}
-  y+=52;g.font=F_(700,24);g.fillStyle=INK.muted;g.fillText("Sabang",b.x,y);g.textAlign="right";g.fillText("Puncak Jaya",b.x+b.w,y);g.textAlign="left";y+=70;
+  y+=52;g.font=F_(700,24);g.fillStyle=INK.muted;g.fillText(place(1),b.x,y);g.textAlign="right";g.fillText(place(15),b.x+b.w,y);g.textAlign="left";y+=70;
   g.fillStyle=INK.ink;g.font=F_(700,32);
-  y=wrapText(g,(R.kind==="win"?"Sampai di Puncak Jaya.":R.kind==="quit"?"Turun di "+R.reached+".":"Perjalanan terhenti di "+R.reached+".")+" Benar "+R.correct+" dari "+R.answered+", bantuan terpakai "+R.lifelines+".",b.x,y,b.w,44);
+  y=wrapText(g,(R.kind==="win"?"Sampai di "+place(15)+".":R.kind==="quit"?"Turun di "+R.reached+".":"Perjalanan terhenti di "+R.reached+".")+" Benar "+R.correct+" dari "+R.answered+", bantuan terpakai "+R.lifelines+".",b.x,y,b.w,44);
   /* the photo of the stop where the trip ended fills the space above the footer */
   var top=y+20,bot=b.bottom-140;
   if(shareImg&&shareImg.complete&&shareImg.naturalWidth&&bot-top>120){
     var bw=b.w,bh=bot-top,iw=shareImg.naturalWidth,ih=shareImg.naturalHeight,sc=Math.max(bw/iw,bh/ih),sw=bw/sc,sh=bh/sc;
     g.save();rrect(g,b.x,top,bw,bh,18);g.clip();g.drawImage(shareImg,(iw-sw)/2,(ih-sh)/2,sw,sh,b.x,top,bw,bh);g.restore();
     rrect(g,b.x,top,bw,bh,18);g.lineWidth=4;g.strokeStyle=INK.ink;g.stroke();
-    var cap=CREDITS[shareIdx]?CREDITS[shareIdx].cap:R.reached;g.font=F_(700,24);var cw=g.measureText(cap).width+28;
+    var cap=CRED[shareIdx]?CRED[shareIdx].cap:R.reached;g.font=F_(700,24);var cw=g.measureText(cap).width+28;
     rrect(g,b.x+16,bot-56,cw,40,20);g.fillStyle="rgba(10,14,20,.72)";g.fill();g.fillStyle="#fff";g.fillText(cap,b.x+30,bot-28);
   }
   stampAt(g,R.kind==="win"?"Puncak":R.prize>0?"Sah":"Nihil",b.x+b.w-110,b.top+150,R.kind==="win"||R.prize>0?INK.ok:INK.merahT);
@@ -3160,7 +4338,7 @@ function prepareShare(kind){
   else ready();
 }
 function gameText(){
-  var R=S.result,where=R.kind==="win"?"sampai di Puncak Jaya":R.kind==="quit"?"turun di "+R.reached:"berhenti di "+R.reached;
+  var R=S.result,where=R.kind==="win"?"sampai di "+R.reached:R.kind==="quit"?"turun di "+R.reached:"berhenti di "+R.reached;
   return "Aku "+where+" di Puncak Nusantara dan membawa pulang "+rp(R.prize)+". Benar "+R.correct+" dari "+R.answered+", bantuan terpakai "+R.lifelines+". Coba kalahkan: "+GAME_URL;
 }
 function examText(){
@@ -3228,7 +4406,7 @@ function renderExam(focus){
   var it=E.items[E.i],within=E.items.filter(function(x,j){return x.sec===it.sec&&j<=E.i;}).length;
   $("exSection").textContent="Bagian "+secName(it.sec)+", "+within+" dari 10";
   $("exCount").textContent="Soal "+(E.i+1)+" dari "+E.items.length;
-  catChip($("exCat"),it.sec==="s"?"Sikap":it.q.c);
+  catChip($("exCat"),it.sec==="s"?"Sikap":it.q.c);qPhoto("ex",it.sec==="s"?null:it.q);
   $("exText").textContent=it.q.q;
   var box=$("exOpts");box.innerHTML="";
   it.opts.forEach(function(o,k){
@@ -3310,35 +4488,25 @@ function setupInstall(){
 
 /* ================= more.js: daily challenge, wrong-answer review, duel, badges, settings, update notice ================= */
 
-/* ---------- one line about each stop, shown under the host ---------- */
-var CITY=[
-  "Tugu Titik Nol Kilometer Indonesia berdiri di Pulau Weh, titik paling barat tempat perjalanan ini dimulai.",
-  "Istana Maimun dibangun Kesultanan Deli dan selesai pada 1891. Sampai sekarang masih dihuni kerabat sultan.",
-  "Jam Gadang berdiri sejak 1926. Bung Hatta lahir di kota ini pada 1902.",
-  "Jembatan Ampera melintasi Sungai Musi sejak 1965. Wilayah ini diyakini pernah menjadi pusat Sriwijaya.",
-  "Tugu Monas setinggi 132 meter, puncaknya berupa lidah api berlapis emas.",
-  "Gedung Merdeka menjadi tempat Konferensi Asia Afrika pada April 1955.",
-  "Sumbu filosofi dari Tugu, Keraton, sampai Panggung Krapyak masuk Warisan Dunia UNESCO pada 2023.",
-  "Pertempuran 10 November 1945 di kota ini diperingati setiap tahun sebagai Hari Pahlawan.",
-  "Puputan Badung pada 1906 dikenang lewat Monumen Bajra Sandhi di Renon.",
-  "Benteng Rotterdam awalnya bernama Benteng Ujung Pandang, dibangun Kerajaan Gowa.",
-  "Kota pelabuhan ini menjadi pintu masuk ke Taman Nasional Komodo, Warisan Dunia UNESCO sejak 1991.",
-  "Taman Nasional Bunaken di depan kota ini terkenal dengan dinding karangnya yang curam.",
-  "UNESCO menetapkan Ambon sebagai Kota Musik pada 2019.",
-  "Kota di kaki Pegunungan Sudirman ini menjadi pintu terdekat menuju puncak tertinggi Indonesia.",
-  "Puncak Jaya, sekitar 4.884 meter, adalah titik tertinggi Indonesia dan salah satu tujuh puncak benua."
-];
-/* longitude, latitude of each stop, for the badge map */
-var GEO=[[95.32,5.89],[98.67,3.59],[100.37,-0.31],[104.76,-2.99],[106.85,-6.21],[107.61,-6.91],[110.36,-7.80],[112.75,-7.25],[115.22,-8.65],[119.43,-5.15],[119.89,-8.50],[124.84,1.47],[128.18,-3.70],[136.89,-4.55],[137.16,-4.08]];
+/* ---------- per-route data (CITY, GEO, IMG, CRED, PLACES) is set by useRoute() in app.js ---------- */
+function cityKey(id){id=id||RT.id;return id==="nusantara"?"cities":"cities:"+id;}
 /* the photo of the current stop, with its credit on a small button */
 function cityPhoto(lv){
-  var im=$("banImg"),c=CREDITS[lv-1];
+  var im=$("banImg"),c=CRED[lv-1];
   if(IMG[lv-1]){im.src=IMG[lv-1];im.alt=c?c.cap:place(lv);}
   $("banCr").textContent=c?"Foto: "+c.cap:"";$("banCr").dataset.credit=lv;
 }
 function openCredits(){
-  var h="";CREDITS.forEach(function(c){h+='<li><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.cap)+'</a>, oleh '+esc(c.by)+', '+esc(c.lic)+'</li>';});
+  var h="",line=function(c){return '<li><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.cap)+'</a>, oleh '+esc(c.by)+', '+esc(c.lic)+'</li>';};
+  ROUTES.forEach(function(r){var seen={};h+='<li class="cr-h">'+esc(r.name)+'</li>';r.img.forEach(function(n){if(CREDITS[n]&&!seen[n]){seen[n]=1;h+=line(CREDITS[n]);}});});
+  h+='<li class="cr-h">Foto pada soal</li>';Object.keys(CREDITS).filter(function(k){return k.indexOf("q-")===0;}).forEach(function(k){h+=line(CREDITS[k]);});
   $("creditList").innerHTML=h;openDlg("creditDlg");
+}
+/* a photo on some questions (temples, traditional houses, animals); hidden when the question has none */
+function qPhoto(pre,q){
+  var key=q&&q.p?(IMGS[q.p]?q.p:"q-"+q.p):"",u=key&&IMGS[key],fig=$(pre+"Fig");if(!fig)return;
+  fig.hidden=!u;if(!u)return;
+  var c=CREDITS[key];$(pre+"Img").src=u;$(pre+"Img").alt=c?c.cap:"";$(pre+"Cr").textContent=c?"Foto: "+c.cap:"";
 }
 function cityNote(lv){var el=$("cityNote");el.textContent="";var b=document.createElement("b");b.textContent=place(lv)+". ";el.appendChild(b);el.appendChild(document.createTextNode(CITY[lv-1]));}
 
@@ -3373,12 +4541,19 @@ function reviewFilter(box){
 }
 
 /* ---------- badges: one per stop passed in the main game, plus achievements ---------- */
-function earnCity(lv){var m=store.get("cities",{});if(m[lv])return false;m[lv]=1;store.set("cities",m);return true;}
+function earnCity(lv){var k=cityKey(),m=store.get(k,{});if(m[lv])return false;m[lv]=1;store.set(k,m);return true;}
+function allCities(){var n=0;ROUTES.forEach(function(r){n+=Object.keys(store.get(cityKey(r.id),{})).length;});return n;}
 function feats(){
-  var ff=store.get("ffBest",0),c=store.get("cities",{}),ex=store.get("exams",[]),dl=dailyStore(),done=dl.done||{};
+  var ff=store.get("ffBest",0),ex=store.get("exams",[]),dl=dailyStore(),done=dl.done||{};
+  var safeAny=ROUTES.some(function(r){return store.get(cityKey(r.id),{})[5];}),end=function(id){return !!store.get(cityKey(id),{})[15];};
+  var played=Object.keys(store.get("season",{})).length;
   var perfect=Object.keys(done).some(function(k){return done[k]===5;});
   return [
-    {n:"Pos aman pertama",d:"Lolos sampai Jakarta.",ok:!!c[5]},
+    {n:"Pos aman pertama",d:"Lolos sampai pos aman pertama di jalur mana pun.",ok:safeAny},
+    {n:"Puncak Nusantara",d:"Sampai di Puncak Jaya lewat Lintas Nusantara.",ok:end("nusantara")},
+    {n:"Saudagar rempah",d:"Sampai di Banda Neira lewat Jalur Rempah.",ok:end("rempah")},
+    {n:"Penjelajah Sumatra",d:"Sampai di Krakatau lewat Lintas Sumatra.",ok:end("sumatra")},
+    {n:"Ikut merayakan",d:"Menyelesaikan satu edisi musiman.",ok:played>0},
     {n:"Jari kilat",d:"Menang Jari Tercepat di bawah 8 detik.",ok:ff>0&&ff<8},
     {n:"Lulus latihan",d:"Lulus di ketiga bagian Latihan Ujian.",ok:ex.some(function(x){return x.pass;})},
     {n:"Harian sempurna",d:"Lima dari lima di Tantangan Harian.",ok:perfect},
@@ -3388,23 +4563,31 @@ function feats(){
   ];
 }
 function mapSVG(c){
-  var X=function(lon){return 24+(lon-95)/(137.5-95)*592;},Y=function(lat){return 22+(6.5-lat)/16*196;};
+  /* bounds come from the route itself, padded and kept at the map's true aspect */
+  var lo=GEO.map(function(g){return g[0];}),la=GEO.map(function(g){return g[1];});
+  var x0=Math.min.apply(0,lo),x1=Math.max.apply(0,lo),y0=Math.min.apply(0,la),y1=Math.max.apply(0,la);
+  var sc=Math.min(592/Math.max(x1-x0,1),196/Math.max(y1-y0,1)),ox=24+(592-(x1-x0)*sc)/2,oy=22+(196-(y1-y0)*sc)/2;
+  var X=function(lon){return ox+(lon-x0)*sc;},Y=function(lat){return oy+(y1-lat)*sc;};
   var pts=GEO.map(function(g){return X(g[0]).toFixed(1)+","+Y(g[1]).toFixed(1);}).join(" ");
   var got=PLACES.filter(function(p,i){return c[i+1];}).length;
   var s='<svg class="bmap" viewBox="0 0 640 240" role="img" aria-label="Peta rute: '+got+' dari 15 kota sudah dilewati"><polyline points="'+pts+'" fill="none" class="bm-route"/>';
   GEO.forEach(function(g,i){s+='<circle cx="'+X(g[0]).toFixed(1)+'" cy="'+Y(g[1]).toFixed(1)+'" r="'+(i===14?9:7)+'" class="'+(c[i+1]?"bm-on":"bm-off")+'"><title>'+PLACES[i]+(c[i+1]?", sudah dilewati":", belum")+'</title></circle>';});
-  s+='<text x="'+X(GEO[0][0])+'" y="'+(Y(GEO[0][1])-14)+'" class="bm-t">Sabang</text><text x="'+(X(GEO[14][0])-4)+'" y="'+(Y(GEO[14][1])-16)+'" text-anchor="end" class="bm-t">Puncak Jaya</text>';
+  s+='<text x="'+X(GEO[0][0])+'" y="'+(Y(GEO[0][1])-14)+'" class="bm-t">'+esc(place(1))+'</text><text x="'+(X(GEO[14][0])-4)+'" y="'+(Y(GEO[14][1])-16)+'" text-anchor="end" class="bm-t">'+esc(place(15))+'</text>';
   return s+'</svg>';
 }
-function openBadges(){
-  var c=store.get("cities",{}),got=0,h="";
+function openBadges(id){
+  var keep=RT.id;if(typeof id==="string")useRoute(id);
+  var c=store.get(cityKey(),{}),got=0,h="";
+  $("badgeTabs").innerHTML=ROUTES.map(function(r){return '<button type="button" class="chip" data-r="'+r.id+'" aria-pressed="'+(r.id===RT.id)+'">'+esc(r.name)+'</button>';}).join("");
+  [].forEach.call($("badgeTabs").children,function(b){b.addEventListener("click",function(){openBadges(b.dataset.r);});});
   PLACES.forEach(function(p,i){var on=!!c[i+1];if(on)got++;h+='<li class="'+(on?"on":"")+(SAFE[i+1]?" safe":"")+'">'+(IMG[i]?'<img src="'+IMG[i]+'" alt="" loading="lazy">':'')+'<span><i aria-hidden="true">'+(i+1)+'</i>'+p+'<span class="sr">'+(on?", sudah dilewati":", belum")+'</span></span></li>';});
   $("badgeCities").innerHTML=h;$("badgeMap").innerHTML=mapSVG(c);
   var f=feats(),fg=f.filter(function(x){return x.ok;}).length,fh="";
   f.forEach(function(x){fh+='<li class="'+(x.ok?"on":"")+'"><b>'+x.n+'</b><span>'+x.d+'</span><em>'+(x.ok?"Didapat":"Belum")+'</em></li>';});
   $("badgeFeats").innerHTML=fh;
-  $("badgeSum").textContent=got+" dari 15 kota sudah dilewati, "+fg+" dari "+f.length+" lencana prestasi. Kota dihitung setelah pertanyaannya dijawab benar di permainan utama.";
-  openDlg("badgeDlg");
+  $("badgeSum").textContent=RT.name+": "+got+" dari 15 kota sudah dilewati. Semua jalur: "+allCities()+" dari "+ROUTES.length*15+" kota, "+fg+" dari "+f.length+" lencana prestasi. Kota dihitung setelah pertanyaannya dijawab benar di permainan utama.";
+  if(keep!==RT.id)useRoute(keep);
+  if(!$("badgeDlg").open)openDlg("badgeDlg");
 }
 
 /* ---------- daily challenge: same five questions for everyone on the same date ---------- */
@@ -3458,12 +4641,12 @@ function startDuel(a,b){
 function drLoad(){
   var q=D.qs[D.i],n=D.qs.length,duel=D.kind==="duel";
   D.opts=shuffle(q.o.map(function(t,k){return {text:t,correct:k===0};}));D.phase="ask";D.sel=-1;
-  $("drKind").textContent=D.kind==="cat"?"Latihan "+D.cat:DR_NAME[D.kind];
+  $("drKind").textContent=D.kind==="cat"?"Latihan "+D.cat:D.kind==="season"?"Edisi "+D.ev.name:DR_NAME[D.kind];
   if(duel){var r=Math.floor(D.i/2)+1,pl=D.players[D.i%2];$("drCount").textContent="Giliran "+pl.name;$("drScoreL").textContent="Babak "+r+" dari 5";$("drScore").textContent=r+" poin";}
   else{$("drCount").textContent="Soal "+(D.i+1)+" dari "+n;$("drScoreL").textContent="Benar";$("drScore").textContent=D.score;}
   $("duelBar").hidden=!duel;
   if(duel)$("duelBar").innerHTML=D.players.map(function(p,k){return '<div class="pl'+(k===D.i%2?" now":"")+'"><span>'+esc(p.name)+'</span><b>'+p.score+'</b></div>';}).join("");
-  catChip($("drCat"),q.c,", tingkat "+q.t);
+  catChip($("drCat"),q.c,", tingkat "+q.t);qPhoto("dr",q);
   $("drText").textContent=q.q;markSeen(q);
   var box=$("drOpts");box.innerHTML="";
   D.opts.forEach(function(o,k){
@@ -3537,13 +4720,19 @@ function drFinish(){
     title=a.score===b.score?"Seri, "+a.score+" lawan "+b.score+".":(a.score>b.score?a.name:b.name)+" menang, "+Math.max(a.score,b.score)+" lawan "+Math.min(a.score,b.score)+".";
     sum='<div class="duelbar">'+D.players.map(function(p){return '<div class="pl"><span>'+esc(p.name)+'</span><b>'+p.score+'</b><small>'+p.right+' dari 5 benar</small></div>';}).join("")+'</div><p class="note">Babak 1 bernilai 1 poin, babak 5 bernilai 5 poin.</p>';
     share=true;
+  }else if(K==="season"){
+    var sk=D.ev.id+":"+new Date().getFullYear(),sm=store.get("season",{}),prev=sm[sk]||0;
+    if(n>=D.qs.length&&right>prev){sm[sk]=right;store.set("season",sm);}
+    title="Benar "+right+" dari "+n+" di edisi "+D.ev.name+".";
+    sum='<div class="sq" role="img" aria-label="'+right+' benar dari '+n+'">'+squares(res)+'</div><p>Skor terbaikmu tahun ini: <b>'+Math.max(prev,n>=D.qs.length?right:0)+'</b> dari '+D.qs.length+'</p><p class="note">Edisi ini tersedia sampai '+mdLong(D.ev.to)+'.</p>';
+    share=true;
   }else{
     var left=wrongCount();
     title="Benar "+right+" dari "+n+".";
     sum='<div class="sq" role="img" aria-label="'+right+' benar dari '+n+'">'+squares(res)+'</div>'+(K==="wrong"?'<p>Sisa di daftar soal salah: <b>'+left+'</b></p>':'<p>Kategori '+esc(D.cat)+'. Hasilnya masuk ke rapor.</p>');
     again=K==="cat"||left>0;
   }
-  $("drEndKind").textContent=K==="cat"?"Latihan "+D.cat:DR_NAME[K]+(K==="daily"?", "+dateLong(D.key):"");
+  $("drEndKind").textContent=K==="cat"?"Latihan "+D.cat:K==="season"?"Edisi "+D.ev.name:DR_NAME[K]+(K==="daily"?", "+dateLong(D.key):"");
   $("drEndTitle").textContent=title;$("drSum").innerHTML=sum;
   $("drShare").hidden=!share;$("drAgain").hidden=!again;$("drAgain").textContent=K==="duel"?"Duel ulang":K==="wrong"?"Ulang lagi":"Main lagi";
   var r='<h2>Pembahasan</h2>';
@@ -3559,14 +4748,69 @@ function drFinish(){
 }
 function drShareText(){
   if(D.kind==="daily"){var dl=dailyStore();return "Tantangan Harian Puncak Nusantara, "+dateLong(D.key)+": "+D.score+" dari 5\n"+D.res.map(function(r){return r.ok?"🟩":"🟥";}).join("")+"\nRuntunan "+dailyStreak(dl)+" hari. Coba soal yang sama: "+GAME_URL;}
+  if(D.kind==="season")return "Edisi "+D.ev.name+" Puncak Nusantara: "+D.score+" dari "+D.qs.length+"\n"+D.res.map(function(r){return r.ok?"🟩":"🟥";}).join("")+"\nCoba juga: "+GAME_URL;
   var a=D.players[0],b=D.players[1];
   return "Duel Puncak Nusantara: "+a.name+" "+a.score+", "+b.name+" "+b.score+". Tantang temanmu: "+GAME_URL;
 }
 function drAgain(){
   if(D.kind==="duel")startDuel(D.players[0].name,D.players[1].name);
   else if(D.kind==="cat")startCat(D.cat);
+  else if(D.kind==="season")startSeason();
   else startWrong();
 }
+
+/* ---------- seasonal editions: a 10-question pack that appears around a national day ---------- */
+var SEASON=JSON.parse(document.getElementById("season").textContent);
+SEASON.forEach(function(ev){ev.qs.forEach(function(q){q.id="s"+hid(q.q+"|"+q.o[0]);});});
+function mdToday(){var d=new Date();return String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function mdLong(md){var p=md.split("-");return new Date(2000,+p[0]-1,+p[1]).toLocaleDateString("id-ID",{day:"numeric",month:"long"});}
+function seasonNow(){var md=mdToday();return SEASON.filter(function(e){return e.from<=md&&md<=e.to;})[0]||null;}
+function seasonNext(){var md=mdToday(),s=SEASON.slice().sort(function(a,b){return a.from<b.from?-1:1;});return s.filter(function(e){return e.from>md;})[0]||s[0];}
+function seasonTeaser(){
+  var ev=seasonNow(),card=$("seasonCard"),nx=seasonNext();
+  if(ev){
+    var best=store.get("season",{})[ev.id+":"+new Date().getFullYear()];
+    card.style.setProperty("--h",ev.h);card.classList.remove("off");
+    $("seasonName").textContent="Edisi "+ev.name;
+    $("seasonText").textContent=ev.blurb+" Tersedia sampai "+mdLong(ev.to)+"."+(best!=null?" Skor terbaikmu: "+best+" dari "+ev.qs.length+".":"");
+    $("seasonBtn").hidden=false;$("seasonBtn").textContent=best!=null?"Main lagi":"Main edisi ini";
+  }else{
+    card.style.setProperty("--h",nx.h);card.classList.add("off");
+    $("seasonName").textContent="Edisi musiman";
+    $("seasonText").textContent="Paket 10 soal khusus muncul otomatis menjelang hari besar nasional. Edisi berikutnya: "+nx.name+", mulai "+mdLong(nx.from)+".";
+    $("seasonBtn").hidden=true;
+  }
+}
+function startSeason(){
+  var ev=seasonNow();if(!ev)return;
+  D={kind:"season",ev:ev,qs:ev.qs.slice().sort(function(a,b){return a.t-b.t;}),i:0,res:[],score:0};
+  show("drill");drLoad();
+}
+
+/* ---------- route picker: three journeys, same questions and prizes ---------- */
+function routeUI(){
+  var box=$("routePick");
+  if(!box.dataset.built){
+    box.dataset.built="1";
+    box.insertAdjacentHTML("beforeend",ROUTES.map(function(r){var u=IMGS[r.img[14]]||"";return '<div class="rt"><input type="radio" name="route" id="rt-'+r.id+'" value="'+r.id+'"><label for="rt-'+r.id+'">'+(u?'<img src="'+u+'" alt="" loading="lazy">':'')+'<b>'+esc(r.name)+'</b><small>'+esc(r.sub)+'</small></label></div>';}).join(""));
+    [].forEach.call(box.querySelectorAll("input"),function(i){i.addEventListener("change",function(){store.set("route",i.value);useRoute(i.value);routeUI();warmRoute();});});
+  }
+  var on=$("rt-"+RT.id);if(on)on.checked=true;
+  var p=function(n){return place(n);};
+  $("startTitle").textContent="Dari "+(RT.id==="nusantara"?"Titik Nol Sabang":p(1))+" sampai "+p(15);
+  [1,5,10,15].forEach(function(n,k){var s=$("hs"+k);if(s)s.textContent=p(n);var m=$("rm"+k);if(m)m.textContent=p(n);});
+  $("routeMini").setAttribute("aria-label","Rute: "+p(1)+", "+p(5)+", "+p(10)+", "+p(15));
+  if(IMG[14]){$("heroImg").src=IMG[14];}
+  var hc=CRED[14];$("heroCr").textContent=hc?"Foto: "+hc.cap:"";
+  $("ruleSafe").textContent=p(5)+" dan "+p(10)+". Salah jawab, kamu pulang membawa hadiah pos aman terakhir.";
+  $("ruleHelp").textContent="50:50, Tanya Penonton, Tanya Kawan. Ganti Soal setelah "+p(5)+", Dua Kali Jawab setelah "+p(10)+".";
+  $("ruleTime").textContent="30 detik sampai "+p(5)+", 45 detik sampai "+p(10)+", lalu tanpa batas.";
+  $("startBtn").textContent="Berangkat dari "+p(1);$("ffGo").textContent="Berangkat dari "+p(1);
+  $("lockSw").textContent="setelah "+p(5);$("lockDd").textContent="setelah "+p(10);
+  $("tripA").textContent=p(1);$("tripB").textContent=p(15);
+}
+/* online, fetch the route's photos once so the service worker keeps them for offline play */
+function warmRoute(){if(!navigator.onLine)return;RT.img.forEach(function(n){if(IMGS[n]&&IMGS[n].indexOf("data:")!==0){var i=new Image();i.src=IMGS[n];}});}
 
 /* ---------- start-screen teasers ---------- */
 function moreTeasers(){
@@ -3576,8 +4820,9 @@ function moreTeasers(){
   var n=wrongCount();
   $("wrongText").textContent=n?n+" soal pernah kamu jawab salah. Jawab benar sekali, soal itu keluar dari daftar.":"Belum ada soal salah. Soal yang kamu jawab salah di mode mana pun akan dikumpulkan di sini.";
   $("wrongBtn").disabled=!n;$("wrongBtn").textContent=n?"Ulang soal salah ("+Math.min(n,10)+" soal)":"Ulang soal salah";
-  var c=store.get("cities",{}),got=Object.keys(c).length,fg=feats().filter(function(x){return x.ok;}).length;
-  $("badgeText").textContent=got||fg?got+" dari 15 kota sudah dilewati, "+fg+" lencana prestasi.":"Satu lencana untuk tiap kota yang berhasil kamu lewati, ditambah lencana prestasi.";
+  var got=allCities(),fg=feats().filter(function(x){return x.ok;}).length;
+  $("badgeText").textContent=got||fg?got+" dari "+ROUTES.length*15+" kota di "+ROUTES.length+" jalur sudah dilewati, "+fg+" lencana prestasi.":"Satu lencana untuk tiap kota yang berhasil kamu lewati di setiap jalur, ditambah lencana prestasi.";
+  seasonTeaser();
 }
 
 /* ---------- rapor additions: practice the weakest category, daily stats, exam trend ---------- */
@@ -3623,12 +4868,12 @@ function applySettings(){
 function syncSettingsForm(){
   [].forEach.call(document.querySelectorAll('input[name="sSize"]'),function(i){i.checked=+i.value===SET.size;});
   [].forEach.call(document.querySelectorAll('input[name="sTheme"]'),function(i){i.checked=i.value===SET.theme;});
-  $("sRelax").checked=SET.relax;$("sCalm").checked=SET.calm;$("sSfx").checked=SET.sfx;$("sTick").checked=SET.tick;$("sDrone").checked=SET.drone;$("sVib").checked=SET.vib;
+  $("sRelax").checked=SET.relax;$("sCalm").checked=SET.calm;$("sAdapt").checked=SET.adapt;$("sSfx").checked=SET.sfx;$("sTick").checked=SET.tick;$("sDrone").checked=SET.drone;$("sVib").checked=SET.vib;
 }
 function saveSettings(){
   var sz=document.querySelector('input[name="sSize"]:checked'),th=document.querySelector('input[name="sTheme"]:checked');
   SET.size=sz?+sz.value:0;SET.theme=th?th.value:"auto";
-  SET.relax=$("sRelax").checked;SET.calm=$("sCalm").checked;SET.sfx=$("sSfx").checked;SET.tick=$("sTick").checked;SET.drone=$("sDrone").checked;SET.vib=$("sVib").checked;
+  SET.relax=$("sRelax").checked;SET.calm=$("sCalm").checked;SET.adapt=$("sAdapt").checked;SET.sfx=$("sSfx").checked;SET.tick=$("sTick").checked;SET.drone=$("sDrone").checked;SET.vib=$("sVib").checked;
   store.set("set",SET);applySettings();
   if(!SET.drone)stopDrone();else if(S&&!$("game").hidden&&(S.phase==="answering"||S.phase==="confirm"))startDrone(S.level);
 }
@@ -3645,8 +4890,9 @@ function watchUpdate(reg){
 
 /* ---------- wiring ---------- */
 function wireMore(){
-  if(IMG[14]){$("heroImg").src=IMG[14];}
-  if(IMG[10]){$("dailyImg").src=IMG[10];}
+  if(IMGS.c11){$("dailyImg").src=IMGS.c11;}
+  routeUI();
+  $("seasonBtn").addEventListener("click",startSeason);
   $("creditBtn").addEventListener("click",openCredits);
   [].forEach.call(document.querySelectorAll(".photo-cr"),function(b){b.addEventListener("click",openCredits);});
   $("dailyBtn").addEventListener("click",startDaily);
@@ -3723,6 +4969,7 @@ document.addEventListener("keydown",function(e){
 });
 var savedMode=store.get("mode","mix");if(!MODES[savedMode])savedMode="mix";var modeInput=document.querySelector('input[name="mode"][value="'+savedMode+'"]');if(modeInput)modeInput.checked=true;
 $("pName").value=store.get("name","");$("ffOn").checked=store.get("ff",true);
+useRoute(store.get("route","nusantara"));
 setMuted(muted);applySettings();renderStats();
 setupInstall();wireMore();
 window.__pn={bank:BANK,state:function(){return S;},ff:function(){return F;},exam:function(){return E;},drill:function(){return D;},daily:dailyQuestions,toast:showToast};
