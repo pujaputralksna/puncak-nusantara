@@ -4,7 +4,7 @@
 function hid(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
 var BANK = JSON.parse(document.getElementById("bank").textContent).map(function(q){ q.id=hid(q.q+"|"+q.o[0]); return q; });
 var SIKAP = JSON.parse(document.getElementById("sikap").textContent);
-var GAME_URL="https://pujaputralksna.github.io/puncak-nusantara/";
+var GAME_URL="https://rookie4693.github.io/puncak-nusantara/";
 var FFBANK = JSON.parse(document.getElementById("ffbank").textContent);
 var LADDER=[100000,200000,300000,500000,1000000,2000000,4000000,8000000,16000000,32000000,64000000,125000000,250000000,500000000,1000000000];
 /* 15 real stops, ordered west to east by longitude; the last stop is the summit itself */

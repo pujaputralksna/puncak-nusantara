@@ -1,6 +1,6 @@
 /* Puncak Nusantara offline cache. The game is one HTML file plus 15 city photos; caching them is enough to play without signal.
    Stale-while-revalidate: open instantly from cache, fetch the newer copy in the background for next time.
-   pujaputralksna.github.io also hosts the Gelombang radio, so only caches named puncak-* are ever touched here. */
+   rookie4693.github.io also hosts the Gelombang radio, so only caches named puncak-* are ever touched here. */
 const CACHE = "puncak-__VER__";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "__IMGS__"];
 

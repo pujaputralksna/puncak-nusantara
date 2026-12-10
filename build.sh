@@ -5,7 +5,7 @@
 cd "$(dirname "$0")"
 python3 - <<'PY'
 import base64, hashlib, os, urllib.parse, json
-URL='https://pujaputralksna.github.io/puncak-nusantara/'
+URL='https://rookie4693.github.io/puncak-nusantara/'
 b64=lambda f:base64.b64encode(open(f,'rb').read()).decode()
 fontD=b64('src/fonts/gabarito.woff2');fontB=b64('src/fonts/onest.woff2')
 # city photos: separate files on Pages (cached by the service worker), data URIs inside the single-file artifact
