@@ -40,7 +40,7 @@ var store={get:function(k,d){try{var v=localStorage.getItem("pn:"+k);return v==n
            set:function(k,v){try{localStorage.setItem("pn:"+k,JSON.stringify(v));}catch(e){}}};
 
 /* player settings: text size, theme, relaxed clock, calm motion, and which sounds play */
-var SET=(function(){var d={size:0,theme:"auto",relax:false,calm:false,sfx:true,tick:true,drone:true,vib:true,adapt:true},s=store.get("set",{});for(var k in s)if(k in d)d[k]=s[k];return d;})();
+var SET=(function(){var d={size:0,theme:"auto",relax:false,calm:false,sfx:true,tick:true,drone:true,vib:true,adapt:true,music:true,musicVol:1},s=store.get("set",{});for(var k in s)if(k in d)d[k]=s[k];return d;})();
 function $(id){return document.getElementById(id);}
 function openDlg(id){var d=$(id);if(typeof d.showModal==="function"){d.showModal();}else{d.setAttribute("open","");d.classList.add("pn-open");document.body.classList.add("pn-modal");var f=d.querySelector("button");if(f)f.focus();}}
 function closeDlg(id){var d=typeof id==="string"?$(id):id;if(!d.open&&!d.hasAttribute("open"))return;if(typeof d.close==="function"){d.close();}else{d.removeAttribute("open");d.classList.remove("pn-open");document.body.classList.remove("pn-modal");d.dispatchEvent(new Event("close"));}}
@@ -109,7 +109,7 @@ var SFX={
 Object.keys(SFX).forEach(function(k){var f=SFX[k];SFX[k]=function(){if(k==="tick"?!SET.tick:!SET.sfx)return;f();};});
 /* tension bed: a low pulsing drone that climbs a little at every stop */
 function startDrone(level){
-  stopDrone();if(muted||!SET.drone)return;
+  stopDrone();if(muted||!SET.drone||(typeof musicOn==="function"&&musicOn()))return;
   try{
     var a=ctx();if(!a)return;
     var base=55*Math.pow(2,(level-1)/24),o1=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),lfo=a.createOscillator(),lg=a.createGain();
@@ -127,6 +127,7 @@ function stopDrone(){
 function setMuted(m){
   muted=m;store.set("muted",m);$("muteBtn").setAttribute("aria-pressed",String(m));$("muteBtn").setAttribute("aria-label",m?"Nyalakan suara":"Matikan suara");$("sndOn").hidden=m;$("sndOff").hidden=!m;
   if(m)stopDrone();else if(S&&!$("game").hidden&&(S.phase==="answering"||S.phase==="confirm"))startDrone(S.level);
+  if(typeof musSettingsChanged==="function")musSettingsChanged();
 }
 
 /* ---------- fastest finger ---------- */
@@ -230,6 +231,7 @@ function newGame(mode){
 function show(id){
   keepAwake(id==="game"||id==="ff"||id==="exam"||id==="drill");
   if(id!=="drill")drStopTimer();
+  if(typeof musScreen==="function")musScreen(id);
   ["start","ff","game","end","exam","examEnd","drill","drillEnd"].forEach(function(s){$(s).hidden=(s!==id);});
   if(id!=="exam"&&E&&E.timer){clearInterval(E.timer);E.timer=null;}
   $("routeOpen").hidden=(id!=="game");$("setBtn").hidden=(id==="game"||id==="drill"||id==="exam"||id==="ff");if(id!=="game"){stopDrone();document.body.classList.remove("tense");}
@@ -309,7 +311,7 @@ function cancelChoice(){
 }
 function lockIn(){
   if(S.phase!=="confirm")return;
-  pauseTimer();stopDrone();S.phase="locked";$("confirm").hidden=true;paintAnswers();renderLifelines();SFX.lock();
+  pauseTimer();stopDrone();musDuck(0.25);S.phase="locked";$("confirm").hidden=true;paintAnswers();renderLifelines();SFX.lock();
   document.body.classList.add("tense");
   say("Jawaban "+KEYS[S.sel]+" dikunci. Kita lihat...");
   announce("Jawaban "+KEYS[S.sel]+" dikunci.");
@@ -318,6 +320,7 @@ function lockIn(){
 }
 function reveal(timedOut){
   if(!S||$("game").hidden)return; /* the player went back to the start screen while the answer was locked */
+  musDuck(0.7);
   document.body.classList.remove("tense");
   var q=S.qs[S.level-1];
   var correctIdx=S.opts.findIndex(function(o){return o.correct;});
@@ -654,5 +657,5 @@ $("pName").value=store.get("name","");$("ffOn").checked=store.get("ff",true);
 useRoute(store.get("route","nusantara"));
 setMuted(muted);applySettings();renderStats();
 setupInstall();wireMore();
-window.__pn={bank:BANK,state:function(){return S;},ff:function(){return F;},exam:function(){return E;},drill:function(){return D;},daily:dailyQuestions,toast:showToast};
+window.__pn={mus:function(){return MUS;},bank:BANK,state:function(){return S;},ff:function(){return F;},exam:function(){return E;},drill:function(){return D;},daily:dailyQuestions,toast:showToast};
 })();

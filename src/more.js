@@ -12,6 +12,7 @@ function cityPhoto(lv){
 function openCredits(){
   var h="",line=function(c){return '<li><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.cap)+'</a>, oleh '+esc(c.by)+', '+esc(c.lic)+'</li>';};
   ROUTES.forEach(function(r){var seen={};h+='<li class="cr-h">'+esc(r.name)+'</li>';r.img.forEach(function(n){if(CREDITS[n]&&!seen[n]){seen[n]=1;h+=line(CREDITS[n]);}});});
+  if(MUSIC.length){h+='<li class="cr-h">Musik latar</li>';MUSIC.forEach(function(m){h+='<li><a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+esc(m.title)+' ('+esc(m.region)+')</a>, rekaman '+esc(m.by)+' untuk WikiDendang, '+esc(m.lic)+'</li>';});}
   h+='<li class="cr-h">Foto pada soal</li>';Object.keys(CREDITS).filter(function(k){return k.indexOf("q-")===0;}).forEach(function(k){h+=line(CREDITS[k]);});
   $("creditList").innerHTML=h;openDlg("creditDlg");
 }
@@ -408,13 +409,14 @@ function applySettings(){
 function syncSettingsForm(){
   [].forEach.call(document.querySelectorAll('input[name="sSize"]'),function(i){i.checked=+i.value===SET.size;});
   [].forEach.call(document.querySelectorAll('input[name="sTheme"]'),function(i){i.checked=i.value===SET.theme;});
-  $("sRelax").checked=SET.relax;$("sCalm").checked=SET.calm;$("sAdapt").checked=SET.adapt;$("sSfx").checked=SET.sfx;$("sTick").checked=SET.tick;$("sDrone").checked=SET.drone;$("sVib").checked=SET.vib;
+  $("sRelax").checked=SET.relax;$("sCalm").checked=SET.calm;$("sAdapt").checked=SET.adapt;$("sMusic").checked=SET.music;[].forEach.call(document.querySelectorAll('input[name="sMusicVol"]'),function(i){i.checked=+i.value===SET.musicVol;});$("sSfx").checked=SET.sfx;$("sTick").checked=SET.tick;$("sDrone").checked=SET.drone;$("sVib").checked=SET.vib;
 }
 function saveSettings(){
   var sz=document.querySelector('input[name="sSize"]:checked'),th=document.querySelector('input[name="sTheme"]:checked');
   SET.size=sz?+sz.value:0;SET.theme=th?th.value:"auto";
-  SET.relax=$("sRelax").checked;SET.calm=$("sCalm").checked;SET.adapt=$("sAdapt").checked;SET.sfx=$("sSfx").checked;SET.tick=$("sTick").checked;SET.drone=$("sDrone").checked;SET.vib=$("sVib").checked;
+  SET.relax=$("sRelax").checked;SET.calm=$("sCalm").checked;SET.adapt=$("sAdapt").checked;SET.music=$("sMusic").checked;var mv=document.querySelector('input[name="sMusicVol"]:checked');SET.musicVol=mv?+mv.value:1;SET.sfx=$("sSfx").checked;SET.tick=$("sTick").checked;SET.drone=$("sDrone").checked;SET.vib=$("sVib").checked;
   store.set("set",SET);applySettings();
+  musSettingsChanged();
   if(!SET.drone)stopDrone();else if(S&&!$("game").hidden&&(S.phase==="answering"||S.phase==="confirm"))startDrone(S.level);
 }
 
@@ -455,6 +457,7 @@ function homeClick(e){
 }
 
 function wireMore(){
+  wireMusic();
   $("homeLink").addEventListener("click",homeClick);
   $("leaveYes").addEventListener("click",goHome);
   $("leaveDlg").addEventListener("close",function(){

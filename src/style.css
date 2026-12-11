@@ -581,3 +581,12 @@ a.wordmark:focus-visible{outline:3px solid var(--kunyit);outline-offset:2px}
 .extras .c-jingga{grid-column:span 2}
 @media (max-width:600px){.xcard.miring,.extras .c-jingga{grid-column:auto}}
 #drill[data-kind="miring"] .exhead{background:#4A7300}
+
+/* now playing: the folk song behind the game */
+.nowplay{display:flex;align-items:center;gap:10px;margin-top:14px;padding:8px 10px 8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--t-laut);flex-wrap:wrap}
+.np-ico{width:34px;height:34px;border-radius:50%;background:var(--laut);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.np-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.np-t{flex:1 1 140px;min-width:0;display:grid;line-height:1.25}
+.np-t b{font-family:var(--fd);font-size:15.5px}
+.np-t small{color:var(--muted);font-size:13px}
+@media (max-width:900px){.nowplay{order:5}}

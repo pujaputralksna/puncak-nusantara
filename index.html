@@ -605,6 +605,15 @@ a.wordmark:focus-visible{outline:3px solid var(--kunyit);outline-offset:2px}
 @media (max-width:600px){.xcard.miring,.extras .c-jingga{grid-column:auto}}
 #drill[data-kind="miring"] .exhead{background:#4A7300}
 
+/* now playing: the folk song behind the game */
+.nowplay{display:flex;align-items:center;gap:10px;margin-top:14px;padding:8px 10px 8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--t-laut);flex-wrap:wrap}
+.np-ico{width:34px;height:34px;border-radius:50%;background:var(--laut);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.np-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.np-t{flex:1 1 140px;min-width:0;display:grid;line-height:1.25}
+.np-t b{font-family:var(--fd);font-size:15.5px}
+.np-t small{color:var(--muted);font-size:13px}
+@media (max-width:900px){.nowplay{order:5}}
+
 </style>
 </head>
 <body>
@@ -645,6 +654,11 @@ a.wordmark:focus-visible{outline:3px solid var(--kunyit);outline-offset:2px}
             <li class="r4"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 16l4-4-4-4M14 12H3"/></svg></span><b>Turun</b><span>Boleh berhenti di mana saja dan membawa hadiah kota terakhir.</span></li>
           </ul>
           <div class="records" id="stats"></div>
+          <div class="nowplay" id="nowPlaying" hidden>
+            <span class="np-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
+            <span class="np-t"><b id="npTitle"></b><small id="npRegion"></small></span>
+            <button class="chip" type="button" id="npNext">Lagu berikutnya</button>
+          </div>
         </div>
 
         <form class="ticket" id="ticket" aria-labelledby="ticketTitle">
@@ -1063,6 +1077,14 @@ a.wordmark:focus-visible{outline:3px solid var(--kunyit);outline-offset:2px}
       <label class="check"><input type="checkbox" id="sTick"> Detak waktu lima detik terakhir</label>
       <label class="check"><input type="checkbox" id="sDrone"> Dengung latar saat menjawab</label>
       <label class="check"><input type="checkbox" id="sVib"> Getar</label>
+    </fieldset>
+    <fieldset class="seg" id="musicRow"><legend>Musik latar</legend>
+      <label class="check"><input type="checkbox" id="sMusic"> Putar lagu daerah Nusantara sebagai musik latar</label>
+      <div class="segs">
+        <label><input type="radio" name="sMusicVol" value="0"><span>Pelan</span></label>
+        <label><input type="radio" name="sMusicVol" value="1"><span>Sedang</span></label>
+        <label><input type="radio" name="sMusicVol" value="2"><span>Keras</span></label>
+      </div>
     </fieldset>
     <p class="note">Tombol speaker di atas tetap mematikan semua suara sekaligus. Latihan Ujian selalu memakai batas waktu 25 menit.</p>
     <div class="row"><button class="btn" type="button" data-close>Selesai</button></div>
@@ -2437,6 +2459,9 @@ a.wordmark:focus-visible{outline:3px solid var(--kunyit);outline-offset:2px}
  "img":["r02","s02","c02","s04","s05","s06","s07","s08","s09","s10","s11","c04","s13","s14","s15"]}
 ]
 
+</script>
+<script type="application/json" id="music">
+[{"id": "rasa-sayange", "title": "Rasa Sayange", "region": "Maluku Utara", "by": "Duoviotheo", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Maluku_Utara_-_Rasa_Sayange.wav", "file": "music/rasa-sayange.m4a"}]
 </script>
 <script type="application/json" id="miring">
 [
@@ -4633,7 +4658,7 @@ var store={get:function(k,d){try{var v=localStorage.getItem("pn:"+k);return v==n
            set:function(k,v){try{localStorage.setItem("pn:"+k,JSON.stringify(v));}catch(e){}}};
 
 /* player settings: text size, theme, relaxed clock, calm motion, and which sounds play */
-var SET=(function(){var d={size:0,theme:"auto",relax:false,calm:false,sfx:true,tick:true,drone:true,vib:true,adapt:true},s=store.get("set",{});for(var k in s)if(k in d)d[k]=s[k];return d;})();
+var SET=(function(){var d={size:0,theme:"auto",relax:false,calm:false,sfx:true,tick:true,drone:true,vib:true,adapt:true,music:true,musicVol:1},s=store.get("set",{});for(var k in s)if(k in d)d[k]=s[k];return d;})();
 function $(id){return document.getElementById(id);}
 function openDlg(id){var d=$(id);if(typeof d.showModal==="function"){d.showModal();}else{d.setAttribute("open","");d.classList.add("pn-open");document.body.classList.add("pn-modal");var f=d.querySelector("button");if(f)f.focus();}}
 function closeDlg(id){var d=typeof id==="string"?$(id):id;if(!d.open&&!d.hasAttribute("open"))return;if(typeof d.close==="function"){d.close();}else{d.removeAttribute("open");d.classList.remove("pn-open");document.body.classList.remove("pn-modal");d.dispatchEvent(new Event("close"));}}
@@ -4702,7 +4727,7 @@ var SFX={
 Object.keys(SFX).forEach(function(k){var f=SFX[k];SFX[k]=function(){if(k==="tick"?!SET.tick:!SET.sfx)return;f();};});
 /* tension bed: a low pulsing drone that climbs a little at every stop */
 function startDrone(level){
-  stopDrone();if(muted||!SET.drone)return;
+  stopDrone();if(muted||!SET.drone||(typeof musicOn==="function"&&musicOn()))return;
   try{
     var a=ctx();if(!a)return;
     var base=55*Math.pow(2,(level-1)/24),o1=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),lfo=a.createOscillator(),lg=a.createGain();
@@ -4720,6 +4745,7 @@ function stopDrone(){
 function setMuted(m){
   muted=m;store.set("muted",m);$("muteBtn").setAttribute("aria-pressed",String(m));$("muteBtn").setAttribute("aria-label",m?"Nyalakan suara":"Matikan suara");$("sndOn").hidden=m;$("sndOff").hidden=!m;
   if(m)stopDrone();else if(S&&!$("game").hidden&&(S.phase==="answering"||S.phase==="confirm"))startDrone(S.level);
+  if(typeof musSettingsChanged==="function")musSettingsChanged();
 }
 
 /* ---------- fastest finger ---------- */
@@ -4823,6 +4849,7 @@ function newGame(mode){
 function show(id){
   keepAwake(id==="game"||id==="ff"||id==="exam"||id==="drill");
   if(id!=="drill")drStopTimer();
+  if(typeof musScreen==="function")musScreen(id);
   ["start","ff","game","end","exam","examEnd","drill","drillEnd"].forEach(function(s){$(s).hidden=(s!==id);});
   if(id!=="exam"&&E&&E.timer){clearInterval(E.timer);E.timer=null;}
   $("routeOpen").hidden=(id!=="game");$("setBtn").hidden=(id==="game"||id==="drill"||id==="exam"||id==="ff");if(id!=="game"){stopDrone();document.body.classList.remove("tense");}
@@ -4902,7 +4929,7 @@ function cancelChoice(){
 }
 function lockIn(){
   if(S.phase!=="confirm")return;
-  pauseTimer();stopDrone();S.phase="locked";$("confirm").hidden=true;paintAnswers();renderLifelines();SFX.lock();
+  pauseTimer();stopDrone();musDuck(0.25);S.phase="locked";$("confirm").hidden=true;paintAnswers();renderLifelines();SFX.lock();
   document.body.classList.add("tense");
   say("Jawaban "+KEYS[S.sel]+" dikunci. Kita lihat...");
   announce("Jawaban "+KEYS[S.sel]+" dikunci.");
@@ -4911,6 +4938,7 @@ function lockIn(){
 }
 function reveal(timedOut){
   if(!S||$("game").hidden)return; /* the player went back to the start screen while the answer was locked */
+  musDuck(0.7);
   document.body.classList.remove("tense");
   var q=S.qs[S.level-1];
   var correctIdx=S.opts.findIndex(function(o){return o.correct;});
@@ -5487,6 +5515,7 @@ function cityPhoto(lv){
 function openCredits(){
   var h="",line=function(c){return '<li><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.cap)+'</a>, oleh '+esc(c.by)+', '+esc(c.lic)+'</li>';};
   ROUTES.forEach(function(r){var seen={};h+='<li class="cr-h">'+esc(r.name)+'</li>';r.img.forEach(function(n){if(CREDITS[n]&&!seen[n]){seen[n]=1;h+=line(CREDITS[n]);}});});
+  if(MUSIC.length){h+='<li class="cr-h">Musik latar</li>';MUSIC.forEach(function(m){h+='<li><a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+esc(m.title)+' ('+esc(m.region)+')</a>, rekaman '+esc(m.by)+' untuk WikiDendang, '+esc(m.lic)+'</li>';});}
   h+='<li class="cr-h">Foto pada soal</li>';Object.keys(CREDITS).filter(function(k){return k.indexOf("q-")===0;}).forEach(function(k){h+=line(CREDITS[k]);});
   $("creditList").innerHTML=h;openDlg("creditDlg");
 }
@@ -5883,13 +5912,14 @@ function applySettings(){
 function syncSettingsForm(){
   [].forEach.call(document.querySelectorAll('input[name="sSize"]'),function(i){i.checked=+i.value===SET.size;});
   [].forEach.call(document.querySelectorAll('input[name="sTheme"]'),function(i){i.checked=i.value===SET.theme;});
-  $("sRelax").checked=SET.relax;$("sCalm").checked=SET.calm;$("sAdapt").checked=SET.adapt;$("sSfx").checked=SET.sfx;$("sTick").checked=SET.tick;$("sDrone").checked=SET.drone;$("sVib").checked=SET.vib;
+  $("sRelax").checked=SET.relax;$("sCalm").checked=SET.calm;$("sAdapt").checked=SET.adapt;$("sMusic").checked=SET.music;[].forEach.call(document.querySelectorAll('input[name="sMusicVol"]'),function(i){i.checked=+i.value===SET.musicVol;});$("sSfx").checked=SET.sfx;$("sTick").checked=SET.tick;$("sDrone").checked=SET.drone;$("sVib").checked=SET.vib;
 }
 function saveSettings(){
   var sz=document.querySelector('input[name="sSize"]:checked'),th=document.querySelector('input[name="sTheme"]:checked');
   SET.size=sz?+sz.value:0;SET.theme=th?th.value:"auto";
-  SET.relax=$("sRelax").checked;SET.calm=$("sCalm").checked;SET.adapt=$("sAdapt").checked;SET.sfx=$("sSfx").checked;SET.tick=$("sTick").checked;SET.drone=$("sDrone").checked;SET.vib=$("sVib").checked;
+  SET.relax=$("sRelax").checked;SET.calm=$("sCalm").checked;SET.adapt=$("sAdapt").checked;SET.music=$("sMusic").checked;var mv=document.querySelector('input[name="sMusicVol"]:checked');SET.musicVol=mv?+mv.value:1;SET.sfx=$("sSfx").checked;SET.tick=$("sTick").checked;SET.drone=$("sDrone").checked;SET.vib=$("sVib").checked;
   store.set("set",SET);applySettings();
+  musSettingsChanged();
   if(!SET.drone)stopDrone();else if(S&&!$("game").hidden&&(S.phase==="answering"||S.phase==="confirm"))startDrone(S.level);
 }
 
@@ -5930,6 +5960,7 @@ function homeClick(e){
 }
 
 function wireMore(){
+  wireMusic();
   $("homeLink").addEventListener("click",homeClick);
   $("leaveYes").addEventListener("click",goHome);
   $("leaveDlg").addEventListener("close",function(){
@@ -5958,6 +5989,72 @@ function wireMore(){
   [].forEach.call($("setDlg").querySelectorAll("input"),function(i){i.addEventListener("change",saveSettings);});
   $("toastBtn").addEventListener("click",function(){$("toast").hidden=true;if(toastFn)toastFn();});
   $("toastX").addEventListener("click",function(){$("toast").hidden=true;});
+}
+
+/* ================= music.js: background music from Indonesian folk songs (WikiDendang recordings, CC BY-SA 4.0) ================= */
+/* The songs are fetched only when they play (through the service worker, so a song heard once also plays offline),
+   turned into a blob URL so seeking works on every browser, and played quietly behind the game. */
+var MUSIC=JSON.parse(document.getElementById("music").textContent);
+var MUS={el:null,list:[],i:-1,url:null,want:false,started:false,duck:1};
+var MUS_VOL=[0.18,0.32,0.5];
+function musicOn(){return MUSIC.length>0&&SET.music&&!muted;}
+function musVolume(){return (MUS_VOL[SET.musicVol]||MUS_VOL[1])*MUS.duck;}
+function musApply(){if(MUS.el)MUS.el.volume=Math.max(0,Math.min(1,musVolume()));}
+function musDuck(v){MUS.duck=v;musApply();}
+function musNowUI(){
+  var t=MUS.i>=0&&MUSIC[MUS.list[MUS.i]],box=$("nowPlaying");if(!box)return;
+  box.hidden=!musicOn()||!t;if(!t)return;
+  $("npTitle").textContent=t.title;$("npRegion").textContent=t.region;
+}
+function musLoad(){
+  var t=MUSIC[MUS.list[MUS.i]];if(!t)return;
+  fetch(t.file).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
+    if(MUS.url){try{URL.revokeObjectURL(MUS.url);}catch(e){}}
+    MUS.url=URL.createObjectURL(b);MUS.el.src=MUS.url;musApply();
+    if(MUS.want&&musicOn()&&!document.hidden){var p=MUS.el.play();if(p&&p.catch)p.catch(function(){});}
+    musNowUI();
+  }).catch(function(){musNext(true);});
+}
+var musFails=0;
+function musNext(failed){
+  if(!MUSIC.length)return;
+  if(failed){if(++musFails>=MUSIC.length){musFails=0;return;}}else musFails=0; /* offline and nothing cached: stop trying */
+  MUS.i++;if(MUS.i>=MUS.list.length){MUS.list=shuffle(MUS.list.slice());MUS.i=0;}
+  musLoad();
+}
+function musStart(){
+  if(!musicOn())return;
+  MUS.want=true;
+  if(!MUS.el){
+    MUS.el=new Audio();MUS.el.preload="auto";
+    MUS.el.addEventListener("ended",function(){musNext(false);});
+    MUS.list=shuffle(MUSIC.map(function(t,i){return i;}));MUS.i=-1;
+  }
+  if(!MUS.el.src){musNext(false);return;}
+  if(MUS.el.paused&&!document.hidden){var p=MUS.el.play();if(p&&p.catch)p.catch(function(){});}
+  musNowUI();
+}
+function musPause(){if(MUS.el&&!MUS.el.paused)MUS.el.pause();}
+function musStop(){MUS.want=false;musPause();musNowUI();}
+/* where the music plays: quietly everywhere, a bit softer while a question is open, silent in the exam */
+function musScreen(id){
+  if(!MUSIC.length)return;
+  if(id==="exam"){musPause();return;}
+  musDuck(id==="game"||id==="ff"?0.7:1);
+  if(MUS.want&&musicOn())musStart();
+}
+function musSettingsChanged(){
+  if(musicOn()){if(MUS.started)musStart();}else musStop();
+  musApply();musNowUI();
+}
+function wireMusic(){
+  var row=$("musicRow");if(row)row.hidden=!MUSIC.length;
+  if(!MUSIC.length)return;
+  /* browsers only allow sound after a tap: start on the first one */
+  var first=function(){if(MUS.started)return;MUS.started=true;if(musicOn()&&$("exam").hidden)musStart();};
+  document.addEventListener("pointerdown",first,{passive:true});document.addEventListener("keydown",first);
+  $("npNext").addEventListener("click",function(){MUS.want=true;MUS.started=true;if(!MUS.el){musStart();return;}musNext(false);});
+  document.addEventListener("visibilitychange",function(){if(document.hidden)musPause();else if(MUS.want&&musicOn()&&$("exam").hidden)musStart();});
 }
 
 
@@ -6021,7 +6118,7 @@ $("pName").value=store.get("name","");$("ffOn").checked=store.get("ff",true);
 useRoute(store.get("route","nusantara"));
 setMuted(muted);applySettings();renderStats();
 setupInstall();wireMore();
-window.__pn={bank:BANK,state:function(){return S;},ff:function(){return F;},exam:function(){return E;},drill:function(){return D;},daily:dailyQuestions,toast:showToast};
+window.__pn={mus:function(){return MUS;},bank:BANK,state:function(){return S;},ff:function(){return F;},exam:function(){return E;},drill:function(){return D;},daily:dailyQuestions,toast:showToast};
 })();
 
 </script>
